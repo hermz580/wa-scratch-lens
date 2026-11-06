@@ -4,9 +4,9 @@ A phone app that ranks every Washington Lottery scratch ticket by how good its *
 
 ## Use it on a phone
 
-Once GitHub Pages is on (one-time setup below), the app lives at:
+The repo is private, so the app is hosted on Cloudflare Pages. Once it's set up (below), it lives at:
 
-**https://hermz580.github.io/wa-scratch-lens/**
+**https://wa-scratch-lens.pages.dev/** (the exact URL is printed in the workflow log)
 
 Send that link to anyone. To install it like an app:
 
@@ -17,9 +17,12 @@ It works offline with the last data it loaded.
 
 ### One-time setup (repo owner)
 
-1. Merge this branch into `main`.
-2. GitHub repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/docs` → Save.
-3. **Actions** tab → *Update lottery data* → *Run workflow* once to confirm it works.
+GitHub Pages doesn't work on private repos on a free plan, so the workflow deploys `docs/` to Cloudflare Pages instead.
+
+1. Create a free Cloudflare account and copy your **Account ID** (dashboard sidebar).
+2. Cloudflare → My Profile → API Tokens → *Create Token* → use the **Edit Cloudflare Workers** template or a custom token with *Account → Cloudflare Pages → Edit*.
+3. GitHub repo → **Settings → Secrets and variables → Actions** → add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. **Actions** tab → *Update lottery data* → *Run workflow* once. It creates the Pages project and deploys.
 
 After that, a scheduled GitHub Action checks walottery.com 4 times a day (1:30, 7:30, 13:30 and 19:30 UTC). It commits new data only when the lottery numbers actually changed. WA usually publishes once a day, overnight.
 

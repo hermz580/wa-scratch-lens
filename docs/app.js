@@ -116,16 +116,16 @@ function scoreBadge(g) { return `<span class="score v-${g.verdict}" title="Value
 function thumb(g) { return `<img class="thumb" src="${safe(g.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`; }
 
 // The scheduled robot (GitHub Action) only commits when WA's numbers change,
-// so "last checked" comes from its public run history instead of the data file.
-const ROBOT_RUNS = 'https://api.github.com/repos/hermz580/wa-scratch-lens/actions/workflows/update-data.yml/runs?per_page=1';
+// so "last checked" comes from robot.json (written at each deploy) instead of the data file.
+const ROBOT_STATUS = 'data/robot.json'; // written by the deploy workflow
 let robot = null, robotFetchedAt = 0;
 async function loadRobot() {
   if (Date.now() - robotFetchedAt < 4 * 60 * 1000) return;
   robotFetchedAt = Date.now();
   try {
-    const r = await fetch(ROBOT_RUNS, {headers: {Accept: 'application/vnd.github+json'}});
-    const run = r.ok ? (await r.json()).workflow_runs?.[0] : null;
-    if (run) robot = {at: new Date(run.updated_at || run.created_at), status: run.status, ok: run.conclusion === 'success'};
+    const r = await fetch(ROBOT_STATUS + '?t=' + Date.now(), {cache: 'no-store'});
+    const run = r.ok ? await r.json() : null;
+    if (run) robot = {at: new Date(run.at), status: 'completed', ok: run.ok !== false};
   } catch { /* offline or rate-limited: keep the last known value */ }
   if (data) renderStatus();
 }

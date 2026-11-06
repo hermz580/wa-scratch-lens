@@ -2,8 +2,9 @@ name: Update lottery data
 
 # The robot: checks walottery.com every 15 minutes and publishes fresh
 # rankings to the phone app. Commits only when the lottery data changed,
-# then deploys docs/ to GitHub Pages from that same fresh checkout.
-# Settings -> Pages -> Source must be "GitHub Actions".
+# then deploys docs/ to Cloudflare Pages from that same fresh checkout.
+# (GitHub Pages can't serve private repos on a free plan.)
+# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 on:
   schedule:
     - cron: "30 7 * * *" # 7:30 AM UTC (after WA Lottery's ~7:25 AM daily update)
@@ -25,8 +26,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-    outputs:
-      changed: ${{ steps.publish.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -52,24 +51,17 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      # Upload from THIS job, after the commit, so Pages never gets the old snapshot
-      - name: Upload Pages artifact
+      # Written into the deployed bundle only (not committed): the app reads it
+      # for its "Up to date" dot, since a private repo's run history isn't public.
+      - name: Write robot status
         if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./docs
-
-  deploy:
-    needs: update
-    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04 # pinned; ubuntu-latest moves to 26 on 2026-10-19
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+        run: |
+          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
+      - name: Deploy to Cloudflare Pages
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project create wa-scratch-lens --production-branch=main || true
+          npx --yes wrangler@4 pages deploy docs --project-name=wa-scratch-lens --branch=main --commit-dirty=true
