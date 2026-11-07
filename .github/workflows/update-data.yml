@@ -2,9 +2,9 @@ name: Update lottery data
 
 # The robot: checks walottery.com every 15 minutes and publishes fresh
 # rankings to the phone app. Commits only when the lottery data changed,
-# then deploys docs/ to Cloudflare Pages from that same fresh checkout.
-# (GitHub Pages can't serve private repos on a free plan.)
-# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# to main. The site host (Cloudflare Pages, connected to this repo through its
+# GitHub app) redeploys docs/ on every push, so no deploy step or secrets are
+# needed here. (GitHub Pages can't serve private repos on a free plan.)
 on:
   schedule:
     - cron: "30 7 * * *" # 7:30 AM UTC (after WA Lottery's ~7:25 AM daily update)
@@ -44,6 +44,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # robot.json feeds the app's "Up to date" dot (a private repo's run
+          # history isn't public). Written only now so it can't cause commits itself.
+          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
@@ -51,17 +54,3 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      # Written into the deployed bundle only (not committed): the app reads it
-      # for its "Up to date" dot, since a private repo's run history isn't public.
-      - name: Write robot status
-        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: |
-          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
-      - name: Deploy to Cloudflare Pages
-        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          npx --yes wrangler@4 pages project create wa-scratch-lens --production-branch=main || true
-          npx --yes wrangler@4 pages deploy docs --project-name=wa-scratch-lens --branch=main --commit-dirty=true

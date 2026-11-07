@@ -6,7 +6,7 @@ A phone app that ranks every Washington Lottery scratch ticket by how good its *
 
 The repo is private, so the app is hosted on Cloudflare Pages. Once it's set up (below), it lives at:
 
-**https://wa-scratch-lens.pages.dev/** (the exact URL is printed in the workflow log)
+**https://wa-scratch-lens.pages.dev/** (or whatever project name you pick in Cloudflare)
 
 Send that link to anyone. To install it like an app:
 
@@ -17,16 +17,16 @@ It works offline with the last data it loaded.
 
 ### One-time setup (repo owner)
 
-GitHub Pages doesn't work on private repos on a free plan, so the workflow deploys `docs/` to Cloudflare Pages instead.
+GitHub Pages doesn't work on private repos on a free plan, so the site is hosted on Cloudflare Pages, which builds straight from this repo. No API tokens or GitHub secrets are needed. The robot commits fresh data to `main`, and Cloudflare redeploys on every push.
 
-1. Create a free Cloudflare account and copy your **Account ID** (dashboard sidebar).
-2. Cloudflare → My Profile → API Tokens → *Create Token* → use the **Edit Cloudflare Workers** template or a custom token with *Account → Cloudflare Pages → Edit*.
-3. GitHub repo → **Settings → Secrets and variables → Actions** → add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. **Actions** tab → *Update lottery data* → *Run workflow* once. It creates the Pages project and deploys.
+1. Create a free Cloudflare account → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Authorize the Cloudflare GitHub app and give it access to **only this repo** (works for private repos).
+3. Pick `wa-scratch-lens`, branch `main`. Leave **Build command** empty and set **Build output directory** to `docs`. Save and Deploy.
+4. Your link is `https://<project-name>.pages.dev/`. `docs/_headers` already sets the CORS headers for the data feed.
 
 #### Alternative: make the repo public and use GitHub Pages
 
-This needs the workflow's deploy step switched back to `actions/upload-pages-artifact` + `actions/deploy-pages` (the version before the Cloudflare change).
+This needs the workflow's deploy jobs restored (`actions/upload-pages-artifact` + `actions/deploy-pages`, as on `main` before the Cloudflare change).
 
 Before making this repository public, review its full Git history and verify that no private keys, tokens, passwords, personal data, or confidential files have ever been committed. `.gitignore` only protects against future accidental additions; it cannot remove existing secrets from Git history. Rotate and revoke any exposed credentials before changing visibility.
 
