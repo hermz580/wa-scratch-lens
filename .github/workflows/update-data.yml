@@ -2,9 +2,8 @@ name: Update lottery data
 
 # The robot: checks walottery.com every 15 minutes and publishes fresh
 # rankings to the phone app. Commits only when the lottery data changed,
-# to main. The site host (Cloudflare Pages, connected to this repo through its
-# GitHub app) redeploys docs/ on every push, so no deploy step or secrets are
-# needed here. (GitHub Pages can't serve private repos on a free plan.)
+# then deploys docs/ to GitHub Pages from that same fresh checkout.
+# Settings -> Pages -> Source must be "GitHub Actions".
 on:
   schedule:
     - cron: "30 7 * * *" # 7:30 AM UTC (after WA Lottery's ~7:25 AM daily update)
@@ -26,6 +25,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -44,9 +45,6 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # robot.json feeds the app's "Up to date" dot (a private repo's run
-          # history isn't public). Written only now so it can't cause commits itself.
-          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
@@ -54,3 +52,30 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Written into the deployed bundle only (not committed): the app reads it
+      # for its "Up to date" dot.
+      - name: Write robot status
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
+      # Upload from THIS job, after the commit, so Pages never gets the old snapshot
+      - name: Upload Pages artifact
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./docs
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04 # pinned; ubuntu-latest moves to 26 on 2026-10-19
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
