@@ -17,11 +17,14 @@ It works offline with the last data it loaded.
 
 ### One-time setup (repo owner)
 
-1. Merge this branch into `main`.
-2. GitHub repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/docs` → Save.
-3. **Actions** tab → *Update lottery data* → *Run workflow* once to confirm it works.
+Before making this repository public, review its full Git history and verify that no private keys, tokens, passwords, personal data, or confidential files have ever been committed. `.gitignore` only protects against future accidental additions; it cannot remove existing secrets from Git history. Rotate and revoke any exposed credentials before changing visibility.
 
-After that, a scheduled GitHub Action checks walottery.com 4 times a day (1:30, 7:30, 13:30 and 19:30 UTC). It commits new data only when the lottery numbers actually changed. WA usually publishes once a day, overnight.
+1. In repository **Settings → General → Danger Zone**, change visibility to **Public** only after completing the security review. (Public visibility exposes the entire accessible Git history.)
+2. In repository **Settings → Pages**, enable Pages and choose **Build and deployment → Source: GitHub Actions**. Do **not** select “Deploy from a branch”: `.github/workflows/update-data.yml` already uploads `./docs` with `actions/upload-pages-artifact` and deploys it with `actions/deploy-pages`.
+3. Under **Actions → Update lottery data**, run the workflow once, or retry the previously failed deploy job after Pages is enabled. Check both the update and deploy jobs and open the published site to verify fresh data and app assets.
+4. Keep any Cloudflare Worker scheduler separate: it may trigger the data-update workflow, but it does not replace the Pages website deployment unless hosting has been migrated separately.
+
+Scheduled GitHub Actions currently run four times daily (1:30, 7:30, 13:30 and 19:30 UTC); additional Cloudflare-triggered runs require a separately deployed and configured Worker.
 
 ## What the app shows
 
