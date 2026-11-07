@@ -4,9 +4,9 @@ A phone app that ranks every Washington Lottery scratch ticket by how good its *
 
 ## Use it on a phone
 
-Once GitHub Pages is on (one-time setup below), the app lives at:
+The repo is private, so the app is hosted on Cloudflare Pages. Once it's set up (below), it lives at:
 
-**https://hermz580.github.io/wa-scratch-lens/**
+**https://wa-scratch-lens.pages.dev/** (or whatever project name you pick in Cloudflare)
 
 Send that link to anyone. To install it like an app:
 
@@ -17,12 +17,24 @@ It works offline with the last data it loaded.
 
 ### One-time setup (repo owner)
 
+GitHub Pages doesn't work on private repos on a free plan, so the site is hosted on Cloudflare Pages, which builds straight from this repo. No API tokens or GitHub secrets are needed. The robot commits fresh data to `main`, and Cloudflare redeploys on every push.
+
+1. Create a free Cloudflare account → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Authorize the Cloudflare GitHub app and give it access to **only this repo** (works for private repos).
+3. Pick `wa-scratch-lens`, branch `main`. Leave **Build command** empty and set **Build output directory** to `docs`. Save and Deploy.
+4. Your link is `https://<project-name>.pages.dev/`. `docs/_headers` already sets the CORS headers for the data feed.
+
+#### Alternative: make the repo public and use GitHub Pages
+
+This needs the workflow's deploy jobs restored (`actions/upload-pages-artifact` + `actions/deploy-pages`, as on `main` before the Cloudflare change).
+
 Before making this repository public, review its full Git history and verify that no private keys, tokens, passwords, personal data, or confidential files have ever been committed. `.gitignore` only protects against future accidental additions; it cannot remove existing secrets from Git history. Rotate and revoke any exposed credentials before changing visibility.
 
 1. In repository **Settings → General → Danger Zone**, change visibility to **Public** only after completing the security review. (Public visibility exposes the entire accessible Git history.)
-2. In repository **Settings → Pages**, enable Pages and choose **Build and deployment → Source: GitHub Actions**. Do **not** select “Deploy from a branch”: `.github/workflows/update-data.yml` already uploads `./docs` with `actions/upload-pages-artifact` and deploys it with `actions/deploy-pages`.
-3. Under **Actions → Update lottery data**, run the workflow once, or retry the previously failed deploy job after Pages is enabled. Check both the update and deploy jobs and open the published site to verify fresh data and app assets.
-4. Keep any Cloudflare Worker scheduler separate: it may trigger the data-update workflow, but it does not replace the Pages website deployment unless hosting has been migrated separately.
+2. In repository **Settings → Pages**, enable Pages and choose **Build and deployment → Source: GitHub Actions**. Do **not** select "Deploy from a branch".
+3. Under **Actions → Update lottery data**, run the workflow once. Check both the update and deploy jobs and open the published site to verify fresh data and app assets.
+
+Keep any Cloudflare Worker scheduler separate: it may trigger the data-update workflow, but it does not replace the website deployment.
 
 Scheduled GitHub Actions currently run four times daily (1:30, 7:30, 13:30 and 19:30 UTC); additional Cloudflare-triggered runs require a separately deployed and configured Worker.
 
