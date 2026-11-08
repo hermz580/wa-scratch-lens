@@ -1,10 +1,10 @@
 name: Update lottery data
 
-# The robot: checks walottery.com every 15 minutes and publishes fresh
-# rankings to the phone app. Commits only when the lottery data changed,
-# to main. The site host (Cloudflare Pages, connected to this repo through its
-# GitHub app) redeploys docs/ on every push, so no deploy step or secrets are
-# needed here. (GitHub Pages can't serve private repos on a free plan.)
+# Four scheduled successful source checks daily, plus optional manual dispatch.
+# Publish a robot heartbeat after every successful run, even if game prices or
+# prize counts did not change. The countdown/status and Cloudflare Pages must
+# be able to distinguish a fresh check from unchanged prize data.
+# The separately configured Cloudflare Pages release workflow handles deploys.
 on:
   schedule:
     - cron: "30 7 * * *" # 7:30 AM UTC (after WA Lottery's ~7:25 AM daily update)
@@ -35,18 +35,18 @@ jobs:
         run: python site_builder.py
       - name: Fetch winning store hotspots
         run: python hotspots.py # never fails the job; skips on error
-      - name: Commit if changed
+      - name: Publish successful check and latest data
         id: publish
         run: |
-          # git status (not git diff) so brand-new data files count as changes
+          # The source fetch/scoring steps above succeeded. Record that successful
+          # check even when WA prize data did not change. Never label failed jobs
+          # successful: failures stop before reaching this step.
+          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
           if [ -z "$(git status --porcelain -- docs/data)" ]; then
-            echo "No change in WA Lottery data"
+            echo "No new data or heartbeat to publish"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # robot.json feeds the app's "Up to date" dot (a private repo's run
-          # history isn't public). Written only now so it can't cause commits itself.
-          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
