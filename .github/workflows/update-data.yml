@@ -2,9 +2,10 @@ name: Update lottery data
 
 # The robot: checks walottery.com every 15 minutes and publishes fresh
 # rankings to the phone app. Commits only when the lottery data changed,
-# to main. The site host (Cloudflare Pages, connected to this repo through its
-# GitHub app) redeploys docs/ on every push, so no deploy step or secrets are
-# needed here. (GitHub Pages can't serve private repos on a free plan.)
+# to main, then publishes docs/ to the Cloudflare Pages project "scratchtastic"
+# (served at harpstarunlimited.com/scratchtastic). Cloudflare's Git integration
+# skipped pushes (Nov 2026), so this job deploys directly with wrangler.
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
 on:
   schedule:
     - cron: "30 7 * * *" # 7:30 AM UTC (after WA Lottery's ~7:25 AM daily update)
@@ -54,3 +55,17 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Cloudflare secrets missing; data committed but not published"
+            exit 0
+          fi
+          # Fresh "last checked" stamp in the bundle on every run (not committed).
+          printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
+          npx --yes wrangler@4 pages deploy docs --project-name scratchtastic \
+            --branch main --commit-hash "$(git rev-parse HEAD)" \
+            --commit-message "Robot data publish $(date -u +%Y-%m-%dT%H:%MZ)"
