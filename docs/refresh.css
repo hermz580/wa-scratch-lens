@@ -1,0 +1,101 @@
+/* Scratchtastic: midnight jade, champagne gold, and editorial spacing. */
+:root {
+  --bg:#080e10; --card:#101b1c; --ink:#f5f1e5; --muted:#b4c1ba;
+  --line:#304340; --chip:#172725; --accent:#f2cc75; --gold:#f2cc75;
+  --shadow:0 16px 48px #0004, inset 0 1px 0 #ffffff06;
+}
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { background:radial-gradient(ellipse at 10% 0%,#19443a88,transparent 45%),radial-gradient(ellipse at 90% 20%,#76592130,transparent 45%),#080e10; line-height:1.6; }
+.top { padding-inline:max(20px,calc((100% - 1080px)/2)); background:#091211e8; border-color:#d8bc6e26; }
+.brand-mini { font-size:1.05rem; }
+.hero { max-width:1160px; margin:auto; padding:62px 24px 42px; }
+.hero::before { content:""; position:absolute; width:520px; height:520px; left:calc(50% - 260px); top:-160px; border:1px solid #e4c67b24; border-radius:50%; box-shadow:0 0 0 24px #efcf8005,0 0 0 90px #efcf8004; pointer-events:none; z-index:-1; }
+.hero-eyebrow { color:#9fd5c3; letter-spacing:.19em; font-size:.7rem; font-weight:750; margin:0 0 28px; position:relative; z-index:1; }
+.title-gold { font-size:clamp(2rem,7.6vw,5rem); letter-spacing:-.025em; line-height:1.15; }
+.by-silver { margin-top:10px; font-size:1rem; }
+.tagline { display:block; background:none; padding:0; font-size:clamp(1.15rem,3vw,1.6rem); color:#f5f1e5; margin:28px 0 8px; }
+.hero-description { position:relative; z-index:1; max-width:470px; margin:0 auto; color:var(--muted); font-size:.95rem; }
+.explore-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:26px; position:relative; z-index:1; }
+.explore-nav a { display:flex; align-items:center; justify-content:center; gap:18px; min-height:48px; padding:10px 20px; border:1px solid #c8d9c830; border-radius:12px; text-decoration:none; color:var(--ink); font-size:.88rem; background:#101e1c; transition:transform .2s,border-color .2s; }
+.explore-nav .nav-primary { background:linear-gradient(120deg,#f8df9b,#d7ad55); color:#15201b; font-weight:800; border-color:#f5dfab; }
+main { max-width:1080px; padding:0 20px; }
+.status,.banner { max-width:1040px; margin:12px auto 0; }
+.status { padding:16px 22px; border-radius:16px; background:linear-gradient(110deg,#15332d,#111c1d); border-color:#7dc4ad35; }
+.status::before { content:"◈"; color:#93d9bd; font-size:1.8rem; }
+.status-lines { gap:4px; font-size:.85rem; }
+#source-line { color:#e5eee6; font-weight:600; }
+.card { padding:26px; margin-top:22px; border-radius:24px; background:linear-gradient(135deg,#172625f5,#0f191bf5); }
+.card h2 { font-size:1.25rem; letter-spacing:-.02em; }
+.head { margin-bottom:20px; }
+.pick-card { border-color:#e8c97860; background:radial-gradient(ellipse at 90% 0%,#a3802526,transparent 65%),#101c1c; }
+.budget { padding-bottom:20px; }
+.money { border-width:1px; background:#091312; padding:8px 16px; }
+.money input { font-size:2.4rem; }
+.chips button { min-height:44px; padding:8px 17px; }
+.pick { padding:20px; border-width:1px; border-radius:18px; }
+.pick .thumb { width:76px; height:88px; object-fit:contain; background:#07110e; }
+.pick-main h3 { font-size:1.25rem; }
+.score { max-width:100px; padding:10px; border-radius:10px; }
+.score small { text-wrap:balance; text-align:center; font-size:.62rem; }
+.score b { font-size:1.5rem; }
+.row { padding:17px 8px; border-radius:10px; transition:background .2s; }
+.row:hover { background:#ffffff05; }
+.row-main b { font-size:1rem; }
+.row .thumb { height:64px; width:55px; object-fit:contain; }
+.fineprint { font-size:.82rem; line-height:1.65; }
+.outcomes,.odds-deep-dive,.odds-detail { padding:20px; border-radius:16px; }
+.outcome-list li { flex-wrap:wrap; gap:9px; }
+.outcome-list li>span { flex:1; }
+.new-card { flex-basis:200px; padding:12px; border-radius:18px; }
+.how details { padding:16px 0; }
+.how summary { min-height:44px; padding:8px 0; color:#e7dfc7; }
+.how details[open] summary { color:#f4d58c; }
+.how p { max-width:75ch; }
+#understand-your-odds>h2 { font:700 clamp(1.4rem,3vw,2rem) Cinzel,Georgia,serif; }
+#average-return-guide figure { max-width:650px; margin:20px auto!important; }
+#average-return-guide img { border:1px solid #e6c36b50; box-shadow:0 18px 40px #0005; }
+.hot-row { padding:15px; border:1px solid #ffffff08; }
+.ghost,.icon-btn { min-height:44px; }
+button,a,input,select,textarea,summary { -webkit-tap-highlight-color:#f0cf7533; }
+:focus-visible { outline:3px solid #9edfc8; outline-offset:4px; }
+footer { max-width:1080px; padding:30px 24px 100px; }
+.burst { opacity:.28; }
+.slots-fab { background:linear-gradient(120deg,#f6df99,#c9a350); }
+@media (hover:hover) { .explore-nav a:hover { transform:translateY(-3px); border-color:var(--gold); } .new-card:hover,.alt:hover { border-color:var(--gold); } }
+@media(min-width:1180px) {
+  body { padding-right:0; }
+  .slots-fab { display:block; }
+  .slots { top:auto; bottom:16px; max-height:85vh; transform:translateY(calc(100% + 32px)); }
+  .slots.open { transform:translateY(0); }
+  #slots-close { display:block; }
+}
+@media(max-width:600px) {
+  .hero { padding:40px 16px 28px; }
+  .hero-eyebrow { letter-spacing:.1em; font-size:.6rem; }
+  .explore-nav { gap:8px; }
+  .explore-nav a { padding:10px 13px; font-size:.8rem; }
+  main { padding:0 12px; }
+  .status,.banner { margin-inline:12px; }
+  .status { flex-direction:row; padding:14px; }
+  .card { padding:18px; border-radius:20px; margin-top:16px; }
+  .pick { padding:12px; gap:10px; }
+  .pick .thumb { width:50px; height:65px; }
+  .pick-main h3 { font-size:1rem; }
+  .score { max-width:76px; min-width:56px; padding:7px; }
+  .event { grid-template-columns:24px 1fr; }
+  .event time { grid-column:2; }
+  .outcomes,.odds-detail { padding:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation:none!important; transition:none!important; }
+  .burst { display:none; }
+}
+
+/* Current clock, restored original jade/gold panel */
+#status::before{display:none}#status{display:flex;align-items:center;gap:16px}
+#status .timer{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:8px}
+#status .timer div{display:flex;flex-direction:column}
+#status .timer b{color:#f3cf79}#status .status-lines{flex:1;min-width:0}
+#status .sync-time{color:#b9cfc4;font-size:.73rem}
+@media(max-width:520px){#status{flex-direction:column;align-items:stretch}}

@@ -6,7 +6,7 @@ const PUBLISH_DELAY_MS = 4 * 60 * 1000; // scheduled job + Pages deploy take a f
 const SIM_RUNS = 3000, SIM_MAX_TICKETS = 2000;
 // Where "Did you win?" emails go. Leave empty to hide the email button.
 const WIN_EMAIL = 'harpstarunlimited@gmail.com';
-const VERDICT = {best: 'Best bet', good: 'Good value', fair: 'Fair', skip: 'Skip'};
+const VERDICT = {best: 'Higher model score', good: 'Higher model value', fair: 'Fair', skip: 'Skip'};
 
 const store = {
   get(key, fallback) { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
@@ -62,7 +62,7 @@ function simulate(g, n) {
     if (won >= spent * 5) big++;
   }
   totals.sort();
-  const res = {n, spent, ahead: ahead / SIM_RUNS, even: even / SIM_RUNS, mean: sum / SIM_RUNS,
+  const res = {n, spent, ahead: ahead / SIM_RUNS, even: even / SIM_RUNS, mean: n * g.tiers.reduce((total, t) => total + t.p * (t.value || 0), 0),
     nothing: nothing / SIM_RUNS, some: some / SIM_RUNS, back: (even - ahead) / SIM_RUNS, big: big / SIM_RUNS,
     median: totals[Math.floor(SIM_RUNS / 2)], p10: totals[Math.floor(SIM_RUNS * 0.1)], p90: totals[Math.floor(SIM_RUNS * 0.9)]};
   simCache.set(key, res);
@@ -90,10 +90,10 @@ function outcomeBlock(sim) {
   const lines = OUTCOMES.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
   return `
     <div class="outcomes">
-      <p class="outcome-head">If 10 people each spend <b>${money(sim.spent)}</b> this way:</p>
+      <p class="fineprint">Model estimate: independent draws, not a prediction for a ticket pack. Unknown prize values count as $0; annuities use nominal totals before tax, not cash value. Rare prizes may be absent from 3,000 simulated sessions.</p><p class="outcome-head">If 10 people each spend <b>${money(sim.spent)}</b> this way:</p>
       <div class="people" aria-hidden="true">${people}</div>
       <ul class="outcome-list">${lines}</ul>
-      <p class="fineprint">Big wins (5× your money or more) happen in about ${sim.big ? `1 in ${whole(Math.max(1, 1 / sim.big))}` : 'fewer than 1 in 3,000'} tries. Typical cash back: ${money(sim.median)}. Average cost of playing: <b class="neg">${money(sim.spent - sim.mean)}</b>.</p>
+      <p class="fineprint">Big wins (5× your money or more) happen in about ${sim.big ? `1 in ${whole(Math.max(1, 1 / sim.big))}` : 'not observed in this simulation; the chance is not necessarily zero'} tries. Typical cash back: ${money(sim.median)}. Average cost of playing: <b class="neg">${money(sim.spent - sim.mean)}</b>.</p>
     </div>`;
 }
 function tierKind(t, g) {
@@ -107,7 +107,7 @@ function tierKind(t, g) {
 function winTruth(g) {
   const all = g.tiers.reduce((a, t) => a + t.p, 0) || 1;
   const small = g.tiers.filter(t => t.value != null && t.value <= g.cost).reduce((a, t) => a + t.p, 0);
-  const profit = g.tiers.filter(t => t.value == null || t.value > g.cost).reduce((a, t) => a + t.p, 0);
+  const profit = g.tiers.filter(t => t.value != null && t.value > g.cost).reduce((a, t) => a + t.p, 0);
   return `About <b>1 in ${g.odds.toFixed(1)}</b> tickets is a “winner” — but <b>${pct(small / all)}</b> of those wins only give back your ticket price or less. A win that actually beats the ticket price comes about <b>1 in ${whole(profit ? 1 / profit : null)}</b> tickets.`;
 }
 
@@ -184,6 +184,30 @@ function tick() {
   if (Date.now() % 30000 < 1000) renderStatus();
 }
 
+function renderTicketGallery() {
+  const gallery = $('#ticket-gallery');
+  if (!gallery) return;
+  // A representative spread by ticket price, independent of the model score.
+  const games = [...data.games].sort((a, b) => a.cost - b.cost || String(a.name).localeCompare(String(b.name)));
+  const selected = [];
+  for (const price of [...new Set(games.map(g => g.cost))]) {
+    selected.push(...games.filter(g => g.cost === price).slice(0, 2));
+  }
+  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture"><img src="${safe(g.img)}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
+}
+
+function renderTicketGallery() {
+  const gallery = $('#ticket-gallery');
+  if (!gallery) return;
+  // A representative spread by ticket price, independent of the model score.
+  const games = [...data.games].sort((a, b) => a.cost - b.cost || String(a.name).localeCompare(String(b.name)));
+  const selected = [];
+  for (const price of [...new Set(games.map(g => g.cost))]) {
+    selected.push(...games.filter(g => g.cost === price).slice(0, 2));
+  }
+  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture"><img src="${safe(g.img)}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
+}
+
 function budget() { const b = Number($('#budget').value); return Number.isFinite(b) && b > 0 ? b : 0; }
 
 function renderPick() {
@@ -205,7 +229,7 @@ function renderPick() {
     <ul class="reasons">${best.reasons.map(r => `<li>${safe(r)}</li>`).join('')}</ul>
     ${outcomeBlock(sim)}
     <p class="win-truth">${winTruth(best)}</p>
-    <p class="fineprint">Based on ${whole(SIM_RUNS)} simulated ${n}-ticket games using real remaining odds. 1 in 10 lucky sessions got back ${money(sim.p90)} or more.</p>
+    <p class="fineprint">Based on ${whole(SIM_RUNS)} simulated ${n}-ticket games using estimated odds. 1 in 10 lucky sessions got back ${money(sim.p90)} or more.</p>
     ${alts.length ? `<p class="eyebrow">Also worth trying</p><div class="alts">${alts.map(g => `<button class="alt" data-id="${g.id}">${thumb(g)}<span>${safe(g.name)}<small>${money(g.cost)} · expect ${cents(g.rtp)} back per dollar</small></span>${scoreBadge(g)}</button>`).join('')}</div>` : ''}`;
 }
 
@@ -260,11 +284,11 @@ function openDetail(id) {
       <div><small>Now return</small><b>${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}</b></div>
       <div><small>Started at</small><b>${cents(g.launch_rtp)}</b></div>
       <div><small>Prize pattern change</small><b class="${drift >= 0 ? 'pos' : 'neg'}">${drift >= 0 ? '+' : ''}${drift.toFixed(1)}</b></div>
-      <div><small>Sold so far</small><b>${pct(g.sold_pct)}</b></div>
+      <div><small>Prizes claimed</small><b>${pct(g.sold_pct)}</b></div>
       <div><small>Any prize</small><b>1 in ${g.odds}</b></div>
       <div><small>Top prize</small><b>${g.top_one_in ? `1 in ${whole(g.top_one_in)}` : 'gone'}</b></div>
       <div><small>Tickets left</small><b>${whole(g.est_remaining)}</b></div>
-      <div><small>Sells out in</small><b>${g.days_left ? `~${whole(g.days_left)} days` : '—'}</b></div>
+      <div><small>Store stock / sell-out date</small><b>Unknown</b></div>
     </div>
     <p class="eyebrow">With ${money(n * g.cost)} (${n} ticket${n === 1 ? '' : 's'})</p>
     ${outcomeBlock(sim)}
@@ -333,6 +357,7 @@ function showBanner(text) { const b = $('#banner'); b.textContent = text; b.hidd
 // ---------- data ----------
 async function load(quiet = false) {
   loadRobot();
+
   document.body.classList.add('loading');
   try {
     const r = await fetch(`${DATA_URL}?t=${Math.floor(Date.now() / 60000)}`, {cache: 'no-store'});
@@ -342,7 +367,7 @@ async function load(quiet = false) {
     if (changed) {
       if (data && quiet) showBanner('✨ Fresh lottery data just loaded.');
       data = next; simCache.clear();
-      renderStatus(); renderPick(); renderFeed(); renderList(); renderTracker(); renderWinBox(); checkNewForUser();
+      renderStatus(); renderTicketGallery(); renderPick(); renderFeed(); renderList(); renderTracker(); renderWinBox(); checkNewForUser();
     } else renderStatus();
   } catch (e) {
     if (!data) $('#pick-body').innerHTML = `<p class="muted">Couldn't load game data (${safe(e.message)}). Check your connection and tap ↻.</p>`;
@@ -367,7 +392,7 @@ function renderOdds() {
     const n = ticketsFor(budget, game);
     const sim = simulate(game, n);
     const chanceAny = (1 - Math.pow(1 - game.p_any, n)) * 100;
-    const chanceProfit = (1 - Math.pow(1 - game.p_profit, n)) * 100;
+    const chanceProfit = sim.ahead * 100;
 
     // Quick stats row
     html.push(`<div class="odds-row">`);
@@ -388,7 +413,7 @@ function renderOdds() {
     html.push(`  <div class="detail-row"><span>Expected winnings</span><b>${money(sim.mean)}</b><small class="muted">(average)</small></div>`);
     html.push(`  <div class="detail-row"><span>Typical outcome</span><b>${money(sim.median)}</b><small class="muted">(median win)</small></div>`);
     html.push(`  <div class="detail-row"><span>Best 10% get</span><b>${money(sim.p90)}</b><small class="muted">(90th percentile)</small></div>`);
-    html.push(`  <div class="detail-row"><span>House edge cost</span><b class="neg">${money(sim.spent - sim.mean)}</b><small class="muted">typical loss</small></div>`);
+    html.push(`  <div class="detail-row"><span>House edge cost</span><b class="neg">${money(sim.spent - sim.mean)}</b><small class="muted">model average, not a typical result</small></div>`);
     html.push(`  <div class="detail-row"><span>Big win odds</span><b>${sim.big ? pct(sim.big) : '&lt;1%'}</b><small class="muted">(5× or more)</small></div>`);
     html.push(`</div>`);
 
@@ -543,5 +568,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
 }
 load(); loadHotspots();
+
 setInterval(tick, 1000);
 setInterval(() => { load(true); loadHotspots(); }, POLL_MS);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Scratchtastic by Harpstar</title>
   <meta name="description" content="Smart rankings for Washington Lottery scratch tickets, updated automatically.">
-  <meta name="theme-color" content="#0a0806">
+  <meta name="theme-color" content="#080e10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Scratchtastic">
@@ -16,8 +16,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refresh.css">
+  <link rel="stylesheet" href="flair.css">
+  <link rel="stylesheet" href="playful.css">
 </head>
 <body>
+<div id="money-rain" aria-hidden="true"></div>
 <header class="top">
   <div class="brand">
     <img src="icons/icon.svg" alt="" width="32" height="32">
@@ -27,17 +31,29 @@
 </header>
 
 <section class="hero" aria-label="Scratchtastic by Harpstar">
+  <p class="hero-eyebrow">WASHINGTON SCRATCH • THE NUMBERS, EXPLAINED</p>
   <div class="burst" id="burst" aria-hidden="true"></div>
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver" id="harpstar-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="by Harpstar">by Harpstar</span></p>
-  <p class="tagline">Smart picks for Washington scratch tickets</p>
+  <p class="tagline">A little sparkle. A clearer picture.</p>
+  <p class="hero-description">Explore the games. Understand the odds. Keep your spending in perspective.</p>
+  <figure class="wealth-scene">
+    <img src="assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
+    <figcaption>All the sparkle. Know what the numbers mean.</figcaption>
+  </figure>
+  <button class="motion-toggle ghost" id="motion-toggle" type="button" aria-pressed="false">Pause money animation</button>
+  <nav class="explore-nav" aria-label="Explore Scratchtastic">
+    <a class="nav-primary" href="#pick">Explore games <span aria-hidden="true">↗</span></a>
+    <a href="#understand-your-odds">Understand the odds</a>
+    <a href="#tracker">My results</a>
+  </nav>
 </section>
 
 <audio id="theme-audio" src="scratchtastic.mp3" preload="none"></audio>
 <audio id="jackpot-audio" src="jackpot.mp3" preload="none"></audio>
 
 <section class="status" id="status" aria-live="polite">
-  <div class="timer">
+  <div class="timer" role="group" aria-label="Automatic data check countdown">
     <svg viewBox="0 0 36 36" class="ring" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" id="ring-fg"/></svg>
     <div><small>Next auto-check</small><b id="countdown">--:--</b></div>
   </div>
@@ -51,6 +67,21 @@
 <div id="banner" class="banner" hidden></div>
 
 <main>
+  <section class="card ticket-showcase" id="ticket-showcase"><div class="head"><div><p class="eyebrow">THE TICKET GALLERY</p><h2>Take a closer look.</h2></div><a href="#all-games">See all games ↗</a></div><p class="muted">Browse the artwork. Tap a ticket for its prize breakdown. This gallery is not a recommendation.</p><div id="ticket-gallery" class="ticket-gallery"><p class="muted">Loading ticket pictures…</p></div></section>
+  <section class="visual-primer" aria-label="Three things to know before playing">
+    <a href="#understand-your-odds" class="primer-card">
+      <span class="primer-art" aria-hidden="true">🎟️</span><span class="eyebrow">01 / THE TICKET</span>
+      <h2>A prize isn't always profit.</h2><p>Spend $40, win $20: your overall result is a $20 loss.</p>
+    </a>
+    <a href="#average-return-guide" class="primer-card">
+      <span class="primer-art" aria-hidden="true">🪙</span><span class="eyebrow">02 / THE RETURN</span>
+      <h2>An average isn't a promise.</h2><p>A modeled 70% return is an average payout, not a 70% chance to win.</p>
+    </a>
+    <a href="#average-return-guide" class="primer-card">
+      <span class="primer-art" aria-hidden="true">💰</span><span class="eyebrow">03 / THE BIG PICTURE</span>
+      <h2>A score can't pick a winner.</h2><p>Compare the model, understand its limits, and keep your spending limit.</p>
+    </a>
+  </section>
   <section class="card pick-card" id="pick">
     <form id="budget-form" class="budget">
       <label for="budget">My budget today</label>
@@ -72,6 +103,49 @@
     <div id="odds-result" class="odds-result"></div>
   </section>
 
+  <section class="card how" id="understand-your-odds">
+    <h2>When and where can you really win?</h2>
+    <p>Public prize numbers cannot identify a winning ticket, lucky store, or winning hour. They can help you understand the risks and compare games under stated assumptions.</p>
+    <details>
+      <summary>A prize is not always a profit</summary>
+      <p>A $10 ticket paying $10 breaks even. Buy four $10 tickets and receive one $20 prize: you won a prize but lost $20 overall. “Come out ahead” below means total payouts exceed the cost of the entire simulated purchase.</p>
+      <p>If each ticket has a 1-in-4 chance of a prize, four independent draws have about a 68% chance of at least one prize and a 32% chance of none. Four tickets do not guarantee a winner. Our independent-draw model does not describe the exact contents of a finite pack.</p>
+    </details>
+    <details>
+      <summary>When: check the information, not a lucky hour</summary>
+      <p>This app has no evidence that mornings, paydays, losing streaks, or buying after someone loses improve your chance. Refreshing data does not change a printed ticket.</p>
+      <p>Check the exact game number, publication date, and official remaining-prize report before buying. Zero unclaimed top prizes means that top prize is unavailable; smaller prizes may remain. An unclaimed prize may already be on a sold ticket awaiting a claim. The snapshot date above is not the robot's last check.</p>
+    </details>
+    <details>
+      <summary>Where: winning stores show history</summary>
+      <p>Past winners do not locate the next winner. A busy store can have more winners simply because it sells more tickets. Fair comparisons need sales totals, game mix, and matching time periods. This app does not have those denominators or live pack inventories.</p>
+      <p>Use store information for convenience and to ask whether a particular game is in stock. A “hot” history does not justify extra travel or spending. A store without a reported winner is not shown to be due.</p>
+    </details>
+    <details>
+      <summary>What the remaining-prize model assumes</summary>
+      <p>Estimated tickets remaining = published overall odds × unclaimed winning prizes. This assumes winners and losers leave the pool proportionally and claims track sales. Claim delays, sold but unclaimed tickets, and withdrawn stock can break that assumption.</p>
+      <p>The formula holds the model's chance of any prize at the published rate by construction. It does not prove today's odds have improved. “Prizes claimed” is not a measured percentage of tickets sold. Actual store stock and sell-out dates are unknown.</p>
+      <p>Counts need a denominator: one prize among 10,000 tickets gives a higher chance than ten among a million. Our denominator is estimated, so top-prize chances and return comparisons remain uncertain.</p>
+    </details>
+    <details id="average-return-guide">
+      <summary>Average return, typical outcomes, and the score</summary>
+      <figure style="margin:16px 0">
+        <a href="assets/understanding-the-odds.png" target="_blank" rel="noopener" aria-label="Open the odds infographic at full size">
+          <img src="assets/understanding-the-odds.png" width="1024" height="1536" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px" alt="Scratchtastic infographic: average return is not your payout; 3,000 simulated sessions cannot rule out rare prizes; the 45%, 30%, and 25% rating weights are not a chance of winning. Full explanation below.">
+        </a>
+        <figcaption class="fineprint">Tap the image to enlarge. The same explanation is available as text below.</figcaption>
+      </figure>
+      <p>Illustration: a $10 ticket with a modeled 70% return averages $7 paid back and $3 lost. That does not predict a $7 payout on your ticket. Rare large prizes can pull the average far above the typical result.</p>
+      <p>Average return uses every listed prize probability and value. Typical results and the chance of finishing ahead use 3,000 simulated sessions. A rare prize absent from those sessions is not impossible. Unknown prize values count as $0 in cash calculations. Annuities use nominal totals, not present cash value; amounts are before tax.</p>
+      <p>The rating is a chosen comparison formula, not a win percentage or a validated betting advantage. It combines estimated return (45%), change from launch (30%), and relative retention of the top three prize tiers (25%). These depend on overlapping prize data. A high score does not establish a profitable opportunity.</p>
+    </details>
+    <details>
+      <summary>Make the decision before spending</summary>
+      <p>Set an entertainment limit first. Compare any-prize chance, net-profit chance, and potential loss separately. Check the official game information. A budget is a limit, not a target: keep unspent money. More tickets increase spending as well as the chance of a prize; for a negative-return game they also increase expected losses. Prior losses do not create a recovery opportunity.</p>
+      <p>Use My results to record every purchase and payout, including winnings spent again. Net result = all payouts minus all spending.</p>
+    </details>
+    <p class="fineprint">Official references: <a href="https://walottery.com/Scratch/PrizeOdds.aspx">WA prize odds</a> · <a href="https://walottery.com/Scratch/TopPrizesRemaining.aspx">Remaining prizes</a> · <a href="https://www.walottery.com/Scratch/Disclaimers.aspx">Availability limitations</a>.</p>
+  </section>
   <section class="card" id="new-tickets">
     <div class="head"><h2>🆕 New tickets</h2><button id="notify-btn" class="ghost small" type="button">Alert me</button></div>
     <div class="scroller" id="new-list"></div>
@@ -149,12 +223,12 @@
       <summary>How the Value Rating works</summary>
       <p>Each game scores 0–100 based on:</p>
       <ul>
-        <li><b>Return value (45%)</b> — how much you typically get back per dollar on unsold tickets.</li>
+        <li><b>Return value (45%)</b> — model average return per dollar, not a typical payout.</li>
         <li><b>Prize pattern (30%)</b> — how odds have changed since launch. Better if big prizes outlast small ones.</li>
         <li><b>Premium prize share (25%)</b> — what % of wins come from the top 3 prizes vs. all wins.</li>
         <li>Games where <b>the big prize is gone</b> score 45% lower and show "Skip".</li>
       </ul>
-      <p><b>Your win chance</b> is simulated 3,000 times at your budget using real remaining odds.</p>
+      <p><b>Session outcomes</b> are simulated 3,000 times using estimated probabilities. See the guide above for limitations. The score is not a win probability.</p>
       <p>Unsold tickets estimated as: overall odds × wins left. Lottery reports claimed wins, so unclaimed winners may still show as available.</p>
     </details>
     <details>
@@ -220,5 +294,6 @@
 </footer>
 <script src="app.js"></script>
 <script src="slots.js"></script>
+<script src="flair.js"></script>
 </body>
 </html>
