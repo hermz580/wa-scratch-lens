@@ -14,7 +14,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api 'repos/$GITHUB_REPOSITORY/actions/workflows/deploy-cloudflare-pages.yml/runs?branch=main&per_page=5' --jq '.workflow_runs[] | "run=\(.id) status=\(.status) conclusion=\(.conclusion) sha=\(.head_sha[0:9]) url=\(.html_url)"' || true
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-cloudflare-pages.yml/runs?branch=main&per_page=5" --jq '.workflow_runs[] | "run=\(.id) status=\(.status) conclusion=\(.conclusion) sha=\(.head_sha[0:9]) url=\(.html_url)"' || true
           echo '---'
           # Test public heartbeat endpoint without trusting HTML fallbacks.
           for url in https://scratchtastic.pages.dev/data/robot.json https://harpstarunlimited.com/scratchtastic/data/robot.json; do
