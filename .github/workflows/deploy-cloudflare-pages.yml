@@ -1,0 +1,120 @@
+name: Publish Scratchtastic to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/deploy-cloudflare-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scratchtastic-cloudflare-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate complete static site and robot status
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from datetime import datetime
+          import json
+          root = Path("docs")
+          files = [
+            "index.html", "app.js", "slots.js", "flair.js", "styles.css",
+            "refresh.css", "flair.css", "playful.css", "sw.js",
+            "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
+            "data/latest.json", "data/hotspots.json"
+          ]
+          for item in files:
+            f = root / item
+            assert f.is_file() and f.stat().st_size > 0, f"Missing release asset: {item}"
+          for item in ("assets/gold-ticket-scene.png", "assets/understanding-the-odds.png"):
+            assert (root/item).read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a"), f"Not a PNG: {item}"
+          index = (root/"index.html").read_text()
+          app = (root/"app.js").read_text()
+          for part in ("assets/gold-ticket-scene.png",'id="countdown"',"understand-your-odds"):
+            assert part in index, f"Restored UI missing {part}"
+          for part in ("const DATA_URL = 'data/latest.json'","const ROBOT_STATUS = 'data/robot.json'","function tick()"):
+            assert part in app, f"Clock/data integration missing {part}"
+          latest = json.loads((root/"data/latest.json").read_text())
+          assert latest.get("games") and latest.get("generated_at"), "Data file invalid"
+          status = root / "data/robot.json"
+          if not status.exists():
+            stamp = latest["generated_at"]
+            datetime.fromisoformat(stamp.replace("Z","+00:00"))
+            status.write_text(json.dumps({"at":stamp,"ok":not bool(latest.get("errors"))},separators=(",",":"))+chr(10))
+            print("Recovered status from actual data-generation timestamp; not deploy time.")
+          else:
+            obj = json.loads(status.read_text())
+            assert "at" in obj and "ok" in obj, "Invalid robot status"
+          print("Release valid:",len(latest["games"]),"games, original art, timer.")
+          PY
+          node --check docs/app.js
+          node --check docs/flair.js
+          node --check docs/slots.js
+          node --check docs/sw.js
+
+      - name: Save complete Cloudflare upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: scratchtastic-cloudflare-site
+          path: docs/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Deploy to existing scratchtastic Pages project if authorized
+        id: deploy
+        shell: bash
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN_ALT: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_ACCOUNT_VAR: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          TOKEN="${CF_TOKEN:-$CF_TOKEN_ALT}"
+          ACCOUNT="${CF_ACCOUNT:-$CF_ACCOUNT_VAR}"
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::warning::Cloudflare NOT deployed: missing CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID. The complete site artifact is attached for upload into the existing scratchtastic Pages project."
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
+            echo "## Scratchtastic release packaged, not published" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add Cloudflare credentials in GitHub Actions Secrets, then re-run, or upload the artifact to the EXISTING scratchtastic Cloudflare Pages project. Do not create a second project." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          export CLOUDFLARE_API_TOKEN="$TOKEN"
+          export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
+          npx --yes wrangler@3 pages deploy docs --project-name=scratchtastic --branch=main
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+          echo "## Cloudflare publish requested, checking live HTML and artwork" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify actual public restored HTML and PNG
+        if: steps.deploy.outputs.deployed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -LsS --max-time 20 -o /tmp/scratch-home -w '%{http_code}' https://scratchtastic.pages.dev/)
+            type=$(curl -LsS --max-time 20 -o /tmp/scratch-hero -w '%{content_type}' https://scratchtastic.pages.dev/assets/gold-ticket-scene.png)
+            if [ "$code" = '200' ] && grep -q 'gold-ticket-scene.png' /tmp/scratch-home && [[ "$type" == image/png* ]]; then
+              echo "Verified restored production page and artwork."
+              exit 0
+            fi
+            echo "Attempt $i: cloudflare page not yet updated (html=$code, hero=$type)."
+            sleep 8
+          done
+          echo "::error::Publish requested but live restored assets still unavailable."
+          exit 1
