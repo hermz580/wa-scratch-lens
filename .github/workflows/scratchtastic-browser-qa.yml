@@ -1,0 +1,68 @@
+name: Scratchtastic live browser smoke test
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  live-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Run real browser against Cloudflare and Harpstar URLs
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json, os
+          os.makedirs("screenshots",exist_ok=True)
+          results=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            for name,base in [("pages","https://scratchtastic.pages.dev/"),("harpstar","https://harpstarunlimited.com/scratchtastic/")]:
+              for device,w,h in [("phone",390,844),("desktop",1280,800)]:
+                page=browser.new_page(viewport={"width":w,"height":h},device_scale_factor=1)
+                problems=[]
+                page.on("pageerror", lambda err: problems.append(str(err)))
+                page.goto(base,wait_until="domcontentloaded",timeout=45000)
+                page.wait_for_timeout(3000)
+                image=page.locator(".wealth-scene img").evaluate("(e)=>({loaded:e.complete&&e.naturalWidth>0,width:e.naturalWidth})")
+                countdown=page.locator("#countdown").inner_text()
+                status=page.locator("#changed-line").inner_text()
+                gallery=page.locator(".gallery-ticket").count()
+                rain=page.locator(".falling-money").count()
+                faq=page.locator("#understand-your-odds details").count()
+                overflow=page.evaluate("document.documentElement.scrollWidth > innerWidth")
+                print(json.dumps({"site":name,"screen":device,"hero":image,"timer":countdown,"status":status,"gallery":gallery,"rain":rain,"faq":faq,"overflow":overflow,"errors":problems}),flush=True)
+                assert image["loaded"], "Original artwork did not load"
+                assert countdown not in ("--:--",""), "Timer not initialized"
+                assert gallery>0, "Live lottery data did not populate gallery"
+                assert rain>=12, "Animation not initialized"
+                assert faq>=5, "Original FAQ missing"
+                assert not overflow, "Horizontal overflow on "+device
+                assert not problems, "Browser JS error: "+str(problems)
+                page.locator("#motion-toggle").click()
+                assert "money-paused" in (page.locator("body").get_attribute("class") or ""),"Animation toggle broken"
+                page.locator(".gallery-ticket").first.click()
+                assert page.locator("#detail").evaluate("(x)=>x.open"),"Ticket detail broken"
+                page.locator("#detail-close").click()
+                page.locator("#understand-your-odds details").first.locator("summary").click()
+                assert page.locator("#understand-your-odds details").first.evaluate("(x)=>x.open"),"FAQ click broken"
+                page.locator("#slots-fab").click()
+                assert page.locator("#slots").evaluate("(x)=>x.classList.contains('open')"), "Slots panel broken"
+                page.locator("#slots-close").click()
+                page.screenshot(path="screenshots/"+name+"-"+device+".png",full_page=False)
+                results.append(name+"-"+device)
+                page.close()
+            browser.close()
+          print("PASS", ",".join(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scratchtastic-live-browser-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
