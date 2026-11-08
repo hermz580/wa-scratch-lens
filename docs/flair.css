@@ -1,0 +1,31 @@
+body { isolation:isolate; }
+#money-rain { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; contain:strict; }
+.falling-money { position:absolute; top:-100px; left:var(--left); animation:money-fall var(--duration) linear var(--delay) infinite; opacity:0; display:grid; place-items:center; font:800 24px Georgia,serif; }
+.falling-money.coin { width:34px;height:34px;border-radius:50%;color:#7b4c0c;border:3px double #ffe6a0;background:linear-gradient(120deg,#f6dd8f,#b77b19,#ffdc6d);box-shadow:2px 3px 0 #744b12; }
+.falling-money.note { width:65px;height:32px;color:#cfdaad;border:3px double #a4c48d;background:#245343;border-radius:3px; }
+.falling-money.bag { font-size:42px; }
+.falling-money.ticket { width:37px;height:57px;color:#f5d785;border:3px dashed #e8cb86;border-radius:5px;background:linear-gradient(145deg,#1a6651 45%,#aeb5b2 46%,#e6e3d1 72%,#18583f 73%); }
+@keyframes money-fall { 0% { opacity:0;transform:translate3d(0,-60px,0) rotate(-20deg); } 8%,85% {opacity:.48;} 100% {opacity:0;transform:translate3d(var(--drift),calc(100vh + 180px),0) rotate(220deg);} }
+.money-paused .falling-money { animation-play-state:paused; opacity:.12; }
+.hero { padding-bottom:30px; }
+.wealth-scene { position:relative;max-width:780px;margin:24px auto 0;border:1px solid #edd28b55;border-radius:24px;overflow:hidden;background:#03130d;box-shadow:0 24px 65px #0008,0 0 55px #e5bd4310; }
+.wealth-scene img { display:block;width:100%;height:auto; }
+.wealth-scene figcaption { position:absolute;bottom:0;left:0;right:0;padding:32px 16px 16px;background:linear-gradient(transparent,#04130cf0);color:#f7e4ad;font-size:.9rem;letter-spacing:.04em; }
+.motion-toggle { margin-top:16px;min-height:44px;font-size:.8rem;background:#0c1c18;position:relative;z-index:1; }
+.visual-primer { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px; }
+.primer-card { display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid #f0cf7345;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#b7892520,transparent 70%),#10231f;box-shadow:0 12px 35px #0004;text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s; }
+.primer-art { align-self:center;font-size:58px;line-height:1.5;filter:drop-shadow(0 8px 12px #0005); }
+.primer-card h2 { font-size:1.15rem;color:#f5d586; }
+.primer-card p { font-size:.9rem;color:#c2cec6;margin-bottom:0; }
+@media(hover:hover) { .primer-card:hover { transform:translateY(-5px);border-color:#f4d68a; } }
+@media(max-width:650px) {
+  .visual-primer { grid-template-columns:1fr;gap:10px; }
+  .primer-card { display:grid;grid-template-columns:65px 1fr;padding:18px;column-gap:16px; }
+  .primer-art { grid-row:1/4;font-size:46px; }
+  .primer-card .eyebrow { margin-top:0; }
+  .primer-card h2,.primer-card p { grid-column:2; }
+  .wealth-scene { border-radius:16px; }
+  .wealth-scene figcaption { font-size:.75rem;padding-bottom:10px; }
+  .falling-money:nth-child(n+13) { display:none; }
+}
+@media(prefers-reduced-motion:reduce) { #money-rain { display:none; } .primer-card { transition:none; } }
