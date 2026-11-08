@@ -1,0 +1,115 @@
+name: Restore Scratchtastic original look (staging only)
+on:
+  push:
+    branches:
+      - restore/scratchtastic-original
+    paths:
+      - .github/workflows/restore-scratchtastic-original.yml
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover verified original assets and merge in the current timer
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib
+
+          site = 'https://0b0baad9.scratchtastic.pages.dev/'
+          root = Path('docs')
+          hashes = {
+              'index.html':'d56681ebd2894a187bd696501d7e5de0c1bcd41f084120093afa728860564176',
+              'app.js':'94befefa4da9fe21a1cb88a57cc28823dd560397daf630d02ba94934c8f05541',
+              'styles.css':'4a200f66241edb964b60da1c4414dd7795d179f2f16e7ea661c2349fe5f40b01',
+              'refresh.css':'3938dbd8c169900cb2ea265068b14a86cac771698106109e36b087df333e510b',
+              'flair.css':'b996f84254ea6c866a20cf1bb63d2b3dc6cbf0e62b887f90ec338d629c87bd4a',
+              'playful.css':'204c8b81e23ccf85dd0fd471069b43283aaab596af4c170945642163189eb276',
+              'flair.js':'dccf8e736f909905a25863768703bfd6808e153e7e272462ba3ac2ea61fcd2c5',
+              'slots.js':'b4057064ff0d1aaad6a9003afc271e889b217cbab7ca84c721237abb19da6611',
+              'assets/gold-ticket-scene.png':'714821b68130c0741e5449f8d8f3ec92046b0a5b46556bec7ebd12049b1b17fa',
+              'assets/understanding-the-odds.png':'aecd96baf290529ee2f0c01d45866d56cfabb30d8094e37e9f6ee21b8bd463ff',
+          }
+          current = (root/'app.js').read_text()
+          timer_start = current.index('// The scheduled robot')
+          timer_end = current.index('function budget()', timer_start)
+          timer = current[timer_start:timer_end]
+          assert 'function tick()' in timer and 'function loadRobot()' in timer
+          retrieved = {}
+          for path, expected_hash in hashes.items():
+              with urlopen(Request(site + path, headers={'User-Agent':'Scratchtastic owner restoration'}), timeout=45) as response:
+                  content = response.read()
+              actual = hashlib.sha256(content).hexdigest()
+              if actual != expected_hash:
+                  raise ValueError(f'{path}: content does not match owner-provided ZIP; refusing restore')
+              retrieved[path] = content
+
+          html = retrieved['index.html'].decode('utf-8').replace('\r\n','\n')
+          old_status = '<section class="status" id="status" aria-live="polite">\n  <div class="status-lines">'
+          new_status = '''<section class="status" id="status" aria-live="polite">
+            <div class="timer" role="group" aria-label="Automatic data check countdown">
+              <svg viewBox="0 0 36 36" class="ring" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" id="ring-fg"/></svg>
+              <div><small>Next auto-check</small><b id="countdown">--:--</b></div>
+            </div>
+            <div class="status-lines">'''
+          assert old_status in html
+          html = html.replace(old_status, new_status)
+          html = html.replace('<span id="changed-line"></span>', '<span id="changed-line"></span>\n    <span id="sync-line" class="sync-time"></span>')
+          html = html.replace('content="#0a0806"','content="#080e10"')
+
+          js = retrieved['app.js'].decode('utf-8').replace('\r\n','\n')
+          js = js.replace('https://hermz580.github.io/wa-scratch-lens/data/latest.json', 'data/latest.json')
+          js = js.replace('https://hermz580.github.io/wa-scratch-lens/data/hotspots.json', 'data/hotspots.json')
+          a = js.index('function renderStatus()')
+          b = js.index('function renderTicketGallery()',a)
+          js = js[:a] + timer + js[b:]
+          load_decl = 'async function load(quiet = false) {'
+          assert load_decl in js
+          js = js.replace(load_decl, load_decl + '\n  loadRobot();',1)
+          assert 'setInterval(() => { load(true); loadHotspots(); }, POLL_MS);' in js
+          js = js.replace('setInterval(() => { load(true); loadHotspots(); }, POLL_MS);','setInterval(tick, 1000);\nsetInterval(() => { load(true); loadHotspots(); }, POLL_MS);')
+
+          css = retrieved['refresh.css'].decode('utf-8') + '''
+          /* Current clock, restored original jade/gold panel */
+          #status::before{display:none}#status{display:flex;align-items:center;gap:16px}
+          #status .timer{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:8px}
+          #status .timer div{display:flex;flex-direction:column}
+          #status .timer b{color:#f3cf79}#status .status-lines{flex:1;min-width:0}
+          #status .sync-time{color:#b9cfc4;font-size:.73rem}
+          @media(max-width:520px){#status{flex-direction:column;align-items:stretch}}
+          '''
+          for path, content in retrieved.items():
+              target = root/path
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(content)
+          (root/'index.html').write_text(html)
+          (root/'app.js').write_text(js)
+          (root/'refresh.css').write_text(css)
+          sw = (root/'sw.js').read_text()
+          assert 'scratch-lens-shell-v8' in sw
+          sw = sw.replace('scratch-lens-shell-v8','scratch-lens-shell-v9')
+          sw = sw.replace("'styles.css',", "'styles.css', 'refresh.css', 'flair.css', 'playful.css', 'flair.js', 'assets/gold-ticket-scene.png', 'assets/understanding-the-odds.png',")
+          (root/'sw.js').write_text(sw)
+          assert (root/'data/latest.json').exists(), 'Do not deploy without current robot data'
+          print('Verified exact user-provided artwork. Preserved docs/data and timer.')
+          PY
+          node --check docs/app.js
+          node --check docs/flair.js
+          node --check docs/slots.js
+          node --check docs/sw.js
+          git config user.name scratchtastic-restore-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add docs/index.html docs/app.js docs/styles.css docs/refresh.css docs/flair.css docs/playful.css docs/flair.js docs/slots.js docs/assets docs/sw.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Restore Scratchtastic original money-bag design and Q&A; retain synced clock'
+            git push origin HEAD:restore/scratchtastic-original
+          fi
