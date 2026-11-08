@@ -1,0 +1,31 @@
+name: Diagnose Scratchtastic public deployment
+on:
+  push:
+    branches: [diagnostics/scratchtastic-cloudflare-20261108]
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check live HTML and asset availability without secrets
+        shell: bash
+        run: |
+          set +e
+          for host in 'https://scratchtastic.pages.dev/' 'https://harpstarunlimited.com/scratchtastic/' 'https://0b0baad9.scratchtastic.pages.dev/'; do
+            echo "==== BASE: $host"
+            f=$(mktemp)
+            curl -LsS --max-time 22 -D /tmp/resp-headers -o "$f" -w 'http=%{http_code} final=%{url_effective} bytes=%{size_download}\n' "$host"
+            grep -im 4 '^\(content-type:\|location:\|cache-control:\|cf-cache-status:\)' /tmp/resp-headers || :
+            for pattern in 'gold-ticket-scene.png' 'id="countdown"' 'understand-your-odds' 'Money animation' 'Smart picks for Washington'; do
+              if grep -Fq "$pattern" "$f"; then echo "HTML has $pattern"; else echo "HTML missing $pattern"; fi
+            done
+          done
+          for asset in 'app.js' 'assets/gold-ticket-scene.png' 'assets/understanding-the-odds.png' 'data/latest.json' 'data/robot.json'; do
+            for host in 'https://scratchtastic.pages.dev/' 'https://harpstarunlimited.com/scratchtastic/'; do
+              echo "ASSET $host$asset"
+              curl -LsS --max-time 22 -o /tmp/out -w 'http=%{http_code} final=%{url_effective} bytes=%{size_download} type=%{content_type}\n' "$host$asset"
+              if [ "$asset" = "app.js" ]; then
+                grep -om 2 "const DATA_URL = '[^']*'" /tmp/out || :
+                grep -q 'function tick()' /tmp/out && echo "clock-function=yes" || echo "clock-function=no"
+              fi
+            done
+          done
