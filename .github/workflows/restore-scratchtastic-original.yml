@@ -95,7 +95,7 @@ jobs:
           (root/'app.js').write_text(js)
           (root/'refresh.css').write_text(css)
           sw = (root/'sw.js').read_text()
-          assert 'scratch-lens-shell-v8' in sw
+          assert 'scratch-lens-shell-v8' in sw or 'scratch-lens-shell-v9' in sw
           sw = sw.replace('scratch-lens-shell-v8','scratch-lens-shell-v9')
           sw = sw.replace("'styles.css',", "'styles.css', 'refresh.css', 'flair.css', 'playful.css', 'flair.js', 'assets/gold-ticket-scene.png', 'assets/understanding-the-odds.png',")
           (root/'sw.js').write_text(sw)
@@ -108,7 +108,9 @@ jobs:
           node --check docs/sw.js
           git config user.name scratchtastic-restore-bot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add docs/index.html docs/app.js docs/styles.css docs/refresh.css docs/flair.css docs/playful.css docs/flair.js docs/slots.js docs/assets docs/sw.js
+          git add docs/index.html docs/app.js docs/styles.css docs/refresh.css docs/flair.css docs/playful.css docs/flair.js docs/slots.js docs/sw.js
+          # The repo ignores all PNGs except icons; intentionally include verified owner artwork.
+          git add -f docs/assets/gold-ticket-scene.png docs/assets/understanding-the-odds.png
           if ! git diff --cached --quiet; then
             git commit -m 'Restore Scratchtastic original money-bag design and Q&A; retain synced clock'
             git push origin HEAD:restore/scratchtastic-original
