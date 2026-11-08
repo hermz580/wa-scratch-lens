@@ -1,5 +1,6 @@
 name: Diagnose Scratchtastic public deployment
 on:
+  pull_request:
   push:
     branches: [diagnostics/scratchtastic-cloudflare-20261108]
 jobs:
