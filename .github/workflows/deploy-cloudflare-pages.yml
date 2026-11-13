@@ -8,6 +8,12 @@ on:
       - 'docs/**'
       - '.github/workflows/deploy-cloudflare-pages.yml'
   workflow_dispatch:
+  # GITHUB_TOKEN pushes do not trigger other workflows. Chain publishing
+  # explicitly after the scheduled data workflow finishes.
+  workflow_run:
+    workflows: ["Update lottery data"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -18,6 +24,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
