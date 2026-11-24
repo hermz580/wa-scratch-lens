@@ -10,6 +10,30 @@ ROOT = Path(__file__).parent / "docs"
 BASE = "https://harpstarunlimited.com/scratchtastic/"
 
 
+def launch_facts(game: dict) -> dict:
+    """Exact launch-day numbers from the printed prize table (no model).
+
+    Returns None for any value whose inputs are missing; an unknown prize value
+    makes the cash return a floor instead of silently counting it as $0.
+    """
+    printed = float(game.get("printed") or 0)
+    price = float(game["cost"])
+    tiers = game.get("tiers") or []
+    if printed <= 0 or not tiers:
+        return {"any": None, "profit": None, "return": None, "return_is_floor": False}
+    any_prize = sum(int(t["total"]) for t in tiers) / printed
+    profit = sum(int(t["total"]) for t in tiers if t.get("value") is not None and t["value"] > price) / printed
+    cash = sum(int(t["total"]) * t["value"] for t in tiers if t.get("value") is not None)
+    return {"any": any_prize, "profit": profit, "return": cash / printed / price,
+            "return_is_floor": any(t.get("value") is None for t in tiers)}
+
+
+def one_in(p: float | None) -> str:
+    if not p:
+        return "unknown"
+    return f"1 in {1 / p:,.1f}" if p >= 0.1 else f"1 in {1 / p:,.0f}"
+
+
 def build_pages(root: Path = ROOT) -> list[Path]:
     payload = json.loads((root / "data" / "latest.json").read_text(encoding="utf-8"))
     games = payload["games"]
@@ -37,10 +61,19 @@ def build_pages(root: Path = ROOT) -> list[Path]:
             kind = "Unknown cash value" if value is None else ("Profit on one ticket" if value > price else "Break even on one ticket" if value == price else "Less than ticket price")
             rows.append(f'<tr><td>{escape(str(tier["label"]))}</td><td>{kind}</td><td>{int(tier["rem"]):,} of {int(tier["total"]):,} unclaimed</td></tr>')
         rows_html = "\n".join(rows)
+        facts = launch_facts(game)
+        floor = "at least " if facts["return_is_floor"] else ""
+        ret = "unknown" if facts["return"] is None else f"{floor}{round(facts['return'] * 100)}¢"
+        top = (game.get("tiers") or [{}])[0]
+        top_line = f"{escape(str(top['label']))} top prize" if top.get("total") else "Top prize status unknown"
+        summary = (f"{name}: any prize {one_in(facts['any'])}, a prize above the ${price:,.0f} price {one_in(facts['profit'])}, "
+                   f"{ret} cash back per $1 at launch. Dated report, not live inventory.")
         page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} Game #{number} Prize Report | Scratchtastic</title>
-<meta name="description" content="Dated Washington scratch game #{number} prize report and plain-language prize ladder. Reported claims are not live ticket inventory.">
+<meta name="description" content="{summary}">
+<meta property="og:type" content="article"><meta property="og:title" content="{name} · Washington scratch game #{number}">
+<meta property="og:description" content="{summary}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{image}">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="../../icons/favicon.ico" sizes="any">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
 <link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../refresh.css"><link rel="stylesheet" href="../../probability.css">
@@ -48,9 +81,16 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 <main><article class="card probability-lab"><p class="eyebrow">WASHINGTON GAME #{number} / DATED REPORT</p>
 <h1>{name}</h1><p>Ticket price: <b>${price:,.2f}</b>. Published overall prize odds: <b>about 1 in {escape(str(game.get("odds", "unknown")))}</b>. Published odds may be rounded.</p>
 <p><img src="{image}" alt="{name} scratch ticket art" width="220" loading="lazy"></p>
+<div class="truth" role="group" aria-label="Four separate questions about this game">
+<div class="truth-cell"><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell"><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell"><small>Cash returned per $1</small><b>{ret}</b><span>long-run average at launch, before tax; the rest is the expected loss</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell"><small>Top prizes unclaimed</small><b>{int(top.get("rem", 0)):,} of {int(top.get("total", 0)):,}</b><span>{top_line}; unclaimed is not the same as unsold</span><span class="ev ev-published">Published</span></div>
+</div>
+<p class="fineprint"><b>Derived</b> = exact arithmetic on the printed prize table ({int(float(game.get("printed") or 0)):,} tickets printed). <b>Published</b> = reported by Washington's Lottery. Today's odds depend on which tickets are still unsold, which is not public.</p>
 <p><b>Source timestamp:</b> {escape(str(stamp))}. <b>Scratchtastic file generated:</b> {escape(str(generated))}.</p>
 <h2>Reported prize ladder</h2><div class="table-wrap"><table class="prize-table"><thead><tr><th>Prize</th><th>Meaning</th><th>Claim report</th></tr></thead><tbody>{rows_html}</tbody></table></div>
-<p class="fineprint">Published: price, rounded overall odds, and prize claim counts. Derived: the one-ticket prize categories above. Modeled odds are intentionally omitted here because actual unsold inventory is unknown. “Unclaimed” does not mean a prize ticket is still on sale; it may already be sold or awaiting a claim.</p>
+<p class="fineprint">Published: price, rounded overall odds, and prize claim counts. Derived: the launch figures and one-ticket prize categories above. Modeled odds are intentionally omitted here because actual unsold inventory is unknown. “Unclaimed” does not mean a prize ticket is still on sale; it may already be sold or awaiting a claim.</p>
 <p>One ticket's profit and a whole session's profit differ. See <a href="../../learn-probability/">how scratch ticket odds work</a> or try the <a href="../../#probability-lab">hypothetical Probability Lab</a>.</p>
 <p class="fineprint">Official source: <a href="https://walottery.com/Scratch/explorer.aspx">Washington Lottery scratch explorer</a>. Check the current official report before making a decision.</p>
 </article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with Washington's Lottery.</p></footer></body></html>'''

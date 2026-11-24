@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const DATA_URL = 'data/latest.json';
 const POLL_MS = 5 * 60 * 1000;
 const PUBLISH_DELAY_MS = 4 * 60 * 1000; // scheduled job + Pages deploy take a few minutes
-const SIM_RUNS = 3000, SIM_MAX_TICKETS = 2000;
+const SIM_MAX_TICKETS = ScratchSession.MAX_TICKETS; // exact engine: docs/session.js
 // Where "Did you win?" emails go. Leave empty to hide the email button.
 const WIN_EMAIL = 'harpstarunlimited@gmail.com';
 const VERDICT = {best: 'Higher model score', good: 'Higher model value', fair: 'Fair', skip: 'Skip'};
@@ -34,39 +34,12 @@ function sourceLabel(text) { // "9/25/2026 12:35:05 AM" (Pacific time) -> "9/25 
   return m ? `${m[1]}/${m[2]} ${m[3]} ${m[4]} PT` : String(text);
 }
 
-// ---------- simulation ----------
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-
-/** Monte Carlo sessions: buy n tickets of game g, return outcome stats. */
+// ---------- exact session outcomes ----------
+/** Exact outcome probabilities for n independent tickets (see docs/session.js). */
 function simulate(g, n) {
   const key = `${g.id}:${n}:${data.generated_at}`;
-  if (simCache.has(key)) return simCache.get(key);
-  const tiers = g.tiers.filter(t => t.p > 0), cum = [], vals = [];
-  let acc = 0;
-  for (const t of tiers) { acc += t.p; cum.push(acc); vals.push(t.value || 0); }
-  const spent = n * g.cost, rand = rng(g.id * 7919 + n), totals = new Float64Array(SIM_RUNS);
-  let ahead = 0, even = 0, sum = 0, nothing = 0, some = 0, big = 0;
-  for (let r = 0; r < SIM_RUNS; r++) {
-    let won = 0;
-    for (let i = 0; i < n; i++) {
-      const u = rand();
-      if (u >= acc) continue;
-      let k = 0; while (u >= cum[k]) k++;
-      won += vals[k];
-    }
-    totals[r] = won; sum += won;
-    if (won > spent) ahead++;
-    if (won >= spent) even++;
-    if (won === 0) nothing++;
-    else if (won < spent) some++;
-    if (won >= spent * 5) big++;
-  }
-  totals.sort();
-  const res = {n, spent, ahead: ahead / SIM_RUNS, even: even / SIM_RUNS, mean: n * g.tiers.reduce((total, t) => total + t.p * (t.value || 0), 0),
-    nothing: nothing / SIM_RUNS, some: some / SIM_RUNS, back: (even - ahead) / SIM_RUNS, big: big / SIM_RUNS,
-    median: totals[Math.floor(SIM_RUNS / 2)], p10: totals[Math.floor(SIM_RUNS * 0.1)], p90: totals[Math.floor(SIM_RUNS * 0.9)]};
-  simCache.set(key, res);
-  return res;
+  if (!simCache.has(key)) simCache.set(key, ScratchSession.exactSession(g.tiers, g.cost, n));
+  return simCache.get(key);
 }
 const ticketsFor = (budget, g) => Math.min(SIM_MAX_TICKETS, Math.floor(budget / g.cost));
 
@@ -76,25 +49,55 @@ const OUTCOMES = [
   {key: 'some', label: 'Win some back, still down', cls: 'o-some', icon: '↘'},
   {key: 'back', label: 'Get exactly your money back', cls: 'o-back', icon: '＝'},
   {key: 'ahead', label: 'Come out ahead', cls: 'o-ahead', icon: '$'},
+  {key: 'unknown', label: 'Win a non-cash prize (cash value unknown)', cls: 'o-unknown', icon: '?'},
 ];
+const shownOutcomes = sim => OUTCOMES.filter(o => o.key !== 'unknown' || sim.unknown > 0);
 /** Round shares so the ten people always add up to 10. */
 function outOfTen(sim) {
-  const raw = OUTCOMES.map(o => sim[o.key] * 10), base = raw.map(Math.floor);
+  const raw = shownOutcomes(sim).map(o => sim[o.key] * 10), base = raw.map(Math.floor);
   let left = 10 - base.reduce((a, b) => a + b, 0);
   raw.map((r, i) => [r - base[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { base[i]++; left--; } });
   return base;
 }
 function outcomeBlock(sim) {
-  const ten = outOfTen(sim);
-  const people = OUTCOMES.flatMap((o, i) => Array(ten[i]).fill(`<span class="person ${o.cls}" title="${o.label}">${o.icon}</span>`)).join('');
-  const lines = OUTCOMES.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
+  const list = shownOutcomes(sim), ten = outOfTen(sim);
+  const people = list.flatMap((o, i) => Array(ten[i]).fill(`<span class="person ${o.cls}" title="${o.label}">${o.icon}</span>`)).join('');
+  const lines = list.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
+  const big = sim.big == null ? 'not calculated at this size' : sim.big > 0 ? `about 1 in ${whole(Math.max(1, 1 / sim.big))} tries` : 'impossible with these prizes';
   return `
     <div class="outcomes">
-      <p class="fineprint">Model estimate: independent draws, not a prediction for a ticket pack. Unknown prize values count as $0 in cash calculations; annuities use nominal totals before tax, not cash value. Rare prizes may be absent from 3,000 simulated sessions. The ten icons are rounded illustrations; use the percentages below for detail.</p><p class="outcome-head">If 10 people each spend <b>${money(sim.spent)}</b> this way:</p>
+      <p class="fineprint">${evidenceChip('modeled')} Exact math, not a simulation: every prize tier is included, even one-in-a-million prizes. It assumes each ticket is an independent draw at the modeled odds; the real unsold pool is unknown. Annuities use nominal totals before tax.</p><p class="outcome-head">If 10 people each spend <b>${money(sim.spent)}</b> this way:</p>
       <div class="people" aria-hidden="true">${people}</div>
       <ul class="outcome-list">${lines}</ul>
-      <p class="fineprint">Big wins (5× your money or more) happen in about ${sim.big ? `1 in ${whole(Math.max(1, 1 / sim.big))}` : 'not observed in this simulation; the chance is not necessarily zero'} tries. Typical cash back: ${money(sim.median)}. Average cost of playing: <b class="neg">${money(sim.spent - sim.mean)}</b>.</p>
+      ${sim.unknown > 0 ? `<p class="fineprint">A non-cash prize has no published cash value, so “come out ahead” is somewhere between <b>${pct(sim.ahead)}</b> and <b>${pct(sim.aheadHigh)}</b>. It is not counted as $0.</p>` : ''}
+      <p class="fineprint">Big wins (5× your money or more): ${big}. Typical cash back: ${money(sim.median)}. Average cost of playing: <b class="neg">${sim.meanIsFloor ? 'at most ' : ''}${money(sim.spent - sim.mean)}</b>.</p>
     </div>`;
+}
+
+// ---------- evidence: what kind of number is this? ----------
+const EVIDENCE = {
+  published: ['Published', 'Reported directly by Washington\'s Lottery'],
+  derived: ['Derived', 'Exact arithmetic on the published launch prize table'],
+  modeled: ['Modeled', 'Depends on an assumption: claims track sales, winners and losers leave the pool evenly'],
+  unknown: ['Unknown', 'The needed input is not public'],
+};
+function evidenceChip(kind) { const [label, why] = EVIDENCE[kind]; return `<span class="ev ev-${kind}" title="${why}">${label}</span>`; }
+/** Launch-day numbers from the printed prize table: exact, no model needed. */
+function launchFacts(g) {
+  const printed = g.printed || 0, sumBy = f => g.tiers.filter(f).reduce((s, t) => s + t.total, 0);
+  if (!printed) return {any: null, profit: null};
+  return {any: sumBy(() => true) / printed, profit: sumBy(t => t.value != null && t.value > g.cost) / printed};
+}
+const oneIn = p => p > 0 ? `1 in ${p >= 0.1 ? (1 / p).toFixed(1) : whole(1 / p)}` : '—';
+function truthPanel(g) {
+  const L = launchFacts(g), floor = g.rtp_is_floor ? '≥' : '';
+  const cell = (q, big, sub, kind) => `<div class="truth-cell"><small>${q}</small><b>${big}</b><span>${sub}</span>${evidenceChip(kind)}</div>`;
+  return `<div class="truth" role="group" aria-label="Four separate questions about ${safe(g.name)}">
+    ${cell('Any prize at all', oneIn(L.any), 'at launch, incl. prizes ≤ ticket price', 'derived')}
+    ${cell('A prize that beats the ticket price', oneIn(L.profit), `now ${oneIn(g.p_profit)} if the model holds`, 'derived')}
+    ${cell('Cash returned per $1', `${floor}${cents(g.rtp)}`, `long-run average · ${cents(g.launch_rtp)} at launch`, 'modeled')}
+    ${cell('Top prizes unclaimed', `${g.top_rem} of ${g.top_total}`, `${safe(g.top_label)} · unclaimed is not the same as unsold`, 'published')}
+  </div>`;
 }
 function tierKind(t, g) {
   if (t === g.tiers[0]) return ['Top prize', 'k-top'];
@@ -223,14 +226,14 @@ function renderPick() {
     <p class="eyebrow">Highest model score within your ${money(b)} limit</p>
     <button class="pick" data-id="${best.id}">
       ${thumb(best)}
-      <div class="pick-main"><h3>${safe(best.name)}</h3><p>${money(best.cost)} ticket · buy <b>${n}</b></p></div>
+      <div class="pick-main"><h3>${safe(best.name)}</h3><p>${money(best.cost)} ticket · <b>${n}</b> in this example</p></div>
       ${scoreBadge(best)}
     </button>
-    <ul class="reasons">${best.reasons.map(r => `<li>${safe(r)}</li>`).join('')}</ul>
+    ${truthPanel(best)}
     ${outcomeBlock(sim)}
     <p class="win-truth">${winTruth(best)}</p>
-    <p class="fineprint">Based on ${whole(SIM_RUNS)} simulated ${n}-ticket games using estimated odds. 1 in 10 lucky sessions got back ${money(sim.p90)} or more.</p>
-    ${alts.length ? `<p class="eyebrow">Other games to compare</p><div class="alts">${alts.map(g => `<button class="alt" data-id="${g.id}">${thumb(g)}<span>${safe(g.name)}<small>${money(g.cost)} · modeled ${cents(g.rtp)} back per dollar</small></span>${scoreBadge(g)}</button>`).join('')}</div>` : ''}`;
+    <p class="fineprint">Exact calculation for ${n} ticket${n === 1 ? '' : 's'}${n === SIM_MAX_TICKETS ? ' (capped at ' + SIM_MAX_TICKETS + ')' : ''}. 1 in 10 sessions get back ${sim.p90AtLeast ? 'at least ' : ''}${money(sim.p90)} or more.</p>
+    ${alts.length ? `<p class="eyebrow">Other games to compare</p><div class="alts">${alts.map(g => `<button class="alt" data-id="${g.id}">${thumb(g)}<span>${safe(g.name)}<small>${money(g.cost)} · beats ticket price ${oneIn(g.p_profit)} (model)</small></span>${scoreBadge(g)}</button>`).join('')}</div>` : ''}`;
 }
 
 function renderNew() {
@@ -266,7 +269,7 @@ function renderList() {
     <button class="row" data-id="${g.id}">
       <span class="rank">${i + 1}</span>${thumb(g)}
       <span class="row-main"><b>${safe(g.name)}${g.is_new ? ' <em class="tag-new">NEW</em>' : ''}</b>
-        <small>${money(g.cost)} · modeled return ${g.rtp_is_floor ? 'at least ' : ''}${cents(g.rtp)} per $1 · top ${safe(g.top_label)} ${g.top_rem}/${g.top_total} unclaimed</small>
+        <small>${money(g.cost)} · beats price ${oneIn(launchFacts(g).profit)} · ${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}/$1 modeled · top ${safe(g.top_label)} ${g.top_rem}/${g.top_total} unclaimed</small>
         <span class="bar"><i style="width:${Math.round((1 - g.sold_pct) * 100)}%"></i></span></span>
       ${scoreBadge(g)}
     </button>`).join('') || '<p class="muted">No games match.</p>';
@@ -279,17 +282,22 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · Rank ${g.rank} of ${data.game_count}</p>${scoreBadge(g)}</div></div>
-    <ul class="reasons">${g.reasons.map(r => `<li>${safe(r)}</li>`).join('')}</ul>
+    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · <a href="games/${g.id}/">Dated report ↗</a></p></div></div>
+    <p class="eyebrow">Four questions, four different answers</p>
+    ${truthPanel(g)}
+    <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
+      <p class="fineprint">Rank ${g.rank} of ${data.game_count}. The rating blends modeled return, change since launch and top-prize share. It has not been shown to predict results.</p>
+      <ul class="reasons">${g.reasons.map(r => `<li>${safe(r)}</li>`).join('')}</ul>
+    </details>
     <div class="stats four">
-      <div><small>Now return</small><b>${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}</b></div>
-      <div><small>Started at</small><b>${cents(g.launch_rtp)}</b></div>
+      <div><small>Return now ${evidenceChip('modeled')}</small><b>${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}</b></div>
+      <div><small>Return at launch ${evidenceChip('derived')}</small><b>${cents(g.launch_rtp)}</b></div>
       <div><small>Prize pattern change</small><b class="${drift >= 0 ? 'pos' : 'neg'}">${drift >= 0 ? '+' : ''}${drift.toFixed(1)}</b></div>
-      <div><small>Winning prizes claimed · derived</small><b>${pct(g.sold_pct)}</b></div>
-      <div><small>Published overall odds</small><b>About 1 in ${g.odds}</b></div>
-      <div><small>Modeled top-prize odds</small><b>${g.top_one_in ? `About 1 in ${whole(g.top_one_in)}` : '0 unclaimed reported'}</b></div>
-      <div><small>Modeled tickets remaining</small><b>${whole(g.est_remaining)}</b></div>
-      <div><small>Store stock / sell-out date</small><b>Unknown</b></div>
+      <div><small>Winning prizes claimed ${evidenceChip('derived')}</small><b>${pct(g.sold_pct)}</b></div>
+      <div><small>Overall odds ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b></div>
+      <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${g.top_one_in ? `About 1 in ${whole(g.top_one_in)}` : '0 unclaimed reported'}</b></div>
+      <div><small>Modeled ticket-equivalent ${evidenceChip('modeled')}</small><b>${whole(g.est_remaining)}</b></div>
+      <div><small>Store stock / sell-out ${evidenceChip('unknown')}</small><b>Unknown</b></div>
     </div>
     <p class="eyebrow">With ${money(n * g.cost)} (${n} ticket${n === 1 ? '' : 's'})</p>
     ${outcomeBlock(sim)}
@@ -402,17 +410,17 @@ function renderOdds() {
     const n = ticketsFor(budget, game);
     const sim = simulate(game, n);
     const chanceAny = (1 - Math.pow(1 - game.p_any, n)) * 100;
-    const chanceProfit = sim.ahead * 100;
+    const chanceProfit = sim.ahead * 100, profitRange = sim.unknown > 0.005 ? `${chanceProfit.toFixed(0)}–${(sim.aheadHigh * 100).toFixed(0)}%` : `${chanceProfit.toFixed(0)}%`;
 
     // Quick stats row
     html.push(`<div class="odds-row">`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Your tickets</div><div class="odds-stat-value">${n}</div></div>`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Win anything</div><div class="odds-stat-value">${chanceAny.toFixed(0)}%</div></div>`);
-    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Come ahead</div><div class="odds-stat-value">${chanceProfit.toFixed(0)}%</div></div>`);
+    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Come ahead</div><div class="odds-stat-value">${profitRange}</div></div>`);
     html.push(`</div>`);
 
     // Outcome breakdown (from simulation)
-    const outcomes = OUTCOMES.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b></li>`).join('');
+    const outcomes = shownOutcomes(sim).map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b></li>`).join('');
     html.push(`<div class="odds-deep-dive">`);
     html.push(`  <h3>What happens in 100 similar spends:</h3>`);
     html.push(`  <ul class="outcome-list">${outcomes}</ul>`);
@@ -420,11 +428,11 @@ function renderOdds() {
 
     // Win distribution detail
     html.push(`<div class="odds-detail">`);
-    html.push(`  <div class="detail-row"><span>Expected winnings</span><b>${money(sim.mean)}</b><small class="muted">(average)</small></div>`);
+    html.push(`  <div class="detail-row"><span>Expected cash winnings</span><b>${sim.meanIsFloor ? '≥' : ''}${money(sim.mean)}</b><small class="muted">(average)</small></div>`);
     html.push(`  <div class="detail-row"><span>Typical outcome</span><b>${money(sim.median)}</b><small class="muted">(median win)</small></div>`);
-    html.push(`  <div class="detail-row"><span>Best 10% get</span><b>${money(sim.p90)}</b><small class="muted">(90th percentile)</small></div>`);
+    html.push(`  <div class="detail-row"><span>Best 10% get</span><b>${sim.p90AtLeast ? '≥' : ''}${money(sim.p90)}</b><small class="muted">(90th percentile)</small></div>`);
     html.push(`  <div class="detail-row"><span>House edge cost</span><b class="neg">${money(sim.spent - sim.mean)}</b><small class="muted">model average, not a typical result</small></div>`);
-    html.push(`  <div class="detail-row"><span>Big win odds</span><b>${sim.big ? pct(sim.big) : '&lt;1%'}</b><small class="muted">(5× or more)</small></div>`);
+    html.push(`  <div class="detail-row"><span>Big win odds</span><b>${sim.big == null ? '—' : pct(sim.big)}</b><small class="muted">(5× or more)</small></div>`);
     html.push(`</div>`);
 
   } else if (data?.games.length) {

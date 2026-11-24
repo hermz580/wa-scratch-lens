@@ -140,7 +140,7 @@
     <p>Public prize numbers cannot identify a winning ticket, lucky store, or winning hour. They can help you understand the risks and compare games under stated assumptions.</p>
     <details>
       <summary>A prize is not always a profit</summary>
-      <p>A $10 ticket paying $10 breaks even. Buy four $10 tickets and receive one $20 prize: you won a prize but lost $20 overall. “Come out ahead” below means total payouts exceed the cost of the entire simulated purchase.</p>
+      <p>A $10 ticket paying $10 breaks even. Buy four $10 tickets and receive one $20 prize: you won a prize but lost $20 overall. “Come out ahead” below means total payouts exceed the cost of the entire purchase.</p>
       <p>If each ticket has a 1-in-4 chance of a prize, four independent draws have about a 68% chance of at least one prize and a 32% chance of none. Four tickets do not guarantee a winner. Our independent-draw model does not describe the exact contents of a finite pack.</p>
     </details>
     <details>
@@ -168,7 +168,7 @@
         <figcaption class="fineprint">Tap the image to enlarge. The same explanation is available as text below.</figcaption>
       </figure>
       <p>Illustration: a $10 ticket with a modeled 70% return averages $7 paid back and $3 lost. That does not predict a $7 payout on your ticket. Rare large prizes can pull the average far above the typical result.</p>
-      <p>Average return uses every listed prize probability and value. Typical results and the chance of finishing ahead use 3,000 simulated sessions. A rare prize absent from those sessions is not impossible. Unknown prize values count as $0 in cash calculations. Annuities use nominal totals, not present cash value; amounts are before tax.</p>
+      <p>Average return uses every listed prize probability and value. Typical results and the chance of finishing ahead are calculated exactly (no random simulation), so no rare prize is dropped. Prizes with no published cash value are shown as their own outcome and turn “come out ahead” into a range; they are never counted as $0. Annuities use nominal totals, not present cash value; amounts are before tax.</p>
       <p>The rating is a chosen comparison formula, not a win percentage or a validated betting advantage. It combines estimated return (45%), change from launch (30%), and relative retention of the top three prize tiers (25%). These depend on overlapping prize data. A high score does not establish a profitable opportunity.</p>
     </details>
     <details>
@@ -206,7 +206,7 @@
   </section>
 
   <section class="card" id="hotspots">
-    <div class="head"><h2>🏆 Winning stores</h2><button id="near-btn" class="ghost small" type="button">📍 Near me</button></div>
+    <div class="head"><h2>🏆 Past reported winners</h2><button id="near-btn" class="ghost small" type="button">📍 Near me</button></div>
     <p class="muted small">Stores that sold $600+ winners, from WA Lottery's winners map.</p>
     <div class="chips" id="hot-tabs">
       <button type="button" data-tab="cities" class="on">Top cities</button>
@@ -261,7 +261,7 @@
         <li><b>Premium prize share (25%)</b> — what % of wins come from the top 3 prizes vs. all wins.</li>
         <li>Games reporting <b>zero unclaimed top prizes</b> score 45% lower and show "Skip".</li>
       </ul>
-      <p><b>Session outcomes</b> are simulated 3,000 times using estimated probabilities. See the guide above for limitations. The score is not a win probability.</p>
+      <p><b>Session outcomes</b> are calculated exactly from the modeled per-ticket odds, treating tickets as independent. Every tier counts, even one-in-a-million prizes. See the guide above for limitations. The score is not a win probability.</p>
       <p>Unsold tickets are modeled as: rounded overall odds × unclaimed winning prizes. Lottery reports claims, so a prize may already be on a sold ticket.</p>
     </details>
     <details>
@@ -326,6 +326,7 @@
   <p class="muted small">Not affiliated with Washington's Lottery. Data: <a href="https://walottery.com/Scratch/explorer.aspx">walottery.com</a>. Must be 18+.</p>
 </footer>
 <script src="probability.js"></script>
+<script src="session.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>
