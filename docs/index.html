@@ -115,8 +115,23 @@
   </section>
 
   <section class="card probability-lab" id="probability-lab" aria-labelledby="lab-title">
-    <div class="head"><div><p class="eyebrow">THE PROBABILITY LAB / EDUCATIONAL MODEL</p><h2 id="lab-title">What changes when you buy more?</h2></div></div>
-    <p class="muted">Use made-up numbers to see the math. These inputs are not a current Washington game or a recommendation to spend.</p>
+    <div class="lab-heading"><div><p class="eyebrow">THE PROBABILITY LAB / KNOW THE MODEL</p><h2 id="lab-title">See the whole prize picture.</h2></div><span class="lab-seal">◇ &nbsp; THE NUMBERS, EXPLAINED</span></div>
+    <p class="muted">Choose a published game to explore its reported prize ladder, or switch to a clean hypothetical example. All session results use exact calculations under the stated independent-draw model.</p>
+    <div class="lab-mode" role="group" aria-label="Probability Lab mode">
+      <button type="button" class="lab-mode-button active" data-lab-mode="game" aria-pressed="true">Explore a WA game</button>
+      <button type="button" class="lab-mode-button" data-lab-mode="example" aria-pressed="false">Build a hypothetical</button>
+    </div>
+    <div id="lab-game-mode">
+      <div class="lab-game-select"><label for="lab-game">Select a published game</label><select id="lab-game"><option value="">Choose a game…</option></select><p id="lab-game-source" class="lab-source"></p></div>
+      <div class="lab-grid lab-game-inputs">
+        <label>Spending limit <span>USD · limit, not a target</span><input id="lab-game-budget" type="number" min="0" max="500" step="1" value="20"></label>
+        <label>Modelled tickets <span>Within your limit</span><output id="lab-ticket-count">—</output></label>
+      </div>
+      <div id="lab-game-results" class="lab-results"></div>
+      <div id="lab-prize-ladder" class="lab-ladder"></div>
+    </div>
+    <div id="lab-example-mode" hidden>
+    <p class="lab-example-note">A teaching scenario with assumptions you choose. It does not represent a current WA game or available ticket pack.</p>
     <div class="lab-grid">
       <label>Entertainment limit <span>USD</span><input id="lab-budget" type="number" min="0" max="500" step="1" value="20"></label>
       <label>Ticket price <span>USD</span><input id="lab-price" type="number" min="1" max="100" step="1" value="5"></label>
@@ -124,6 +139,7 @@
       <label>Prize in this simple example <span>USD</span><input id="lab-prize" type="number" min="0" max="100000" step="1" value="10"></label>
     </div>
     <div id="lab-results" class="lab-results" aria-live="polite"></div>
+    </div>
     <details class="lab-finite"><summary>Compare a known finite pool</summary>
       <p>In a hypothetical pool with an exact ticket count, drawing without replacement changes the calculation. Real unsold ticket counts and locations are unavailable here.</p>
       <div class="lab-grid">

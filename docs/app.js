@@ -337,6 +337,10 @@ function renderWinBox() {
   const oddsCurrent = $('#odds-game').value;
   $('#odds-game').innerHTML = '<option value="">— Any game —</option>' + [...data.games].sort((a, b) => a.name.localeCompare(b.name)).map(g => `<option value="${g.id}">${safe(g.name)} ($${g.cost})</option>`).join('');
   $('#odds-game').value = oddsCurrent;
+  const labCurrent = $('#lab-game').value;
+  $('#lab-game').innerHTML = '<option value="">Choose a game…</option>' + [...data.games].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${g.id}">${safe(g.name)} · ${money(g.cost)} · #${g.id}</option>`).join('');
+  $('#lab-game').value = labCurrent || '';
+  renderGameProbabilityLab();
   renderOdds();
 }
 $('#win-form').addEventListener('submit', e => {
@@ -481,7 +485,41 @@ function renderProbabilityLab() {
     finite.textContent = `Without replacement: ${pct(chance)} chance of at least one prize ticket in ${n} draws from this hypothetical ${whole(population)}-ticket pool. This is not a live game estimate.`;
   }
 }
-$('#probability-lab').addEventListener('input', renderProbabilityLab);
+function renderGameProbabilityLab() {
+  const game = data?.games.find(g => String(g.id) === $('#lab-game').value);
+  const container = $('#lab-game-results');
+  if (!game) { container.innerHTML = '<p class="lab-note">Choose a game to see its published prize report and modeled session outcomes.</p>'; $('#lab-prize-ladder').innerHTML = ''; $('#lab-ticket-count').textContent = '—'; $('#lab-game-source').textContent = ''; return; }
+  const limit = Math.max(0, Math.min(500, Number($('#lab-game-budget').value) || 0));
+  const count = ticketsFor(limit, game), spent = count * game.cost;
+  $('#lab-ticket-count').textContent = `${count} × ${money(game.cost)} = ${money(spent)}`;
+  $('#lab-game-source').textContent = `Published WA Lottery snapshot: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
+  let metrics, error = '';
+  try { metrics = ScratchProbability.ladderSession(game.tiers, count, game.cost); }
+  catch (e) { error = `This prize ladder is too complex to calculate exactly in the browser (${safe(e.message)}).`; }
+  if (error) { container.innerHTML = `<p class="lab-note">${error}</p>`; $('#lab-prize-ladder').innerHTML = ''; return; }
+  const cats = ScratchProbability.categories(game.tiers, game.cost);
+  const cards = [
+    ['Any prize', pct(metrics.any), 'At least one listed prize in the session'],
+    ['Break even', pct(metrics.breakEven), 'Total payout equals session cost'],
+    ['Finish ahead', pct(metrics.profit), 'Known cash prizes exceed session cost'],
+    ['Expected net', metrics.expectedNet == null ? 'Unknown' : money(metrics.expectedNet), metrics.expectedNet == null ? `Cash-only floor ${money(metrics.expectedCashNet)}; noncash values unknown` : 'Probability-weighted model average']
+  ];
+  container.innerHTML = cards.map(([label, value, note]) => `<div class="lab-stat"><small>${label}</small><strong>${value}</strong><span>${note}</span></div>`).join('') +
+    `<div class="lab-summary"><p><b>One-ticket odds, modeled from this prize report</b></p><p>Any listed prize: <b>${pct(cats.any)}</b> · Prize above ticket price: <b>${pct(cats.profit)}</b> · Return at ticket price: <b>${pct(cats.breakEven)}</b></p><p>Expected cash payout: <b>${money(metrics.expectedCashPayout)}</b> per ticket; expected cash net: <b>${money(metrics.expectedCashPayout - game.cost)}</b>. ${cats.unknown ? `${pct(cats.unknown)} of ticket outcomes have a prize with unknown cash value. Full expected net is therefore unknown; zero is not substituted.` : 'All listed prize values have a supported cash value.'}</p></div>`;
+  const tiers = [...game.tiers].sort((a,b) => (b.value ?? -1) - (a.value ?? -1));
+  $('#lab-prize-ladder').innerHTML = `<div class="lab-ladder-head"><div><p class="eyebrow">THE PRIZE LADDER</p><h3>What the report says</h3></div><span class="lab-source-tag">PUBLISHED COUNTS · MODELED CHANCES</span></div><div class="lab-ladder-list">${tiers.map((t,i) => {
+    const chance = t.p > 0 ? ScratchProbability.independentAtLeastOne(t.p,count) : 0;
+    const typ = t.value == null ? 'Cash value unknown' : t.value > game.cost ? 'Above ticket price' : t.value === game.cost ? 'Ticket price returned' : 'Below ticket price';
+    return `<div class="lab-tier"><span class="tier-rank">${String(i+1).padStart(2,'0')}</span><div class="tier-prize"><b>${safe(t.label)}</b><small>${typ}</small></div><div class="tier-count"><b>${whole(t.rem)} <i>/ ${whole(t.total)}</i></b><small>unclaimed in report</small></div><div class="tier-chance"><b>${pct(chance)}</b><small>chance in ${count} ticket${count===1?'':'s'}</small></div></div>`;
+  }).join('')}</div><p class="fineprint">Each tier chance uses independent draws and the modelled tier probability inferred from rounded published overall odds and reported unclaimed counts. Tiers can share a ticket-level outcome structure; these are estimates, not exact current inventory odds. Actual pack and shop stock are unknown.</p>`;
+}
+$('#probability-lab').addEventListener('input', e => { renderProbabilityLab(); if (e.target.id === 'lab-game-budget') renderGameProbabilityLab(); });
+$('#lab-game').addEventListener('change', renderGameProbabilityLab);
+document.querySelectorAll('[data-lab-mode]').forEach(button => button.addEventListener('click', () => {
+  const example = button.dataset.labMode === 'example';
+  document.querySelectorAll('[data-lab-mode]').forEach(b => { const active = b === button; b.classList.toggle('active',active); b.setAttribute('aria-pressed',String(active)); });
+  $('#lab-example-mode').hidden = !example; $('#lab-game-mode').hidden = example;
+}));
 renderProbabilityLab();
 $('#price-chips').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { priceFilter = b.dataset.p; renderList(); } });
 $('#sort').addEventListener('change', renderList);
