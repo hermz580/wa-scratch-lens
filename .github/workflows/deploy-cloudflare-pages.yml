@@ -46,12 +46,17 @@ jobs:
             "index.html", "app.js", "slots.js", "flair.js", "styles.css",
             "refresh.css", "flair.css", "playful.css", "sw.js",
             "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
-            "data/latest.json", "data/hotspots.json"
+            "data/latest.json", "data/hotspots.json", "manifest.webmanifest",
+            "icons/favicon.ico", "icons/icon-16.png", "icons/icon-32.png",
+            "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
+            "icons/icon-512-maskable.png"
           ]
           for item in files:
             f = root / item
             assert f.is_file() and f.stat().st_size > 0, f"Missing release asset: {item}"
           for item in ("assets/gold-ticket-scene.png", "assets/understanding-the-odds.png"):
+            assert (root/item).read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a"), f"Not a PNG: {item}"
+          for item in ("icons/icon-16.png", "icons/icon-32.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png"):
             assert (root/item).read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a"), f"Not a PNG: {item}"
           index = (root/"index.html").read_text()
           app = (root/"app.js").read_text()
@@ -99,11 +104,11 @@ jobs:
           TOKEN="${CF_TOKEN:-$CF_TOKEN_ALT}"
           ACCOUNT="${CF_ACCOUNT:-$CF_ACCOUNT_VAR}"
           if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
-            echo "::warning::Cloudflare NOT deployed: missing CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID. The complete site artifact is attached for upload into the existing scratchtastic Pages project."
+            echo "::error::Cloudflare NOT deployed: missing CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID. The complete site artifact is attached for upload into the existing scratchtastic Pages project."
             echo "deployed=false" >> "$GITHUB_OUTPUT"
             echo "## Scratchtastic release packaged, not published" >> "$GITHUB_STEP_SUMMARY"
             echo "Add Cloudflare credentials in GitHub Actions Secrets, then re-run, or upload the artifact to the EXISTING scratchtastic Cloudflare Pages project. Do not create a second project." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           export CLOUDFLARE_API_TOKEN="$TOKEN"
           export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
