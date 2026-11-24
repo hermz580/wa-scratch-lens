@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {categories, independentAtLeastOne, finiteAtLeastOne, simpleSession, ladderSession} = require('../docs/probability.js');
+const {categories, independentAtLeastOne, finiteAtLeastOne, simpleSession} = require('../docs/probability.js');
+const {exactSession} = require('../docs/session.js');
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} != ${expected}`);
 
@@ -37,14 +38,15 @@ test('invalid probabilities and impossible finite pools fail', () => {
 });
 
 test('exact ladder session separates prize, break-even and profit', () => {
-  const ladder = ladderSession([{p:.25,value:10}],4,5);
-  near(ladder.any,175/256); near(ladder.breakEven,54/256); near(ladder.profit,13/256);
-  near(ladder.expectedCashNet,-10); near(ladder.expectedNet,-10);
+  // Ported from the removed ladderSession onto the shared exact engine.
+  const ladder = exactSession([{p:.25,value:10}],5,4);
+  near(1-ladder.nothing,175/256); near(ladder.back,54/256); near(ladder.ahead,13/256);
+  near(ladder.mean-ladder.spent,-10); assert.equal(ladder.meanIsFloor,false);
 });
 
 test('unknown prize values keep full EV and session profit unknown', () => {
-  const ladder = ladderSession([{p:.1,value:null},{p:.2,value:10}],2,5);
-  assert.equal(ladder.expectedNet,null);
-  assert.ok(ladder.unknownMass > 0);
-  assert.ok(ladder.cashOnlyProfit <= ladder.profit + ladder.unknownMass);
+  const ladder = exactSession([{p:.1,value:null},{p:.2,value:10}],5,2);
+  assert.equal(ladder.meanIsFloor,true);
+  assert.ok(ladder.unknown > 0);
+  near(ladder.aheadHigh, ladder.ahead + ladder.unknown);
 });

@@ -493,15 +493,16 @@ function renderGameProbabilityLab() {
   const count = ticketsFor(limit, game), spent = count * game.cost;
   $('#lab-ticket-count').textContent = `${count} × ${money(game.cost)} = ${money(spent)}`;
   $('#lab-game-source').textContent = `Published WA Lottery snapshot: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
-  let metrics, error = '';
-  try { metrics = ScratchProbability.ladderSession(game.tiers, count, game.cost); }
-  catch (e) { error = `This prize ladder is too complex to calculate exactly in the browser (${safe(e.message)}).`; }
-  if (error) { container.innerHTML = `<p class="lab-note">${error}</p>`; $('#lab-prize-ladder').innerHTML = ''; return; }
+  if (!count) { container.innerHTML = `<p class="lab-note">A ${money(game.cost)} ticket is above this ${money(limit)} limit, so there is no session to calculate.</p>`; $('#lab-prize-ladder').innerHTML = ''; return; }
+  // Same exact engine as the rest of the app (docs/session.js): bounded work, never freezes the page.
+  const s = ScratchSession.exactSession(game.tiers, game.cost, count);
+  const metrics = {any: 1 - s.nothing, breakEven: s.back, profit: s.ahead, expectedCashPayout: s.mean / count,
+    expectedNet: s.meanIsFloor ? null : s.mean - s.spent, expectedCashNet: s.mean - s.spent};
   const cats = ScratchProbability.categories(game.tiers, game.cost);
   const cards = [
     ['Any prize', pct(metrics.any), 'At least one listed prize in the session'],
     ['Break even', pct(metrics.breakEven), 'Total payout equals session cost'],
-    ['Finish ahead', pct(metrics.profit), 'Known cash prizes exceed session cost'],
+    ['Finish ahead', s.unknown > 0.005 ? `${pct(s.ahead)}–${pct(s.aheadHigh)}` : pct(metrics.profit), s.unknown > 0.005 ? 'Range: a non-cash prize has no published value' : 'Known cash prizes exceed session cost'],
     ['Expected net', metrics.expectedNet == null ? 'Unknown' : money(metrics.expectedNet), metrics.expectedNet == null ? `Cash-only floor ${money(metrics.expectedCashNet)}; noncash values unknown` : 'Probability-weighted model average']
   ];
   container.innerHTML = cards.map(([label, value, note]) => `<div class="lab-stat"><small>${label}</small><strong>${value}</strong><span>${note}</span></div>`).join('') +
