@@ -1,4 +1,30 @@
 .probability-lab { border-color:#d9bd7459; background:radial-gradient(ellipse at 100% 0,#b18b3b24,transparent 60%),linear-gradient(140deg,#152922,#101b1c); }
+.lab-heading { display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid #d6bd7142; }
+.lab-heading .eyebrow { color:#d8bf7e;letter-spacing:.17em; }
+.lab-seal,.lab-source-tag { padding:8px 11px;border:1px solid #d4ba7550;border-radius:999px;color:#e6d29b;font-size:.65rem;letter-spacing:.1em;white-space:nowrap; }
+.lab-mode { display:flex;gap:8px;margin:22px 0 18px;padding:5px;width:max-content;max-width:100%;border:1px solid #c4ab6850;border-radius:999px;background:#081411; }
+.lab-mode-button { min-height:42px;padding:8px 16px;border:0;border-radius:999px;background:transparent;color:#c5d1c8;font-size:.82rem; }
+.lab-mode-button.active { color:#19211a;background:linear-gradient(135deg,#f6e4ad,#caa85d);font-weight:750;box-shadow:0 3px 14px #d4b76b33; }
+.lab-game-select { display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;align-items:center;gap:8px 18px;padding:16px 18px;border:1px solid #a8c5b45c;border-radius:16px;background:linear-gradient(105deg,#18352e,#101b1b); }
+.lab-game-select label,.lab-game-inputs label { color:#f3e7c2;font-weight:700; }
+.lab-game-select select { min-width:0;min-height:48px;padding:10px 14px;border:1px solid #d9bd7470;border-radius:11px;background:#0a1714;color:#fff4d7;font:600 1rem system-ui,sans-serif; }
+.lab-source { grid-column:1/-1;margin:0;color:#c2d2c8;font-size:.77rem;line-height:1.5; }
+.lab-game-inputs { grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px; }
+.lab-game-inputs output { min-height:46px;padding:10px 12px;border:1px solid #d9bd7470;border-radius:10px;background:#0a1714;color:#f4d98c;font-variant-numeric:tabular-nums; }
+.lab-ladder { margin-top:24px;padding:20px;border:1px solid #d3b66b45;border-radius:18px;background:linear-gradient(150deg,#111d19,#0c1414); }
+.lab-ladder-head { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px; }
+.lab-ladder-head .eyebrow { margin-top:0;color:#c9b271; }.lab-ladder-head h3 { font:700 1.3rem Cinzel,Georgia,serif;color:#f3e7c2; }
+.lab-ladder-list { display:grid;gap:7px; }
+.lab-tier { display:grid;grid-template-columns:34px minmax(125px,1fr) minmax(105px,.7fr) minmax(120px,.75fr);align-items:center;gap:12px;min-height:67px;padding:9px 12px;border:1px solid #af995130;border-radius:12px;background:linear-gradient(100deg,#1c2b24,#111b1a); }
+.lab-tier:first-child { border-color:#e2c87885;background:linear-gradient(100deg,#3b321b,#1a211b); }
+.tier-rank { color:#b8a46f;font:600 .76rem ui-monospace,monospace; }
+.tier-prize b,.tier-count b,.tier-chance b { display:block;color:#f4e7c5;font-variant-numeric:tabular-nums; }
+.tier-prize small,.tier-count small,.tier-chance small { display:block;color:#aebfb4;font-size:.7rem;line-height:1.35; }
+.tier-count i { color:#81948a;font-style:normal;font-weight:400; }
+.tier-chance { text-align:right; }.tier-chance b { color:#f2d88e; }
+.lab-summary { grid-column:1/-1;padding:16px 18px;border-left:2px solid #d7bd77;background:#101b18;color:#cad5cd;font-size:.83rem;line-height:1.6; }
+.lab-summary p { margin:4px 0; }.lab-summary b { color:#f0dc9f; }
+.lab-example-note { padding:12px 15px;border-left:2px solid #8bb9a7;background:#11231e;color:#cedbd2;font-size:.85rem; }
 .probability-lab .head { margin-bottom:8px; }
 .probability-lab h2 { font:700 clamp(1.45rem,3vw,2rem) Cinzel,Georgia,serif; color:#f7e8bd; }
 .lab-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:20px 0; }
@@ -15,6 +41,7 @@
 .lab-finite summary { cursor:pointer; color:#f4d98c; font-weight:700; min-height:34px; }
 .lab-finite .lab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:760px) { .lab-grid,.lab-results { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .lab-seal { display:none; }.lab-game-select { grid-template-columns:1fr; }.lab-source { grid-column:1; }.lab-tier { grid-template-columns:25px minmax(90px,1fr) minmax(85px,.7fr);gap:8px;padding:9px; }.tier-chance { grid-column:2/-1;display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding-left:4px;border-top:1px solid #ffffff12;padding-top:6px; }.tier-chance b,.tier-chance small { display:inline; }.lab-ladder { padding:13px; }.lab-ladder-head { align-items:flex-start;flex-direction:column; } }
 @media(max-width:420px) { .lab-grid { gap:9px; } .lab-results { grid-template-columns:1fr 1fr; } .lab-stat { padding:12px; } .probability-lab { padding:17px; } }
 @media(max-width:330px) { .lab-grid,.lab-results { grid-template-columns:1fr; } }
 .game-index { columns:2; column-gap:28px; padding-left:20px; }

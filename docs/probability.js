@@ -52,5 +52,41 @@
       distribution
     };
   }
-  return {categories, independentAtLeastOne, finiteAtLeastOne, simpleSession};
+  // Exact independent session distribution from a complete prize ladder.
+  // Unknown-value prizes stay separate: cash-only estimates are explicitly floors.
+  function ladderSession(tiers, draws, ticketPrice) {
+    if (!Array.isArray(tiers) || !tiers.length || !Number.isInteger(draws) || draws < 0 || draws > 500 || !valid(ticketPrice) || ticketPrice <= 0) throw new RangeError('Invalid ladder session inputs');
+    let dist = [{cash: 0, unknown: 0, probability: 1}];
+    const outcomes = [...tiers.map(t => ({cash: t.value == null ? 0 : t.value, unknown: t.value == null ? 1 : 0, p: t.p})),
+      {cash: 0, unknown: 0, p: Math.max(0, 1 - tiers.reduce((s, t) => s + t.p, 0))}].filter(t => t.p > 0);
+    if (outcomes.some(t => !valid(t.p) || t.p > 1 || !valid(t.cash)) || outcomes.reduce((s,t)=>s+t.p,0) > 1 + 1e-8) throw new RangeError('Invalid prize ladder probabilities');
+    for (let i = 0; i < draws; i++) {
+      const next = new Map();
+      for (const prior of dist) for (const outcome of outcomes) {
+        const cash = prior.cash + outcome.cash, unknown = prior.unknown + outcome.unknown;
+        const key = `${cash}:${unknown}`;
+        const item = next.get(key) || {cash, unknown, probability: 0};
+        item.probability += prior.probability * outcome.p;
+        next.set(key, item);
+      }
+      dist = [...next.values()];
+      if (dist.length > 250000) throw new RangeError('Prize ladder is too complex for exact enumeration');
+    }
+    const spent = draws * ticketPrice;
+    let any = 0, breakEven = 0, profit = 0, cashOnlyProfit = 0, unknownMass = 0, cashPayout = 0, meanUnknown = 0;
+    for (const item of dist) {
+      const mass = item.probability;
+      if (item.cash > 0 || item.unknown > 0) any += mass;
+      if (!item.unknown && item.cash === spent) breakEven += mass;
+      if (!item.unknown && item.cash > spent) profit += mass;
+      if (item.cash > spent) cashOnlyProfit += mass;
+      if (item.unknown) unknownMass += mass;
+      cashPayout += mass * item.cash;
+      meanUnknown += mass * item.unknown;
+    }
+    return {draws, spent, any, breakEven, profit, cashOnlyProfit, unknownMass, expectedCashPayout: cashPayout,
+      expectedCashNet: cashPayout - spent, expectedNet: unknownMass ? null : cashPayout - spent,
+      expectedUnknownPrizes: meanUnknown, distribution: dist};
+  }
+  return {categories, independentAtLeastOne, finiteAtLeastOne, simpleSession, ladderSession};
 });
