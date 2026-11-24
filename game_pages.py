@@ -82,10 +82,10 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 <h1>{name}</h1><p>Ticket price: <b>${price:,.2f}</b>. Published overall prize odds: <b>about 1 in {escape(str(game.get("odds", "unknown")))}</b>. Published odds may be rounded.</p>
 <p><img src="{image}" alt="{name} scratch ticket art" width="220" loading="lazy"></p>
 <div class="truth" role="group" aria-label="Four separate questions about this game">
-<div class="truth-cell"><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
-<div class="truth-cell"><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>
-<div class="truth-cell"><small>Cash returned per $1</small><b>{ret}</b><span>long-run average at launch, before tax; the rest is the expected loss</span><span class="ev ev-derived">Derived</span></div>
-<div class="truth-cell"><small>Top prizes unclaimed</small><b>{int(top.get("rem", 0)):,} of {int(top.get("total", 0)):,}</b><span>{top_line}; unclaimed is not the same as unsold</span><span class="ev ev-published">Published</span></div>
+<div class="truth-cell" style="--i:0"><span class="truth-icon" aria-hidden="true">🎟️</span><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell" style="--i:1"><span class="truth-icon" aria-hidden="true">💵</span><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell" style="--i:2"><span class="truth-icon" aria-hidden="true">🪙</span><small>Cash returned per $1</small><b>{ret}</b><span>long-run average at launch, before tax; the rest is the expected loss</span><span class="ev ev-derived">Derived</span></div>
+<div class="truth-cell" style="--i:3"><span class="truth-icon" aria-hidden="true">👑</span><small>Top prizes unclaimed</small><b>{int(top.get("rem", 0)):,} of {int(top.get("total", 0)):,}</b><span>{top_line}; unclaimed is not the same as unsold</span><span class="ev ev-published">Published</span></div>
 </div>
 <p class="fineprint"><b>Derived</b> = exact arithmetic on the printed prize table ({int(float(game.get("printed") or 0)):,} tickets printed). <b>Published</b> = reported by Washington's Lottery. Today's odds depend on which tickets are still unsold, which is not public.</p>
 <p><b>Source timestamp:</b> {escape(str(stamp))}. <b>Scratchtastic file generated:</b> {escape(str(generated))}.</p>

@@ -47,24 +47,62 @@
 .game-index { columns:2; column-gap:28px; padding-left:20px; }
 .game-index li { break-inside:avoid; padding:6px 0; }
 @media(max-width:600px) { .game-index { columns:1; } }
-/* Four-answer truth panel: any prize / beats price / return / top prizes */
-.truth { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 4px; }
-.truth-cell { display:flex; flex-direction:column; gap:3px; min-width:0; padding:12px; border:1px solid #d6b66d33; border-radius:14px; background:linear-gradient(160deg,#16120b,#0c0a07); }
-.truth-cell small { color:var(--muted); font-size:.72rem; line-height:1.25; }
-.truth-cell b { color:#f4d98c; font:700 1.25rem Cinzel,Georgia,serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-.truth-cell span { color:#cdbf9f; font-size:.72rem; line-height:1.3; }
-.truth-cell .ev { align-self:flex-start; margin-top:auto; }
-@media(max-width:640px) { .truth { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+/* Four-answer truth panel: any prize / beats price / return / top prizes.
+   Each cell is a scratch ticket: silver foil wipes off to reveal a shining gold number. */
+.truth { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0 6px; }
+.truth-cell { --tint:#11372b; --edge:#75d4ae55; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; gap:4px; min-width:0; padding:14px 14px 12px;
+  border:1px solid var(--edge); border-radius:18px; background:radial-gradient(ellipse at 100% 0,#ffffff0d,transparent 55%),linear-gradient(150deg,var(--tint),#0d1716);
+  box-shadow:0 12px 28px #0006, inset 0 1px 0 #ffffff10; transition:transform .25s,border-color .25s,box-shadow .25s;
+  animation:truth-rise .6s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 90ms) both; }
+.truth-cell:nth-child(2) { --tint:#382c19; --edge:#e6c87966; }
+.truth-cell:nth-child(3) { --tint:#30203b; --edge:#c5a7e366; }
+.truth-cell:nth-child(4) { --tint:#3b1f26; --edge:#f0a7b155; }
+.truth-cell::before { /* the scratch-off foil */
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:inherit;
+  background:repeating-linear-gradient(115deg,#ffffff22 0 2px,transparent 2px 7px),var(--silver-metal);
+  clip-path:inset(0 0 0 100%); animation:foil-off .75s cubic-bezier(.6,0,.3,1) calc(220ms + var(--i,0) * 140ms) backwards; }
+.truth-cell::after { /* a glint that crosses the card now and then */
+  content:""; position:absolute; inset:-40% auto -40% -60%; width:40%; z-index:1; pointer-events:none;
+  background:linear-gradient(100deg,transparent,#fff3c42e,transparent); transform:skewX(-18deg);
+  animation:card-glint 7s ease-in-out calc(1.4s + var(--i,0) * .6s) infinite; }
+.truth-icon { position:absolute; top:10px; right:10px; font-size:1.35rem; line-height:1; filter:drop-shadow(0 4px 6px #0007);
+  animation:gentle-bob 5s ease-in-out calc(var(--i,0) * -1.3s) infinite; }
+.truth-cell small { padding-right:28px; color:#cbd6cc; font-size:.74rem; line-height:1.3; letter-spacing:.01em; }
+.truth-cell b { margin:2px 0; font:900 clamp(1.3rem,3.4vw,1.7rem)/1.1 Cinzel,Georgia,serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+  background:linear-gradient(105deg,transparent 38%,#fffffff0 50%,transparent 62%),var(--gold-metal); background-size:250% 100%,100% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #3d2703) drop-shadow(0 0 14px #ffc85033); animation:shine 3.8s ease-in-out calc(1s + var(--i,0) * .4s) infinite; }
+.truth-cell span { color:#d6cbb0; font-size:.73rem; line-height:1.35; }
+.truth-cell .ev { align-self:flex-start; margin-top:auto; position:relative; z-index:1; }
+@media(hover:hover) { .truth-cell:hover { transform:translateY(-5px); border-color:#f4d68a; box-shadow:0 18px 34px #0008, 0 0 24px #e5bd4322; } }
+@keyframes truth-rise { from { opacity:0; transform:translateY(14px) scale(.97); } }
+@keyframes foil-off { from { clip-path:inset(0 0 0 0); } to { clip-path:inset(0 0 0 100%); } }
+@keyframes card-glint { 0%,70% { left:-60%; } 100% { left:130%; } }
+@keyframes gentle-bob { 50% { transform:translateY(-6px) rotate(4deg); } }
+.money-paused .truth-cell::after,.money-paused .truth-icon,.money-paused .truth-cell b { animation-play-state:paused; }
+@media(max-width:640px) { .truth { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .truth-cell { padding:12px 11px 10px; } }
 @media(max-width:300px) { .truth { grid-template-columns:1fr; } }
+/* Outcome people pop in one by one, like coins landing */
+.people .person { animation:person-pop .4s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 45ms) both; box-shadow:0 3px 0 #0006; }
+@keyframes person-pop { from { opacity:0; transform:translateY(-10px) scale(.4); } }
 /* Evidence chips: text label carries the meaning, colour only reinforces it */
-.ev { display:inline-block; padding:1px 7px; border-radius:999px; border:1px solid; font:700 .62rem/1.5 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; cursor:help; white-space:nowrap; }
+.ev { display:inline-flex; align-items:center; gap:5px; padding:1px 7px; border-radius:999px; border:1px solid; font:700 .62rem/1.5 system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; cursor:help; white-space:nowrap; }
+.ev::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; box-shadow:0 0 6px currentColor; }
 .ev-published { color:#9fe3c0; border-color:#3ed68b77; background:#0e2a1d; }
 .ev-derived { color:#f4d98c; border-color:#e8b53a77; background:#2a2010; }
 .ev-modeled { color:#c9c3ff; border-color:#8f86ff77; background:#1b1830; }
 .ev-unknown { color:#d0c6b6; border-color:#b3a58a77; background:#1d1912; border-style:dashed; }
 .stats small .ev { margin-left:2px; }
-.score-detail { margin:10px 0; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:#0d0b07; }
+.score-detail { margin:12px 0; padding:8px 14px; border:1px solid #e6c87933; border-radius:16px; background:linear-gradient(140deg,#1b1a12,#0d1514); }
+.score-detail[open] { border-color:#e6c87966; }
+.score-detail summary::marker { color:#edcb78; }
 .score-detail summary { display:flex; flex-wrap:wrap; align-items:center; gap:8px; cursor:pointer; min-height:44px; font-weight:650; }
 .score-detail summary small { color:var(--muted); font-weight:400; }
 .o-unknown { background:repeating-linear-gradient(45deg,#8f86ff,#8f86ff 3px,#4a4580 3px,#4a4580 6px); }
 .person.o-unknown { color:#fff; }
+/* Value Rating sits quietly below the four answers: a compact chip, not a hero badge */
+.score-detail summary { display:grid; grid-template-columns:auto auto 1fr; align-items:center; column-gap:10px; }
+.score-detail summary .score { flex-direction:row; gap:6px; max-width:none; min-width:0; padding:4px 10px; border-radius:999px; }
+.score-detail summary .score b { font-size:1rem; }
+.score-detail summary .score small { font-size:.58rem; white-space:nowrap; }
+.score-detail summary > small { grid-column:1/-1; font-size:.75rem; }

@@ -61,7 +61,7 @@ function outOfTen(sim) {
 }
 function outcomeBlock(sim) {
   const list = shownOutcomes(sim), ten = outOfTen(sim);
-  const people = list.flatMap((o, i) => Array(ten[i]).fill(`<span class="person ${o.cls}" title="${o.label}">${o.icon}</span>`)).join('');
+  const people = list.flatMap((o, i) => Array(ten[i]).fill(o)).map((o, k) => `<span class="person ${o.cls}" style="--i:${k}" title="${o.label}">${o.icon}</span>`).join('');
   const lines = list.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
   const big = sim.big == null ? 'not calculated at this size' : sim.big > 0 ? `about 1 in ${whole(Math.max(1, 1 / sim.big))} tries` : 'impossible with these prizes';
   return `
@@ -91,12 +91,13 @@ function launchFacts(g) {
 const oneIn = p => p > 0 ? `1 in ${p >= 0.1 ? (1 / p).toFixed(1) : whole(1 / p)}` : '—';
 function truthPanel(g) {
   const L = launchFacts(g), floor = g.rtp_is_floor ? '≥' : '';
-  const cell = (q, big, sub, kind) => `<div class="truth-cell"><small>${q}</small><b>${big}</b><span>${sub}</span>${evidenceChip(kind)}</div>`;
+  let i = 0;
+  const cell = (icon, q, big, sub, kind) => `<div class="truth-cell" style="--i:${i++}"><span class="truth-icon" aria-hidden="true">${icon}</span><small>${q}</small><b>${big}</b><span>${sub}</span>${evidenceChip(kind)}</div>`;
   return `<div class="truth" role="group" aria-label="Four separate questions about ${safe(g.name)}">
-    ${cell('Any prize at all', oneIn(L.any), 'at launch, incl. prizes ≤ ticket price', 'derived')}
-    ${cell('A prize that beats the ticket price', oneIn(L.profit), `now ${oneIn(g.p_profit)} if the model holds`, 'derived')}
-    ${cell('Cash returned per $1', `${floor}${cents(g.rtp)}`, `long-run average · ${cents(g.launch_rtp)} at launch`, 'modeled')}
-    ${cell('Top prizes unclaimed', `${g.top_rem} of ${g.top_total}`, `${safe(g.top_label)} · unclaimed is not the same as unsold`, 'published')}
+    ${cell('🎟️', 'Any prize at all', oneIn(L.any), 'at launch, incl. prizes ≤ ticket price', 'derived')}
+    ${cell('💵', 'A prize that beats the ticket price', oneIn(L.profit), `now ${oneIn(g.p_profit)} if the model holds`, 'derived')}
+    ${cell('🪙', 'Cash returned per $1', `${floor}${cents(g.rtp)}`, `long-run average · ${cents(g.launch_rtp)} at launch`, 'modeled')}
+    ${cell('👑', 'Top prizes unclaimed', `${g.top_rem} of ${g.top_total}`, `${safe(g.top_label)} · unclaimed is not the same as unsold`, 'published')}
   </div>`;
 }
 function tierKind(t, g) {
