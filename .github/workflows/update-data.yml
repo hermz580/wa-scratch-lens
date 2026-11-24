@@ -33,6 +33,8 @@ jobs:
           python-version: "3.12"
       - name: Fetch and score games
         run: python site_builder.py
+      - name: Build dated game pages and sitemap
+        run: python game_pages.py
       - name: Fetch winning store hotspots
         run: python hotspots.py # never fails the job; skips on error
       - name: Publish successful check and latest data
@@ -42,14 +44,14 @@ jobs:
           # check even when WA prize data did not change. Never label failed jobs
           # successful: failures stop before reaching this step.
           printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
-          if [ -z "$(git status --porcelain -- docs/data)" ]; then
+          if [ -z "$(git status --porcelain -- docs/data docs/games docs/sitemap.xml)" ]; then
             echo "No new data or heartbeat to publish"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data
+          git add docs/data docs/games docs/sitemap.xml
           git commit -m "Update WA scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Scratchtastic by Harpstar</title>
-  <meta name="description" content="Smart rankings for Washington Lottery scratch tickets, updated automatically.">
+  <meta name="description" content="Explore Washington scratch ticket prize reports, compare clearly labeled estimates, and learn what a prize, break-even result, or profit means.">
+  <link rel="canonical" href="https://harpstarunlimited.com/scratchtastic/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scratchtastic | Washington scratch odds explained">
+  <meta property="og:description" content="Prize reports, honest probability models, and a free educational Probability Lab.">
+  <meta property="og:url" content="https://harpstarunlimited.com/scratchtastic/">
   <meta name="theme-color" content="#080e10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,6 +26,7 @@
   <link rel="stylesheet" href="refresh.css">
   <link rel="stylesheet" href="flair.css">
   <link rel="stylesheet" href="playful.css">
+  <link rel="stylesheet" href="probability.css">
 </head>
 <body>
 <div id="money-rain" aria-hidden="true"></div>
@@ -47,6 +53,9 @@
   <nav class="explore-nav" aria-label="Explore Scratchtastic">
     <a class="nav-primary" href="#pick">Explore games <span aria-hidden="true">↗</span></a>
     <a href="#understand-your-odds">Understand the odds</a>
+    <a href="#probability-lab">Probability Lab</a>
+    <a href="learn-probability/">Read the guide</a>
+    <a href="games/">Game reports</a>
     <a href="#tracker">My results</a>
   </nav>
 </section>
@@ -60,7 +69,7 @@
     <div><small>Next auto-check</small><b id="countdown">--:--</b></div>
   </div>
   <div class="status-lines">
-    <span id="source-line">Loading live data…</span>
+    <span id="source-line">Loading the latest available report…</span>
     <span id="changed-line"></span>
     <span id="sync-line" class="sync-time"></span>
   </div>
@@ -105,6 +114,27 @@
     <div id="odds-result" class="odds-result"></div>
   </section>
 
+  <section class="card probability-lab" id="probability-lab" aria-labelledby="lab-title">
+    <div class="head"><div><p class="eyebrow">THE PROBABILITY LAB / EDUCATIONAL MODEL</p><h2 id="lab-title">What changes when you buy more?</h2></div></div>
+    <p class="muted">Use made-up numbers to see the math. These inputs are not a current Washington game or a recommendation to spend.</p>
+    <div class="lab-grid">
+      <label>Entertainment limit <span>USD</span><input id="lab-budget" type="number" min="0" max="500" step="1" value="20"></label>
+      <label>Ticket price <span>USD</span><input id="lab-price" type="number" min="1" max="100" step="1" value="5"></label>
+      <label>Chance of one prize <span>1 in…</span><input id="lab-odds" type="number" min="1" max="1000" step="0.01" value="4"></label>
+      <label>Prize in this simple example <span>USD</span><input id="lab-prize" type="number" min="0" max="100000" step="1" value="10"></label>
+    </div>
+    <div id="lab-results" class="lab-results" aria-live="polite"></div>
+    <details class="lab-finite"><summary>Compare a known finite pool</summary>
+      <p>In a hypothetical pool with an exact ticket count, drawing without replacement changes the calculation. Real unsold ticket counts and locations are unavailable here.</p>
+      <div class="lab-grid">
+        <label>Total tickets <input id="lab-population" type="number" min="1" max="1000000" step="1" value="100"></label>
+        <label>Prize tickets <input id="lab-winners" type="number" min="0" max="1000000" step="1" value="25"></label>
+      </div>
+      <p id="lab-finite-result" class="lab-note"></p>
+    </details>
+    <p class="fineprint">Independent model: each ticket has the same assumed chance. Session profit uses an exact two-outcome calculation for this teaching example only. Published overall odds are rounded; actual remaining tickets are unknown.</p>
+  </section>
+
   <section class="card how" id="understand-your-odds">
     <h2>When and where can you really win?</h2>
     <p>Public prize numbers cannot identify a winning ticket, lucky store, or winning hour. They can help you understand the risks and compare games under stated assumptions.</p>
@@ -116,7 +146,7 @@
     <details>
       <summary>When: check the information, not a lucky hour</summary>
       <p>This app has no evidence that mornings, paydays, losing streaks, or buying after someone loses improve your chance. Refreshing data does not change a printed ticket.</p>
-      <p>Check the exact game number, publication date, and official remaining-prize report before buying. Zero unclaimed top prizes means that top prize is unavailable; smaller prizes may remain. An unclaimed prize may already be on a sold ticket awaiting a claim. The snapshot date above is not the robot's last check.</p>
+      <p>Check the exact game number, publication date, and official remaining-prize report before buying. Zero unclaimed top prizes means the report shows none unclaimed; it does not establish live inventory. An unclaimed prize may already be on a sold ticket awaiting a claim. The snapshot date above is not the robot's last check.</p>
     </details>
     <details>
       <summary>Where: winning stores show history</summary>
@@ -169,7 +199,7 @@
           <option value="top">Top-prize odds</option>
           <option value="cost">Price</option>
         </select>
-        <label class="check"><input type="checkbox" id="hide-gone" checked> Hide top-prize-gone</label>
+        <label class="check"><input type="checkbox" id="hide-gone" checked> Hide games reporting 0 unclaimed top prizes</label>
       </div>
     </div>
     <div id="game-list" class="game-list"></div>
@@ -209,7 +239,8 @@
   </section>
 
   <section class="card" id="tracker">
-    <div class="head"><h2>My results</h2><span class="muted small">Saved only on this phone</span></div>
+    <div class="head"><h2>My results</h2><span class="muted small">Saved in this browser only</span></div>
+    <p class="fineprint">Your entries stay in this browser's local storage. Clearing browser data removes them; this site does not sync or back them up.</p>
     <form id="log-form" class="log-form">
       <select id="log-game" aria-label="Game"></select>
       <input id="log-spent" type="number" inputmode="decimal" min="0" step="1" placeholder="Spent $" aria-label="Spent">
@@ -228,10 +259,10 @@
         <li><b>Return value (45%)</b> — model average return per dollar, not a typical payout.</li>
         <li><b>Prize pattern (30%)</b> — how odds have changed since launch. Better if big prizes outlast small ones.</li>
         <li><b>Premium prize share (25%)</b> — what % of wins come from the top 3 prizes vs. all wins.</li>
-        <li>Games where <b>the big prize is gone</b> score 45% lower and show "Skip".</li>
+        <li>Games reporting <b>zero unclaimed top prizes</b> score 45% lower and show "Skip".</li>
       </ul>
       <p><b>Session outcomes</b> are simulated 3,000 times using estimated probabilities. See the guide above for limitations. The score is not a win probability.</p>
-      <p>Unsold tickets estimated as: overall odds × wins left. Lottery reports claimed wins, so unclaimed winners may still show as available.</p>
+      <p>Unsold tickets are modeled as: rounded overall odds × unclaimed winning prizes. Lottery reports claims, so a prize may already be on a sold ticket.</p>
     </details>
     <details>
       <summary>Put it on your home screen</summary>
@@ -294,6 +325,7 @@
   <p>Need help? Call or text <a href="tel:18005476133">1-800-547-6133</a> · <a href="https://evergreencpg.org/">Evergreen Council on Problem Gambling</a></p>
   <p class="muted small">Not affiliated with Washington's Lottery. Data: <a href="https://walottery.com/Scratch/explorer.aspx">walottery.com</a>. Must be 18+.</p>
 </footer>
+<script src="probability.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>

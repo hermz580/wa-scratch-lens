@@ -36,6 +36,14 @@ The publish workflow requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 
 Every WA scratch game pays back less than $1 per $1 on average. The Smart Score finds the *better-value* games; it cannot predict a winning ticket or make play profitable.
 
+### Probability Lab and crawlable reports
+
+The Probability Lab on the main page uses visitor-entered hypothetical numbers. Its independent-draw and exact two-outcome session results come from `docs/probability.js`; its finite-pool comparison requires a known ticket count and number of prize tickets. None of those inputs are a live retailer inventory. The game detail view distinguishes any prize, break even on one ticket, profit on one ticket, and profit across a session. Unknown prize values remain unknown for a full expected-net calculation; the shown cash-only result is a floor.
+
+`python game_pages.py` builds dated, static game reports, an alphabetical game index, and `docs/sitemap.xml` from the same `docs/data/latest.json` feed the app uses. The scheduled data workflow regenerates these files when it checks the source. Each report links to the official source and states that unclaimed prizes do not establish current ticket availability.
+
+The results log uses browser local storage. This branch adds no collection of spending, winnings, or Lab inputs. Any future analytics should count only coarse page or feature use and must never transmit result entries, typed budgets, prize amounts, or personal identifiers. The HarpStar host route may have its own traffic logging, which is separate from this app.
+
 ## Run locally (optional)
 
 Double-click `Start WA Scratch Lens.bat`, or:
@@ -70,5 +78,7 @@ This assumes winning and losing tickets deplete proportionally and that claims t
 ```bash
 python -m unittest discover -s tests -v
 node --check docs/app.js
+node --test tests/test_probability.js
+python game_pages.py
 curl http://127.0.0.1:8879/api/health
 ```

@@ -129,7 +129,7 @@ def score(m: dict) -> dict:
     cents = round(m["rtp"] * 100)
     reasons = []
     prefix = "at least " if m["rtp_is_floor"] else "about "
-    reasons.append(f"Pays back {prefix}{cents}¢ per $1 on the tickets left")
+    reasons.append(f"Modeled cash return: {prefix}{cents}¢ per $1 (long-run average)")
     drift_pts = m["drift"] * 100
     if drift_pts >= 1.5:
         reasons.append(f"Remaining pool is richer than at launch (+{drift_pts:.1f} pts)")
@@ -140,13 +140,13 @@ def score(m: dict) -> dict:
     elif 0 < m["richness"] <= 0.8:
         reasons.append(f"Big prizes under-represented: {m['richness']:.2f}× their fair share")
     if top_gone:
-        reasons.append("Every top prize is gone — still on sale, but skip it")
+        reasons.append("Report shows 0 unclaimed top prizes; live inventory is unknown")
     elif m["top_rem"] == 1:
-        reasons.append("Only 1 top prize left")
+        reasons.append("Report shows 1 unclaimed top prize; it may already be sold")
     if m["sold_pct"] >= 0.9:
-        reasons.append(f"Nearly sold out ({m['sold_pct']:.0%} sold) — numbers swing fast")
+        reasons.append(f"{m['sold_pct']:.0%} of winning prizes reported claimed; ticket sales are unknown")
     elif m["sold_pct"] < NEW_GAME_SOLD_PCT:
-        reasons.append("Brand-new game — full prize pool")
+        reasons.append("Most winning prizes reported unclaimed; ticket inventory is unknown")
     if m["unknown_prizes"]:
         reasons.append("Includes non-cash prizes not counted in the return")
     return {**m, "score": points, "verdict": verdict, "reasons": reasons,

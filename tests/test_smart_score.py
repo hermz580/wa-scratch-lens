@@ -30,7 +30,7 @@ class SmartScoreTests(unittest.TestCase):
         self.assertGreater(rich["score"], fresh["score"])
         self.assertLess(drained["score"], fresh["score"])
         self.assertEqual(drained["verdict"], "skip")
-        self.assertTrue(any("top prize is gone" in r for r in drained["reasons"]))
+        self.assertTrue(any("0 unclaimed top prizes" in r for r in drained["reasons"]))
 
     def test_non_cash_prize_marks_return_as_floor(self):
         m = score(game_metrics(raw_game([("TRUCK", 1, 1), ("$20", 100, 100)])))
