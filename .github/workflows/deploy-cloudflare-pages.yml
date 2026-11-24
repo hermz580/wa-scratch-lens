@@ -43,8 +43,8 @@ jobs:
           import json
           root = Path("docs")
           files = [
-            "index.html", "app.js", "slots.js", "flair.js", "styles.css",
-            "refresh.css", "flair.css", "playful.css", "sw.js",
+            "index.html", "app.js", "probability.js", "session.js", "probability.css", "slots.js", "flair.js", "styles.css",
+            "refresh.css", "flair.css", "playful.css", "sw.js", "sitemap.xml", "learn-probability/index.html", "games/index.html",
             "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
             "data/latest.json", "data/hotspots.json", "manifest.webmanifest",
             "icons/favicon.ico", "icons/icon-16.png", "icons/icon-32.png",
@@ -54,6 +54,7 @@ jobs:
           for item in files:
             f = root / item
             assert f.is_file() and f.stat().st_size > 0, f"Missing release asset: {item}"
+          assert list((root/"games").glob("*/index.html")), "Missing game pages"
           for item in ("assets/gold-ticket-scene.png", "assets/understanding-the-odds.png"):
             assert (root/item).read_bytes()[:8] == bytes.fromhex("89504e470d0a1a0a"), f"Not a PNG: {item}"
           for item in ("icons/icon-16.png", "icons/icon-32.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png"):
@@ -78,6 +79,8 @@ jobs:
           print("Release valid:",len(latest["games"]),"games, original art, timer.")
           PY
           node --check docs/app.js
+          node --check docs/probability.js
+          node --check docs/session.js
           node --check docs/flair.js
           node --check docs/slots.js
           node --check docs/sw.js

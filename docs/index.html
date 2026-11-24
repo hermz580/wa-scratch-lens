@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Scratchtastic by Harpstar</title>
-  <meta name="description" content="Smart rankings for Washington Lottery scratch tickets, updated automatically.">
+  <meta name="description" content="Explore Washington scratch ticket prize reports, compare clearly labeled estimates, and learn what a prize, break-even result, or profit means.">
+  <link rel="canonical" href="https://harpstarunlimited.com/scratchtastic/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scratchtastic | Washington scratch odds explained">
+  <meta property="og:description" content="Prize reports, honest probability models, and a free educational Probability Lab.">
+  <meta property="og:url" content="https://harpstarunlimited.com/scratchtastic/">
   <meta name="theme-color" content="#080e10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,6 +26,7 @@
   <link rel="stylesheet" href="refresh.css">
   <link rel="stylesheet" href="flair.css">
   <link rel="stylesheet" href="playful.css">
+  <link rel="stylesheet" href="probability.css">
 </head>
 <body>
 <div id="money-rain" aria-hidden="true"></div>
@@ -47,6 +53,9 @@
   <nav class="explore-nav" aria-label="Explore Scratchtastic">
     <a class="nav-primary" href="#pick">Explore games <span aria-hidden="true">↗</span></a>
     <a href="#understand-your-odds">Understand the odds</a>
+    <a href="#probability-lab">Probability Lab</a>
+    <a href="learn-probability/">Read the guide</a>
+    <a href="games/">Game reports</a>
     <a href="#tracker">My results</a>
   </nav>
 </section>
@@ -60,7 +69,7 @@
     <div><small>Next auto-check</small><b id="countdown">--:--</b></div>
   </div>
   <div class="status-lines">
-    <span id="source-line">Loading live data…</span>
+    <span id="source-line">Loading the latest available report…</span>
     <span id="changed-line"></span>
     <span id="sync-line" class="sync-time"></span>
   </div>
@@ -105,18 +114,55 @@
     <div id="odds-result" class="odds-result"></div>
   </section>
 
+  <section class="card probability-lab" id="probability-lab" aria-labelledby="lab-title">
+    <div class="lab-heading"><div><p class="eyebrow">THE PROBABILITY LAB / KNOW THE MODEL</p><h2 id="lab-title">See the whole prize picture.</h2></div><span class="lab-seal">◇ &nbsp; THE NUMBERS, EXPLAINED</span></div>
+    <p class="muted">Choose a published game to explore its reported prize ladder, or switch to a clean hypothetical example. All session results use exact calculations under the stated independent-draw model.</p>
+    <div class="lab-mode" role="group" aria-label="Probability Lab mode">
+      <button type="button" class="lab-mode-button active" data-lab-mode="game" aria-pressed="true">Explore a WA game</button>
+      <button type="button" class="lab-mode-button" data-lab-mode="example" aria-pressed="false">Build a hypothetical</button>
+    </div>
+    <div id="lab-game-mode">
+      <div class="lab-game-select"><label for="lab-game">Select a published game</label><select id="lab-game"><option value="">Choose a game…</option></select><p id="lab-game-source" class="lab-source"></p></div>
+      <div class="lab-grid lab-game-inputs">
+        <label>Spending limit <span>USD · limit, not a target</span><input id="lab-game-budget" type="number" min="0" max="500" step="1" value="20"></label>
+        <label>Modelled tickets <span>Within your limit</span><output id="lab-ticket-count">—</output></label>
+      </div>
+      <div id="lab-game-results" class="lab-results"></div>
+      <div id="lab-prize-ladder" class="lab-ladder"></div>
+    </div>
+    <div id="lab-example-mode" hidden>
+    <p class="lab-example-note">A teaching scenario with assumptions you choose. It does not represent a current WA game or available ticket pack.</p>
+    <div class="lab-grid">
+      <label>Entertainment limit <span>USD</span><input id="lab-budget" type="number" min="0" max="500" step="1" value="20"></label>
+      <label>Ticket price <span>USD</span><input id="lab-price" type="number" min="1" max="100" step="1" value="5"></label>
+      <label>Chance of one prize <span>1 in…</span><input id="lab-odds" type="number" min="1" max="1000" step="0.01" value="4"></label>
+      <label>Prize in this simple example <span>USD</span><input id="lab-prize" type="number" min="0" max="100000" step="1" value="10"></label>
+    </div>
+    <div id="lab-results" class="lab-results" aria-live="polite"></div>
+    </div>
+    <details class="lab-finite"><summary>Compare a known finite pool</summary>
+      <p>In a hypothetical pool with an exact ticket count, drawing without replacement changes the calculation. Real unsold ticket counts and locations are unavailable here.</p>
+      <div class="lab-grid">
+        <label>Total tickets <input id="lab-population" type="number" min="1" max="1000000" step="1" value="100"></label>
+        <label>Prize tickets <input id="lab-winners" type="number" min="0" max="1000000" step="1" value="25"></label>
+      </div>
+      <p id="lab-finite-result" class="lab-note"></p>
+    </details>
+    <p class="fineprint">Independent model: each ticket has the same assumed chance. Session profit uses an exact two-outcome calculation for this teaching example only. Published overall odds are rounded; actual remaining tickets are unknown.</p>
+  </section>
+
   <section class="card how" id="understand-your-odds">
     <h2>When and where can you really win?</h2>
     <p>Public prize numbers cannot identify a winning ticket, lucky store, or winning hour. They can help you understand the risks and compare games under stated assumptions.</p>
     <details>
       <summary>A prize is not always a profit</summary>
-      <p>A $10 ticket paying $10 breaks even. Buy four $10 tickets and receive one $20 prize: you won a prize but lost $20 overall. “Come out ahead” below means total payouts exceed the cost of the entire simulated purchase.</p>
+      <p>A $10 ticket paying $10 breaks even. Buy four $10 tickets and receive one $20 prize: you won a prize but lost $20 overall. “Come out ahead” below means total payouts exceed the cost of the entire purchase.</p>
       <p>If each ticket has a 1-in-4 chance of a prize, four independent draws have about a 68% chance of at least one prize and a 32% chance of none. Four tickets do not guarantee a winner. Our independent-draw model does not describe the exact contents of a finite pack.</p>
     </details>
     <details>
       <summary>When: check the information, not a lucky hour</summary>
       <p>This app has no evidence that mornings, paydays, losing streaks, or buying after someone loses improve your chance. Refreshing data does not change a printed ticket.</p>
-      <p>Check the exact game number, publication date, and official remaining-prize report before buying. Zero unclaimed top prizes means that top prize is unavailable; smaller prizes may remain. An unclaimed prize may already be on a sold ticket awaiting a claim. The snapshot date above is not the robot's last check.</p>
+      <p>Check the exact game number, publication date, and official remaining-prize report before buying. Zero unclaimed top prizes means the report shows none unclaimed; it does not establish live inventory. An unclaimed prize may already be on a sold ticket awaiting a claim. The snapshot date above is not the robot's last check.</p>
     </details>
     <details>
       <summary>Where: winning stores show history</summary>
@@ -138,7 +184,7 @@
         <figcaption class="fineprint">Tap the image to enlarge. The same explanation is available as text below.</figcaption>
       </figure>
       <p>Illustration: a $10 ticket with a modeled 70% return averages $7 paid back and $3 lost. That does not predict a $7 payout on your ticket. Rare large prizes can pull the average far above the typical result.</p>
-      <p>Average return uses every listed prize probability and value. Typical results and the chance of finishing ahead use 3,000 simulated sessions. A rare prize absent from those sessions is not impossible. Unknown prize values count as $0 in cash calculations. Annuities use nominal totals, not present cash value; amounts are before tax.</p>
+      <p>Average return uses every listed prize probability and value. Typical results and the chance of finishing ahead are calculated exactly (no random simulation), so no rare prize is dropped. Prizes with no published cash value are shown as their own outcome and turn “come out ahead” into a range; they are never counted as $0. Annuities use nominal totals, not present cash value; amounts are before tax.</p>
       <p>The rating is a chosen comparison formula, not a win percentage or a validated betting advantage. It combines estimated return (45%), change from launch (30%), and relative retention of the top three prize tiers (25%). These depend on overlapping prize data. A high score does not establish a profitable opportunity.</p>
     </details>
     <details>
@@ -169,14 +215,14 @@
           <option value="top">Top-prize odds</option>
           <option value="cost">Price</option>
         </select>
-        <label class="check"><input type="checkbox" id="hide-gone" checked> Hide top-prize-gone</label>
+        <label class="check"><input type="checkbox" id="hide-gone" checked> Hide games reporting 0 unclaimed top prizes</label>
       </div>
     </div>
     <div id="game-list" class="game-list"></div>
   </section>
 
   <section class="card" id="hotspots">
-    <div class="head"><h2>🏆 Winning stores</h2><button id="near-btn" class="ghost small" type="button">📍 Near me</button></div>
+    <div class="head"><h2>🏆 Past reported winners</h2><button id="near-btn" class="ghost small" type="button">📍 Near me</button></div>
     <p class="muted small">Stores that sold $600+ winners, from WA Lottery's winners map.</p>
     <div class="chips" id="hot-tabs">
       <button type="button" data-tab="cities" class="on">Top cities</button>
@@ -209,7 +255,8 @@
   </section>
 
   <section class="card" id="tracker">
-    <div class="head"><h2>My results</h2><span class="muted small">Saved only on this phone</span></div>
+    <div class="head"><h2>My results</h2><span class="muted small">Saved in this browser only</span></div>
+    <p class="fineprint">Your entries stay in this browser's local storage. Clearing browser data removes them; this site does not sync or back them up.</p>
     <form id="log-form" class="log-form">
       <select id="log-game" aria-label="Game"></select>
       <input id="log-spent" type="number" inputmode="decimal" min="0" step="1" placeholder="Spent $" aria-label="Spent">
@@ -228,10 +275,10 @@
         <li><b>Return value (45%)</b> — model average return per dollar, not a typical payout.</li>
         <li><b>Prize pattern (30%)</b> — how odds have changed since launch. Better if big prizes outlast small ones.</li>
         <li><b>Premium prize share (25%)</b> — what % of wins come from the top 3 prizes vs. all wins.</li>
-        <li>Games where <b>the big prize is gone</b> score 45% lower and show "Skip".</li>
+        <li>Games reporting <b>zero unclaimed top prizes</b> score 45% lower and show "Skip".</li>
       </ul>
-      <p><b>Session outcomes</b> are simulated 3,000 times using estimated probabilities. See the guide above for limitations. The score is not a win probability.</p>
-      <p>Unsold tickets estimated as: overall odds × wins left. Lottery reports claimed wins, so unclaimed winners may still show as available.</p>
+      <p><b>Session outcomes</b> are calculated exactly from the modeled per-ticket odds, treating tickets as independent. Every tier counts, even one-in-a-million prizes. See the guide above for limitations. The score is not a win probability.</p>
+      <p>Unsold tickets are modeled as: rounded overall odds × unclaimed winning prizes. Lottery reports claims, so a prize may already be on a sold ticket.</p>
     </details>
     <details>
       <summary>Put it on your home screen</summary>
@@ -294,6 +341,8 @@
   <p>Need help? Call or text <a href="tel:18005476133">1-800-547-6133</a> · <a href="https://evergreencpg.org/">Evergreen Council on Problem Gambling</a></p>
   <p class="muted small">Not affiliated with Washington's Lottery. Data: <a href="https://walottery.com/Scratch/explorer.aspx">walottery.com</a>. Must be 18+.</p>
 </footer>
+<script src="probability.js"></script>
+<script src="session.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>
