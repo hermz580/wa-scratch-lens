@@ -1,0 +1,51 @@
+/* Rooms tab bar: velvet glass, a gold pill that glides to the active room. */
+.top-actions { display:flex; gap:8px; }
+.rooms { --at:0; position:sticky; top:var(--top-h,61px); z-index:6; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  max-width:720px; margin:18px auto 0; padding:6px; border:1px solid #e6c87955; border-radius:999px;
+  background:linear-gradient(135deg,#132a25f2,#0c1517f2); box-shadow:0 14px 36px #0009, inset 0 1px 0 #ffffff12; backdrop-filter:blur(12px); }
+.rooms[hidden] { display:none; }
+/* Sections with their own display rule must still disappear when their room is closed */
+.has-rooms main [data-room][hidden] { display:none !important; }
+.room-glider { position:absolute; z-index:0; top:6px; bottom:6px; left:6px; width:calc((100% - 12px) / 4); border-radius:999px;
+  background:linear-gradient(105deg,transparent 38%,#ffffffa8 50%,transparent 62%),linear-gradient(180deg,#fff2bf,#f2c14e 45%,#c08a1c);
+  background-size:250% 100%,100% 100%; box-shadow:0 4px 14px #e5bd4355, inset 0 -2px 0 #8a5c0c66;
+  transform:translateX(calc(var(--at) * 100%)); transition:transform .45s cubic-bezier(.3,1.35,.5,1);
+  animation:shine 4.5s ease-in-out infinite; }
+.room-tab { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:7px; min-height:48px; padding:6px 8px;
+  border:0; border-radius:999px; background:none; color:#d9e2d9; font:700 .9rem/1 system-ui,sans-serif; letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent; transition:color .25s, transform .15s; }
+.room-tab[aria-selected="true"] { color:#241703; }
+.room-tab:active { transform:scale(.94); }
+.room-tab:focus-visible { outline:2px solid #f4d68a; outline-offset:2px; }
+.room-icon { font-size:1.15rem; line-height:1; filter:drop-shadow(0 2px 3px #0006); }
+.room-tab[aria-selected="true"] .room-icon { animation:room-pop .5s cubic-bezier(.3,1.7,.5,1); }
+.room-dot { position:absolute; top:8px; right:calc(50% - 30px); width:9px; height:9px; border-radius:50%; background:#ff6b5c; box-shadow:0 0 0 2px #0c1517, 0 0 10px #ff6b5c; animation:dot-pulse 1.8s ease-in-out infinite; }
+.room-dot[hidden] { display:none; }
+@keyframes room-pop { 0% { transform:scale(.6) rotate(-12deg); } 60% { transform:scale(1.25) rotate(6deg); } }
+@keyframes dot-pulse { 50% { transform:scale(1.35); } }
+/* A room slides up when it opens */
+.has-rooms main [data-room].room-enter { animation:room-enter .45s cubic-bezier(.2,.8,.2,1) both; }
+.has-rooms main [data-room].room-enter:nth-of-type(2) { animation-delay:.06s; }
+.has-rooms main [data-room].room-enter:nth-of-type(3) { animation-delay:.12s; }
+@keyframes room-enter { from { opacity:0; transform:translateY(18px); } }
+.money-paused .room-glider,.money-paused .room-dot { animation-play-state:paused; }
+/* Phones: the bar docks to the bottom, inside thumb reach */
+@media (max-width:700px) {
+  .rooms { position:fixed; top:auto; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); margin:0; padding:5px; }
+  .room-glider { top:5px; bottom:5px; left:5px; width:calc((100% - 10px) / 4); }
+  .room-tab { flex-direction:column; gap:3px; min-height:52px; font-size:.7rem; }
+  .room-dot { top:5px; right:calc(50% - 20px); }
+  .has-rooms footer { padding-bottom:120px; }
+  .has-rooms .slots-fab { bottom:calc(86px + env(safe-area-inset-bottom)); }
+}
+#sound-toggle[aria-pressed="false"] { opacity:.65; }
+/* "Deal more" for the game list: a ticket-shaped button; new rows fan in like dealt cards */
+.deal-more { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:52px; margin-top:12px; padding:10px 16px;
+  border:2px dashed #e6c87988; border-radius:16px; background:radial-gradient(ellipse at 50% 0,#b7892530,transparent 70%),#10231f;
+  color:#f5d586; font:800 1rem Cinzel,Georgia,serif; letter-spacing:.03em; transition:transform .2s,border-color .2s,box-shadow .2s; }
+.deal-more small { font:600 .75rem system-ui,sans-serif; color:#b8e3d1; }
+.deal-more span { font-size:1.3rem; animation:gentle-bob 4s ease-in-out infinite; }
+.deal-more:active { transform:scale(.97); }
+@media(hover:hover) { .deal-more:hover { border-color:#f4d68a; box-shadow:0 0 22px #e5bd4330; transform:translateY(-2px); } }
+.row.dealt { animation:deal-in .45s cubic-bezier(.2,.9,.3,1.2) calc(var(--i,0) * 55ms) both; }
+@keyframes deal-in { from { opacity:0; transform:translateX(-26px) rotate(-3deg) scale(.96); } }

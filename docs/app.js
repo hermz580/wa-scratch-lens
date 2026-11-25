@@ -14,6 +14,8 @@ const store = {
 };
 
 let data = null, priceFilter = 'all', nextCheckAt = null;
+const LIST_START = 8, LIST_STEP = 12;
+let listLimit = LIST_START;
 const simCache = new Map();
 
 // ---------- formatting ----------
@@ -239,7 +241,9 @@ function renderPick() {
 
 function renderNew() {
   const seen = new Set(store.get('seen-ids', []));
-  const fresh = data.games.filter(g => g.is_new).sort((a, b) => (b.first_seen || '').localeCompare(a.first_seen || '') || a.sold_pct - b.sold_pct);
+  const fresh = data.games.filter(g => g.is_new);
+  const dot = $('#live-dot'); if (dot && fresh.some(g => !seen.has(g.id)) && seen.size) dot.hidden = false;
+  fresh.sort((a, b) => (b.first_seen || '').localeCompare(a.first_seen || '') || a.sold_pct - b.sold_pct);
   $('#new-list').innerHTML = fresh.length ? fresh.map(g => `
     <button class="new-card" data-id="${g.id}">
       ${!seen.has(g.id) && seen.size ? '<span class="dot-new">NEW TO YOU</span>' : ''}
@@ -265,15 +269,16 @@ function renderList() {
   let list = data.games.filter(g => (priceFilter === 'all' || g.cost === Number(priceFilter)) && (!hide || g.top_rem > 0));
   const by = {score: (a, b) => b.score - a.score, rtp: (a, b) => b.rtp - a.rtp, top: (a, b) => (a.top_one_in ?? Infinity) - (b.top_one_in ?? Infinity), cost: (a, b) => a.cost - b.cost || b.score - a.score};
   list = list.sort(by[sort]);
-  $('#game-count').textContent = `${list.length} shown`;
-  $('#game-list').innerHTML = list.map((g, i) => `
+  const total = list.length, more = Math.max(0, total - listLimit);
+  $('#game-count').textContent = more ? `${Math.min(listLimit, total)} of ${total}` : `${total} shown`;
+  $('#game-list').innerHTML = list.slice(0, listLimit).map((g, i) => `
     <button class="row" data-id="${g.id}">
       <span class="rank">${i + 1}</span>${thumb(g)}
       <span class="row-main"><b>${safe(g.name)}${g.is_new ? ' <em class="tag-new">NEW</em>' : ''}</b>
         <small>${money(g.cost)} · beats price ${oneIn(launchFacts(g).profit)} · ${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}/$1 modeled · top ${safe(g.top_label)} ${g.top_rem}/${g.top_total} unclaimed</small>
         <span class="bar"><i style="width:${Math.round((1 - g.sold_pct) * 100)}%"></i></span></span>
       ${scoreBadge(g)}
-    </button>`).join('') || '<p class="muted">No games match.</p>';
+    </button>`).join('') + (more ? `<button type="button" class="deal-more" id="deal-more"><span aria-hidden="true">🃏</span> Deal ${Math.min(LIST_STEP, more)} more <small>${more} left</small></button>` : '') || '<p class="muted">No games match.</p>';
 }
 
 function openDetail(id) {
@@ -318,6 +323,7 @@ function openDetail(id) {
     <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. WA source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
     <p><a href="games/${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
   $('#detail').showModal();
+  window.Feel?.reveal(4);
 }
 
 // ---------- tracker ----------
@@ -523,9 +529,15 @@ document.querySelectorAll('[data-lab-mode]').forEach(button => button.addEventLi
   $('#lab-example-mode').hidden = !example; $('#lab-game-mode').hidden = example;
 }));
 renderProbabilityLab();
-$('#price-chips').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { priceFilter = b.dataset.p; renderList(); } });
-$('#sort').addEventListener('change', renderList);
-$('#hide-gone').addEventListener('change', renderList);
+$('#price-chips').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { priceFilter = b.dataset.p; listLimit = LIST_START; renderList(); } });
+$('#sort').addEventListener('change', () => { listLimit = LIST_START; renderList(); });
+$('#hide-gone').addEventListener('change', () => { listLimit = LIST_START; renderList(); });
+$('#game-list').addEventListener('click', e => {
+  if (!e.target.closest('#deal-more')) return;
+  const first = listLimit; listLimit += LIST_STEP; renderList();
+  $('#game-list').querySelectorAll('.row').forEach((r, i) => { if (i >= first) { r.classList.add('dealt'); r.style.setProperty('--i', i - first); } });
+  window.Feel?.cue('deal');
+});
 document.addEventListener('click', e => { const el = e.target.closest('[data-id]'); if (el && data) openDetail(el.dataset.id); });
 $('#detail-close').addEventListener('click', () => $('#detail').close());
 $('#detail').addEventListener('click', e => { if (e.target.id === 'detail') $('#detail').close(); });

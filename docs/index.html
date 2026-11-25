@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="flair.css">
   <link rel="stylesheet" href="playful.css">
   <link rel="stylesheet" href="probability.css">
+  <link rel="stylesheet" href="rooms.css">
 </head>
 <body>
 <div id="money-rain" aria-hidden="true"></div>
@@ -35,7 +36,8 @@
     <img src="icons/icon-32.png" alt="" width="32" height="32">
     <span class="brand-mini">Scratchtastic</span>
   </div>
-  <button id="refresh" class="icon-btn" aria-label="Refresh now" title="Refresh now">↻</button>
+  <div class="top-actions"><button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true" aria-label="Sound and haptics on" title="Sound and haptics">🔊</button>
+  <button id="refresh" class="icon-btn" aria-label="Refresh now" title="Refresh now">↻</button></div>
 </header>
 
 <section class="hero" aria-label="Scratchtastic by Harpstar">
@@ -77,9 +79,16 @@
 
 <div id="banner" class="banner" hidden></div>
 
-<main>
-  <section class="card ticket-showcase" id="ticket-showcase"><div class="head"><div><p class="eyebrow">THE TICKET GALLERY</p><h2>Take a closer look.</h2></div><a href="#all-games">See all games ↗</a></div><p class="muted">Browse the artwork. Tap a ticket for its prize breakdown. This gallery is not a recommendation.</p><div id="ticket-gallery" class="ticket-gallery"><p class="muted">Loading ticket pictures…</p></div></section>
-  <section class="visual-primer" aria-label="Three things to know before playing">
+<nav class="rooms" id="rooms" role="tablist" aria-label="Scratchtastic rooms" hidden>
+  <button class="room-tab" role="tab" type="button" id="tab-play" data-room="play" aria-controls="main"><span class="room-icon" aria-hidden="true">🎟️</span><span>Games</span></button>
+  <button class="room-tab" role="tab" type="button" id="tab-odds" data-room="odds" aria-controls="main"><span class="room-icon" aria-hidden="true">🎯</span><span>Odds</span></button>
+  <button class="room-tab" role="tab" type="button" id="tab-live" data-room="live" aria-controls="main"><span class="room-icon" aria-hidden="true">📡</span><span>Live</span><i class="room-dot" id="live-dot" hidden></i></button>
+  <button class="room-tab" role="tab" type="button" id="tab-mine" data-room="mine" aria-controls="main"><span class="room-icon" aria-hidden="true">👛</span><span>Mine</span></button>
+  <span class="room-glider" aria-hidden="true"></span>
+</nav>
+<main id="main" role="tabpanel">
+  <section class="card ticket-showcase" id="ticket-showcase" data-room="play"><div class="head"><div><p class="eyebrow">THE TICKET GALLERY</p><h2>Take a closer look.</h2></div><a href="#all-games">See all games ↗</a></div><p class="muted">Browse the artwork. Tap a ticket for its prize breakdown. This gallery is not a recommendation.</p><div id="ticket-gallery" class="ticket-gallery"><p class="muted">Loading ticket pictures…</p></div></section>
+  <section class="visual-primer" id="primer" data-room="odds" aria-label="Three things to know before playing">
     <a href="#understand-your-odds" class="primer-card">
       <span class="primer-art" aria-hidden="true">🎟️</span><span class="eyebrow">01 / THE TICKET</span>
       <h2>A prize isn't always profit.</h2><p>Spend $40, win $20: your overall result is a $20 loss.</p>
@@ -93,7 +102,7 @@
       <h2>A score can't pick a winner.</h2><p>Compare the model, understand its limits, and keep your spending limit.</p>
     </a>
   </section>
-  <section class="card pick-card" id="pick">
+  <section class="card pick-card" id="pick" data-room="play">
     <form id="budget-form" class="budget">
       <label for="budget">My budget today</label>
       <div class="money"><span>$</span><input id="budget" type="number" inputmode="decimal" min="1" max="10000" step="1" value="20"></div>
@@ -104,7 +113,7 @@
     <div id="pick-body"><p class="muted">Crunching the numbers…</p></div>
   </section>
 
-  <section class="card" id="odds-explorer">
+  <section class="card" id="odds-explorer" data-room="odds">
     <div class="head"><h2>🎯 Your odds</h2></div>
     <form id="odds-form" class="odds-form">
       <label for="odds-budget">If you spend</label>
@@ -114,7 +123,7 @@
     <div id="odds-result" class="odds-result"></div>
   </section>
 
-  <section class="card probability-lab" id="probability-lab" aria-labelledby="lab-title">
+  <section class="card probability-lab" id="probability-lab" data-room="odds" aria-labelledby="lab-title">
     <div class="lab-heading"><div><p class="eyebrow">THE PROBABILITY LAB / KNOW THE MODEL</p><h2 id="lab-title">See the whole prize picture.</h2></div><span class="lab-seal">◇ &nbsp; THE NUMBERS, EXPLAINED</span></div>
     <p class="muted">Choose a published game to explore its reported prize ladder, or switch to a clean hypothetical example. All session results use exact calculations under the stated independent-draw model.</p>
     <div class="lab-mode" role="group" aria-label="Probability Lab mode">
@@ -151,7 +160,7 @@
     <p class="fineprint">Independent model: each ticket has the same assumed chance. Session profit uses an exact two-outcome calculation for this teaching example only. Published overall odds are rounded; actual remaining tickets are unknown.</p>
   </section>
 
-  <section class="card how" id="understand-your-odds">
+  <section class="card how" id="understand-your-odds" data-room="odds">
     <h2>When and where can you really win?</h2>
     <p>Public prize numbers cannot identify a winning ticket, lucky store, or winning hour. They can help you understand the risks and compare games under stated assumptions.</p>
     <details>
@@ -194,17 +203,17 @@
     </details>
     <p class="fineprint">Official references: <a href="https://walottery.com/Scratch/PrizeOdds.aspx">WA prize odds</a> · <a href="https://walottery.com/Scratch/TopPrizesRemaining.aspx">Remaining prizes</a> · <a href="https://www.walottery.com/Scratch/Disclaimers.aspx">Availability limitations</a>.</p>
   </section>
-  <section class="card" id="new-tickets">
+  <section class="card" id="new-tickets" data-room="live">
     <div class="head"><h2>🆕 New tickets</h2><button id="notify-btn" class="ghost small" type="button">Alert me</button></div>
     <div class="scroller" id="new-list"></div>
   </section>
 
-  <section class="card" id="feed">
+  <section class="card" id="feed" data-room="live">
     <div class="head"><h2>What changed</h2></div>
     <div id="feed-list"></div>
   </section>
 
-  <section class="card" id="all-games">
+  <section class="card" id="all-games" data-room="play">
     <div class="head"><h2>All games, ranked</h2><span class="muted small" id="game-count"></span></div>
     <div class="filters">
       <div class="chips" id="price-chips"></div>
@@ -221,7 +230,7 @@
     <div id="game-list" class="game-list"></div>
   </section>
 
-  <section class="card" id="hotspots">
+  <section class="card" id="hotspots" data-room="live">
     <div class="head"><h2>🏆 Past reported winners</h2><button id="near-btn" class="ghost small" type="button">📍 Near me</button></div>
     <p class="muted small">Stores that sold $600+ winners, from WA Lottery's winners map.</p>
     <div class="chips" id="hot-tabs">
@@ -233,7 +242,7 @@
     <p class="fineprint">A store's past winners don't change your odds — every ticket has the same chance wherever it's sold. Just for fun.</p>
   </section>
 
-  <section class="card win-box" id="did-you-win">
+  <section class="card win-box" id="did-you-win" data-room="mine">
     <div class="head"><h2>🎉 Did you win?</h2></div>
     <p class="muted small">Hit something good? Tell Harpstar about it — we love hearing your wins.</p>
     <form id="win-form" class="win-form">
@@ -254,7 +263,7 @@
     </div>
   </section>
 
-  <section class="card" id="tracker">
+  <section class="card" id="tracker" data-room="mine">
     <div class="head"><h2>My results</h2><span class="muted small">Saved in this browser only</span></div>
     <p class="fineprint">Your entries stay in this browser's local storage. Clearing browser data removes them; this site does not sync or back them up.</p>
     <form id="log-form" class="log-form">
@@ -267,7 +276,7 @@
     <div id="log-list"></div>
   </section>
 
-  <section class="card how">
+  <section class="card how" id="about-model" data-room="mine">
     <details>
       <summary>How the Value Rating works</summary>
       <p>Each game scores 0–100 based on:</p>
@@ -343,8 +352,10 @@
 </footer>
 <script src="probability.js"></script>
 <script src="session.js"></script>
+<script src="feel.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>
+<script src="rooms.js"></script>
 </body>
 </html>
