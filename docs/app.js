@@ -193,25 +193,9 @@ function tick() {
 function renderTicketGallery() {
   const gallery = $('#ticket-gallery');
   if (!gallery) return;
-  // A representative spread by ticket price, independent of the model score.
+  // Every game on the site, ordered by ticket price, then name. Independent of the model score.
   const games = [...data.games].sort((a, b) => a.cost - b.cost || String(a.name).localeCompare(String(b.name)));
-  const selected = [];
-  for (const price of [...new Set(games.map(g => g.cost))]) {
-    selected.push(...games.filter(g => g.cost === price).slice(0, 2));
-  }
-  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture"><img src="${safe(g.img)}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
-}
-
-function renderTicketGallery() {
-  const gallery = $('#ticket-gallery');
-  if (!gallery) return;
-  // A representative spread by ticket price, independent of the model score.
-  const games = [...data.games].sort((a, b) => a.cost - b.cost || String(a.name).localeCompare(String(b.name)));
-  const selected = [];
-  for (const price of [...new Set(games.map(g => g.cost))]) {
-    selected.push(...games.filter(g => g.cost === price).slice(0, 2));
-  }
-  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture"><img src="${safe(g.img)}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
+  gallery.innerHTML = games.map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture"><img src="${safe(g.img)}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
 }
 
 function budget() { const b = Number($('#budget').value); return Number.isFinite(b) && b > 0 ? b : 0; }
