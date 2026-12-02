@@ -13,7 +13,12 @@ Live endpoints:
 | Field | Source | Notes |
 | --- | --- | --- |
 | session | random id in `sessionStorage` | one per tab, dies with the tab |
-| kind | client | `view`, `click`, `hb` (heartbeat), `end`, `scroll` |
+| kind | client | `view`, `click`, `hb` (heartbeat), `end`, `scroll`, `room` |
+| visitor | client | random id in `localStorage` — separates new from returning |
+| room | client | Games / Odds / Live / Mine |
+| game | client | game id when a card or row was tapped |
+| depth | client | furthest scroll depth on the page, percent |
+| external | client | tapped a link that leaves the site |
 | path | client | query and hash stripped |
 | target / tag / href | client | visible label, element type, link destination |
 | active seconds | client | 5-second visible-time ticks, sent with heartbeats |
@@ -63,7 +68,27 @@ curl -H "Authorization: Bearer $TOKEN" \
 ```
 
 `days` accepts 1–90. D1 keeps rows indefinitely; delete old rows with
-`DELETE FROM events WHERE ts < <epoch-ms>` when the table grows.
+`DELETE FROM events WHERE ts < <epoch-ms>` when the table grows (needs an
+approved destructive command in Hermes).
+
+## What the dashboard shows
+
+Visitors and sessions, live sessions right now, per-day bars, a weekday × hour
+heatmap in the visitor's local time, a four-step funnel (opened → tapped →
+opened a game → left for the lottery site), scroll depth, countries and cities,
+every tap with its room and type, pages with average time, games opened,
+device/browser/OS mix, referrers, room switches, and a session-by-session
+timeline with the paths and taps inside each one.
+
+## Desktop launcher
+
+`%USERPROFILE%`-independent: the shortcut on the real Desktop
+(`Scratchtastic Visitor Log.lnk`) runs
+`Desktop\Launcher Assets\Scratchtastic Visitor Log\open.vbs` → `open.ps1`,
+which reads the token from `%LOCALAPPDATA%\hermes\secrets\scratchtastic-stats-token.txt`
+at run time and opens
+`https://scratchtastic-analytics.hermanharp.workers.dev/?token=…` as an Edge
+app window. The token is never written into the shortcut or the scripts.
 
 ## Free-tier headroom
 
