@@ -14,6 +14,10 @@ on:
     workflows: ["Update lottery data"]
     types: [completed]
     branches: [main]
+  # Self-heal: hourly, compare the live site's data with main and republish
+  # only if they differ (e.g. after a manual deploy from a stale checkout).
+  schedule:
+    - cron: "45 * * * *"
 
 permissions:
   contents: read
@@ -23,8 +27,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.compare.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/data
+      - name: Compare live data with main
+        id: compare
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          t=$(date +%s)
+          live_gen=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/latest.json?t=$t" | jq -r '.generated_at // empty')
+          live_at=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot.json?t=$t" | jq -r '.at // empty')
+          repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
+          repo_at=$(jq -r '.at' docs/data/robot.json)
+          echo "live: $live_gen / $live_at   repo: $repo_gen / $repo_at"
+          if [ "$live_gen" = "$repo_gen" ] && [ "$live_at" = "$repo_at" ]; then
+            echo "Live matches main; nothing to do."
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Live site is stale (live $live_gen vs repo $repo_gen); republishing."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: check
+    if: needs.check.outputs.stale == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -127,11 +163,13 @@ jobs:
           for i in 1 2 3 4 5 6; do
             code=$(curl -LsS --max-time 20 -o /tmp/scratch-home -w '%{http_code}' https://scratchtastic.pages.dev/)
             type=$(curl -LsS --max-time 20 -o /tmp/scratch-hero -w '%{content_type}' https://scratchtastic.pages.dev/assets/gold-ticket-scene.png)
-            if [ "$code" = '200' ] && grep -q 'gold-ticket-scene.png' /tmp/scratch-home && [[ "$type" == image/png* ]]; then
-              echo "Verified restored production page and artwork."
+            live_gen=$(curl -LsS --max-time 20 "https://scratchtastic.pages.dev/data/latest.json?t=$(date +%s)" | jq -r '.generated_at // empty' || true)
+            repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
+            if [ "$code" = '200' ] && grep -q 'gold-ticket-scene.png' /tmp/scratch-home && [[ "$type" == image/png* ]] && [ "$live_gen" = "$repo_gen" ]; then
+              echo "Verified restored production page, artwork, and data ($repo_gen)."
               exit 0
             fi
-            echo "Attempt $i: cloudflare page not yet updated (html=$code, hero=$type)."
+            echo "Attempt $i: cloudflare page not yet updated (html=$code, hero=$type, data=$live_gen vs $repo_gen)."
             sleep 8
           done
           echo "::error::Publish requested but live restored assets still unavailable."
