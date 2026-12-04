@@ -12,6 +12,9 @@
 (() => {
   'use strict';
   const ENDPOINT = 'https://scratchtastic-analytics.hermanharp.workers.dev/collect';
+  // Same batched events also feed the all-sites hub, so its card is not blank.
+  const HUB = 'https://site-hub.hermanharp.workers.dev/collect';
+  const HUB_SITE = 'scratchtastic-live';
   const FLUSH_MS = 5000, MAX_QUEUE = 12;
   const MILESTONES = [25, 50, 75, 100];
 
@@ -68,6 +71,11 @@
     const events = queue.splice(0, 40);
     const body = JSON.stringify({ sid, vid, v: 2, events });
     try {
+      fetch(HUB, {
+        method: 'POST', mode: 'cors', keepalive: true, cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ site: HUB_SITE, sid, vid, events })
+      }).catch(() => { /* hub offline: never break the page */ });
       if (beacon && navigator.sendBeacon &&
           navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
       fetch(ENDPOINT, {
