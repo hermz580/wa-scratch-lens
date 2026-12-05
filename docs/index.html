@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Scratchtastic by Harpstar</title>
-  <meta name="description" content="Explore Washington scratch ticket prize reports, compare clearly labeled estimates, and learn what a prize, break-even result, or profit means.">
+  <meta name="description" content="Explore Washington, South Carolina and New Mexico scratch ticket prize reports, compare clearly labeled estimates, and learn what a prize, break-even result, or profit means.">
   <link rel="canonical" href="https://harpstarunlimited.com/scratchtastic/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Scratchtastic | Washington scratch odds explained">
+  <meta property="og:title" content="Scratchtastic | Scratch odds explained for WA, SC and NM">
   <meta property="og:description" content="Prize reports, honest probability models, and a free educational Probability Lab.">
   <meta property="og:url" content="https://harpstarunlimited.com/scratchtastic/">
   <meta name="theme-color" content="#080e10">
@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="playful.css">
   <link rel="stylesheet" href="probability.css">
   <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="state.css">
+  <script src="state.js"></script>
 </head>
 <body>
 <div id="money-rain" aria-hidden="true"></div>
@@ -41,7 +43,13 @@
 </header>
 
 <section class="hero" aria-label="Scratchtastic by Harpstar">
-  <p class="hero-eyebrow">WASHINGTON SCRATCH • THE NUMBERS, EXPLAINED</p>
+  <nav class="state-bar" id="state-bar" aria-label="Pick your state">
+    <button type="button" class="state-tab" data-state-pick="wa"><b>WA</b><span>Washington</span></button>
+    <button type="button" class="state-tab" data-state-pick="sc"><b>SC</b><span>South Carolina</span></button>
+    <button type="button" class="state-tab" data-state-pick="nm"><b>NM</b><span>New Mexico</span></button>
+    <span class="state-glider" aria-hidden="true"></span>
+  </nav>
+  <p class="hero-eyebrow"><span data-st="upper">WASHINGTON</span> SCRATCH • THE NUMBERS, EXPLAINED</p>
   <div class="burst" id="burst" aria-hidden="true"></div>
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver" id="harpstar-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="by Harpstar">by Harpstar</span></p>
@@ -127,7 +135,7 @@
     <div class="lab-heading"><div><p class="eyebrow">THE PROBABILITY LAB / KNOW THE MODEL</p><h2 id="lab-title">See the whole prize picture.</h2></div><span class="lab-seal">◇ &nbsp; THE NUMBERS, EXPLAINED</span></div>
     <p class="muted">Choose a published game to explore its reported prize ladder, or switch to a clean hypothetical example. All session results use exact calculations under the stated independent-draw model.</p>
     <div class="lab-mode" role="group" aria-label="Probability Lab mode">
-      <button type="button" class="lab-mode-button active" data-lab-mode="game" aria-pressed="true">Explore a WA game</button>
+      <button type="button" class="lab-mode-button active" data-lab-mode="game" aria-pressed="true">Explore a <span data-st="abbr">WA</span> game</button>
       <button type="button" class="lab-mode-button" data-lab-mode="example" aria-pressed="false">Build a hypothetical</button>
     </div>
     <div id="lab-game-mode">
@@ -140,7 +148,7 @@
       <div id="lab-prize-ladder" class="lab-ladder"></div>
     </div>
     <div id="lab-example-mode" hidden>
-    <p class="lab-example-note">A teaching scenario with assumptions you choose. It does not represent a current WA game or available ticket pack.</p>
+    <p class="lab-example-note">A teaching scenario with assumptions you choose. It does not represent a current <span data-st="abbr">WA</span> game or available ticket pack.</p>
     <div class="lab-grid">
       <label>Entertainment limit <span>USD</span><input id="lab-budget" type="number" min="0" max="500" step="1" value="20"></label>
       <label>Ticket price <span>USD</span><input id="lab-price" type="number" min="1" max="100" step="1" value="5"></label>
@@ -201,7 +209,7 @@
       <p>Set an entertainment limit first. Compare any-prize chance, net-profit chance, and potential loss separately. Check the official game information. A budget is a limit, not a target: keep unspent money. More tickets increase spending as well as the chance of a prize; for a negative-return game they also increase expected losses. Prior losses do not create a recovery opportunity.</p>
       <p>Use My results to record every purchase and payout, including winnings spent again. Net result = all payouts minus all spending.</p>
     </details>
-    <p class="fineprint">Official references: <a href="https://walottery.com/Scratch/PrizeOdds.aspx">WA prize odds</a> · <a href="https://walottery.com/Scratch/TopPrizesRemaining.aspx">Remaining prizes</a> · <a href="https://www.walottery.com/Scratch/Disclaimers.aspx">Availability limitations</a>.</p>
+    <p class="fineprint" id="st-refs">Official references: <a href="https://walottery.com/Scratch/PrizeOdds.aspx">WA prize odds</a> · <a href="https://walottery.com/Scratch/TopPrizesRemaining.aspx">Remaining prizes</a> · <a href="https://www.walottery.com/Scratch/Disclaimers.aspx">Availability limitations</a>.</p>
   </section>
   <section class="card" id="new-tickets" data-room="live">
     <div class="head"><h2>🆕 New tickets</h2><button id="notify-btn" class="ghost small" type="button">Alert me</button></div>
@@ -347,8 +355,8 @@
 
 <footer>
   <p><b>Scratch tickets lose money on average — you get back less than you spend.</b> The Value Rating finds games with better odds, but it can't pick winners. Only spend money you're okay losing.</p>
-  <p>Need help? Call or text <a href="tel:18005476133">1-800-547-6133</a> · <a href="https://evergreencpg.org/">Evergreen Council on Problem Gambling</a></p>
-  <p class="muted small">Not affiliated with Washington's Lottery. Data: <a href="https://walottery.com/Scratch/explorer.aspx">walottery.com</a>. Must be 18+.</p>
+  <p id="st-help">Need help? Call or text <a href="tel:18005476133">1-800-547-6133</a> · <a href="https://evergreencpg.org/">Evergreen Council on Problem Gambling</a></p>
+  <p class="muted small" id="st-credit">Not affiliated with Washington's Lottery. Data: <a href="https://walottery.com/Scratch/explorer.aspx">walottery.com</a>. Must be 18+.</p>
 </footer>
 <script src="probability.js"></script>
 <script src="session.js"></script>
@@ -357,5 +365,6 @@
 <script src="slots.js"></script>
 <script src="flair.js"></script>
 <script src="rooms.js"></script>
+<script>window.ScratchState && window.ScratchState.fill();</script>
 </body>
 </html>
