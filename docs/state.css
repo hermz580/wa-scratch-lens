@@ -33,6 +33,7 @@ html[data-state="sc"] .pick .thumb { background:#0a1124; }
 html[data-state="sc"] .rooms { background:linear-gradient(135deg,#17234af2,#0b1124f2); }
 html[data-state="sc"] .gallery-picture, html[data-state="sc"] .deal-more { background-color:#0d1530; }
 html[data-state="sc"] :focus-visible { outline-color:#bcd3ff; }
+html[data-state="sc"] .gallery-ticket { background:linear-gradient(155deg,#26386e,#0e1530); border-color:#bcd3ff55; }
 
 /* ---------- New Mexico: desert dusk ---------- */
 html[data-state="nm"] { --bg:#130b09; --card:#22140f; --muted:#d3bfb2; --line:#4a2d22; --chip:#2a1913; --st-accent:#5fd9c9;
@@ -52,6 +53,7 @@ html[data-state="nm"] .pick .thumb { background:#170d0a; }
 html[data-state="nm"] .rooms { background:linear-gradient(135deg,#3a1d15f2,#1a0e0bf2); }
 html[data-state="nm"] .gallery-picture, html[data-state="nm"] .deal-more { background-color:#2a120c; }
 html[data-state="nm"] :focus-visible { outline-color:#5fd9c9; }
+html[data-state="nm"] .gallery-ticket { background:linear-gradient(155deg,#6b2c1a,#1f100b); border-color:#5fd9c955; }
 
 @media (max-width:600px) {
   .state-bar { margin-bottom:20px; }
