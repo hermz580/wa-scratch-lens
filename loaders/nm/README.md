@@ -1,6 +1,6 @@
 # New Mexico loader for Scratchtastic
 
-Reads the New Mexico Lottery's public scratchers page and writes a file in the same shape as Washington's `data/latest.json`. **Not live.** Nothing here is deployed or wired into the app.
+Reads the New Mexico Lottery's public scratchers page and writes a file in the same shape as Washington's `data/latest.json`. The "Update lottery data" workflow runs it with `--images` and writes `docs/data/nm.json`; see the main README.
 
 ## Why New Mexico is on the "won't object" list
 

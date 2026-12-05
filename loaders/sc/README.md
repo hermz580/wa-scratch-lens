@@ -1,6 +1,6 @@
 # South Carolina loader for Scratchtastic
 
-Reads the South Carolina Education Lottery's public scratch-off pages and writes a file in the same shape as Washington's `data/latest.json`, so the app can show South Carolina with the same scores, verdicts and reasons. **Not live.** Nothing here is deployed or wired into the app.
+Reads the South Carolina Education Lottery's public scratch-off pages and writes a file in the same shape as Washington's `data/latest.json`, so the app can show South Carolina with the same scores, verdicts and reasons. The "Update lottery data" workflow runs it with `--images` and writes `docs/data/sc.json`; see the main README.
 
 ## Why South Carolina is on the "won't object" list
 
