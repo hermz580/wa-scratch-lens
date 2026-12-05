@@ -1,6 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const DATA_URL = 'data/latest.json';
+const ST = window.ScratchState.current; // state.js: which state's data file this page reads
+const DATA_URL = ST.data;
 const POLL_MS = 5 * 60 * 1000;
 const PUBLISH_DELAY_MS = 4 * 60 * 1000; // scheduled job + Pages deploy take a few minutes
 const SIM_MAX_TICKETS = ScratchSession.MAX_TICKETS; // exact engine: docs/session.js
@@ -9,8 +10,8 @@ const WIN_EMAIL = 'harpstarunlimited@gmail.com';
 const VERDICT = {best: 'Higher model score', good: 'Higher model value', fair: 'Fair', skip: 'Skip'};
 
 const store = {
-  get(key, fallback) { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } },
+  get(key, fallback) { try { const v = localStorage.getItem(ST.key(key)); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(ST.key(key), JSON.stringify(value)); } catch { /* private mode */ } },
 };
 
 let data = null, priceFilter = 'all', nextCheckAt = null;
@@ -32,8 +33,8 @@ function ago(date) {
   return `${Math.round(s / 86400)} days ago`;
 }
 function sourceLabel(text) { // "9/25/2026 12:35:05 AM" (Pacific time) -> "9/25 12:35 AM PT"
-  const m = /^(\d+)\/(\d+)\/\d+ (\d+:\d+):\d+ ([AP]M)$/.exec(String(text).trim());
-  return m ? `${m[1]}/${m[2]} ${m[3]} ${m[4]} PT` : String(text);
+  const m = /^(\d+)\/(\d+)\/\d+ (\d+:\d+)(?::\d+)? ([AP]M)$/.exec(String(text).trim());
+  return m ? `${+m[1]}/${+m[2]} ${m[3].replace(/^0/, '')} ${m[4]} ${ST.tz}` : String(text);
 }
 
 // ---------- exact session outcomes ----------
@@ -78,7 +79,7 @@ function outcomeBlock(sim) {
 
 // ---------- evidence: what kind of number is this? ----------
 const EVIDENCE = {
-  published: ['Published', 'Reported directly by Washington\'s Lottery'],
+  published: ['Published', ST.evidence],
   derived: ['Derived', 'Exact arithmetic on the published launch prize table'],
   modeled: ['Modeled', 'Depends on an assumption: claims track sales, winners and losers leave the pool evenly'],
   unknown: ['Unknown', 'The needed input is not public'],
@@ -123,7 +124,7 @@ function thumb(g) { return `<img class="thumb" src="${safe(g.img)}" alt="" loadi
 
 // The scheduled robot (GitHub Action) only commits when WA's numbers change,
 // so "last checked" comes from robot.json (written at each deploy) instead of the data file.
-const ROBOT_STATUS = 'data/robot.json'; // written by the deploy workflow
+const ROBOT_STATUS = ST.robot; // written by the deploy workflow
 let robot = null, robotFetchedAt = 0;
 async function loadRobot() {
   if (Date.now() - robotFetchedAt < 4 * 60 * 1000) return;
@@ -137,7 +138,7 @@ async function loadRobot() {
 }
 
 function renderStatus() {
-  $('#source-line').innerHTML = `WA Lottery published: <b>${safe(sourceLabel(data.source_updated))}</b> · ${data.game_count} games`;
+  $('#source-line').innerHTML = `${safe(ST.sourceLine)}: <b>${safe(sourceLabel(data.source_updated))}</b> · ${data.game_count} games`;
   let statusDot = '🟡', statusText = 'Checking…';
   if (robot) {
     const stale = Date.now() - robot.at > 24 * 60 * 60 * 1000;
@@ -159,7 +160,7 @@ function renderStatus() {
 
   // Show the source snapshot and local data generation time separately.
   const lotterySyncTime = sourceLabel(data.source_updated);
-  const ourSyncTime = new Date(data.generated_at).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Los_Angeles'}) + ' PT';
+  const ourSyncTime = new Date(data.generated_at).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: ST.zone}) + ' ' + ST.tz;
   $('#sync-line').innerHTML = `<small>Published source timestamp: ${safe(lotterySyncTime)} · Data file generated: ${ourSyncTime}. A recent check does not prove live ticket inventory.</small>`;
 }
 
@@ -288,7 +289,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · <a href="games/${g.id}/">Dated report ↗</a></p></div></div>
+    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id}${ST.code === 'wa' ? ` · <a href="games/${g.id}/">Dated report ↗</a>` : ''}</p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
@@ -320,7 +321,7 @@ function openDetail(id) {
     <div class="table-wrap"><table class="prize-table"><thead><tr><th>Prize</th><th>Odds</th><th>Your chance</th></tr></thead><tbody>
       ${g.tiers.map(t => { const [kind, cls] = tierKind(t, g); return `<tr class="${t.rem ? '' : 'gone'}"><td><b>${safe(t.label)}</b> <span class="kind ${cls}">${kind}</span><small class="left">${whole(t.rem)} of ${whole(t.total)} unclaimed</small></td><td>${t.p ? `modeled 1 in ${whole(1 / t.p)}` : '0 unclaimed reported'}</td><td>${t.p ? pct(1 - Math.pow(1 - t.p, n)) : '0% modeled'}</td></tr>`; }).join('')}
     </tbody></table></div>
-    <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. WA source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
+    <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. ${ST.abbr} source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
     <p><a href="games/${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
   $('#detail').showModal();
   window.Feel?.reveal(4);
@@ -372,8 +373,8 @@ function checkNewForUser() {
       const names = fresh.map(g => g.name).join(', ');
       showBanner(`🆕 ${fresh.length} new ticket${fresh.length > 1 ? 's' : ''} since your last visit: ${names}`);
       if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
-        navigator.serviceWorker?.ready.then(r => r.showNotification('New WA scratch tickets', {body: names, icon: 'icons/icon-192.png', tag: 'new-tickets'}))
-          .catch(() => new Notification('New WA scratch tickets', {body: names}));
+        navigator.serviceWorker?.ready.then(r => r.showNotification(`New ${ST.abbr} scratch tickets`, {body: names, icon: 'icons/icon-192.png', tag: 'new-tickets'}))
+          .catch(() => new Notification(`New ${ST.abbr} scratch tickets`, {body: names}));
       }
     }
   }
@@ -499,7 +500,7 @@ function renderGameProbabilityLab() {
   const limit = Math.max(0, Math.min(500, Number($('#lab-game-budget').value) || 0));
   const count = ticketsFor(limit, game), spent = count * game.cost;
   $('#lab-ticket-count').textContent = `${count} × ${money(game.cost)} = ${money(spent)}`;
-  $('#lab-game-source').textContent = `Published WA Lottery snapshot: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
+  $('#lab-game-source').textContent = `${ST.snapshot}: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
   if (!count) { container.innerHTML = `<p class="lab-note">A ${money(game.cost)} ticket is above this ${money(limit)} limit, so there is no session to calculate.</p>`; $('#lab-prize-ladder').innerHTML = ''; return; }
   // Same exact engine as the rest of the app (docs/session.js): bounded work, never freezes the page.
   const s = ScratchSession.exactSession(game.tiers, game.cost, count);
@@ -564,7 +565,7 @@ $('#notify-btn').addEventListener('click', async () => {
 });
 $('#share-btn').addEventListener('click', async () => {
   const url = location.href.split('#')[0];
-  try { if (navigator.share) await navigator.share({title: 'Scratchtastic by Harpstar', text: 'Smart picks for WA scratch tickets', url}); else { await navigator.clipboard.writeText(url); showBanner('Link copied — paste it to anyone.'); } } catch { /* cancelled */ }
+  try { if (navigator.share) await navigator.share({title: 'Scratchtastic by Harpstar', text: `Smart picks for ${ST.abbr} scratch tickets`, url}); else { await navigator.clipboard.writeText(url); showBanner('Link copied — paste it to anyone.'); } } catch { /* cancelled */ }
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(true); });
 
@@ -606,7 +607,7 @@ window.playJackpot = () => {
 };
 
 // ---------- winning stores (hotspots) ----------
-const HOT_URL = 'data/hotspots.json';
+const HOT_URL = ST.hot;
 let hot = null, hotTab = 'cities', here = null;
 const miles = (a, b) => { // haversine, in miles
   const r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
@@ -641,6 +642,7 @@ function renderHotspots() {
   }
 }
 async function loadHotspots() {
+  if (!HOT_URL) return;
   try {
     const r = await fetch(`${HOT_URL}?t=${Math.floor(Date.now() / 60000)}`, {cache: 'no-store'});
     if (r.ok) hot = await r.json();

@@ -49,8 +49,15 @@ jobs:
           live_at=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot.json?t=$t" | jq -r '.at // empty')
           repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
           repo_at=$(jq -r '.at' docs/data/robot.json)
-          echo "live: $live_gen / $live_at   repo: $repo_gen / $repo_at"
-          if [ "$live_gen" = "$repo_gen" ] && [ "$live_at" = "$repo_at" ]; then
+          # SC and NM heartbeats too, so their updates reach the site even when WA's didn't change
+          live_states=""; repo_states=""
+          for st in sc nm; do
+            [ -f "docs/data/robot-$st.json" ] || continue
+            live_states="$live_states $(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot-$st.json?t=$t" | jq -r '.at // empty')"
+            repo_states="$repo_states $(jq -r '.at' "docs/data/robot-$st.json")"
+          done
+          echo "live: $live_gen / $live_at /$live_states   repo: $repo_gen / $repo_at /$repo_states"
+          if [ "$live_gen" = "$repo_gen" ] && [ "$live_at" = "$repo_at" ] && [ "$live_states" = "$repo_states" ]; then
             echo "Live matches main; nothing to do."
             echo "stale=false" >> "$GITHUB_OUTPUT"
           else
@@ -79,10 +86,10 @@ jobs:
           import json
           root = Path("docs")
           files = [
-            "index.html", "app.js", "probability.js", "session.js", "feel.js", "rooms.js", "rooms.css", "probability.css", "slots.js", "flair.js", "styles.css",
+            "index.html", "app.js", "state.js", "state.css", "probability.js", "session.js", "feel.js", "rooms.js", "rooms.css", "probability.css", "slots.js", "flair.js", "styles.css",
             "refresh.css", "flair.css", "playful.css", "sw.js", "sitemap.xml", "learn-probability/index.html", "games/index.html",
             "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
-            "data/latest.json", "data/hotspots.json", "manifest.webmanifest",
+            "data/latest.json", "data/hotspots.json", "data/sc.json", "data/nm.json", "manifest.webmanifest",
             "icons/favicon.ico", "icons/icon-16.png", "icons/icon-32.png",
             "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
             "icons/icon-512-maskable.png"
@@ -99,8 +106,15 @@ jobs:
           app = (root/"app.js").read_text()
           for part in ("assets/gold-ticket-scene.png",'id="countdown"',"understand-your-odds"):
             assert part in index, f"Restored UI missing {part}"
-          for part in ("const DATA_URL = 'data/latest.json'","const ROBOT_STATUS = 'data/robot.json'","function tick()"):
+          for part in ("const DATA_URL = ST.data","const ROBOT_STATUS = ST.robot","function tick()"):
             assert part in app, f"Clock/data integration missing {part}"
+          state_js = (root/"state.js").read_text()
+          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'"):
+            assert part in state_js, f"State switcher missing {part}"
+          assert 'src="state.js"' in index and 'id="state-bar"' in index, "State tabs missing"
+          for st in ("sc", "nm"):
+            sd = json.loads((root/f"data/{st}.json").read_text())
+            assert sd.get("games") and sd.get("generated_at") and sd.get("state") == st.upper(), f"{st} data invalid"
           latest = json.loads((root/"data/latest.json").read_text())
           assert latest.get("games") and latest.get("generated_at"), "Data file invalid"
           status = root / "data/robot.json"
@@ -115,6 +129,7 @@ jobs:
           print("Release valid:",len(latest["games"]),"games, original art, timer.")
           PY
           node --check docs/app.js
+          node --check docs/state.js
           node --check docs/probability.js
           node --check docs/session.js && node --check docs/feel.js && node --check docs/rooms.js
           node --check docs/flair.js
@@ -151,12 +166,17 @@ jobs:
           fi
           export CLOUDFLARE_API_TOKEN="$TOKEN"
           export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
-          npx --yes wrangler@3 pages deploy docs --project-name=scratchtastic --branch=main
+          # main is production. A manual run on any other branch makes a preview
+          # deployment at <branch>.scratchtastic.pages.dev and leaves the live site alone.
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then BRANCH=main; fi
+          npx --yes wrangler@3 pages deploy docs --project-name=scratchtastic --branch="$BRANCH"
           echo "deployed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "## Cloudflare publish requested, checking live HTML and artwork" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify actual public restored HTML and PNG
-        if: steps.deploy.outputs.deployed == 'true'
+        if: steps.deploy.outputs.deployed == 'true' && steps.deploy.outputs.branch == 'main'
         shell: bash
         run: |
           set -euo pipefail

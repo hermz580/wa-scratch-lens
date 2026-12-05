@@ -17,6 +17,14 @@ A scheduled GitHub Action checks the official Washington Lottery feed four times
 
 The publish workflow requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in repository secrets (or the alternate names supported in the workflow). Check the publish job and the live `data/latest.json` timestamp to confirm an update reached the public site. A green data refresh alone does not establish that.
 
+### South Carolina and New Mexico
+
+Tabs at the top of the page switch between Washington, South Carolina and New Mexico (or open `?state=sc` / `?state=nm`). Each state has its own colors and its own saved settings, and every state keeps the same gold ticket scene. Washington still reads `data/latest.json`; the others read `data/sc.json` and `data/nm.json`.
+
+The `states` job in the same "Update lottery data" workflow runs right after the Washington job, four times a day, even if Washington's check failed. It runs the Node loaders in `loaders/sc` and `loaders/nm` (no installs), checks each result with `loaders/check.mjs`, and only then replaces that state's file and writes its heartbeat (`data/robot-sc.json`, `data/robot-nm.json`). A state whose source can't be read keeps its last good data, and the app shows its check as stale. Ticket pictures link to each state's own ticket images, the same way Washington's do. South Carolina and New Mexico have no dated game pages or winning-store map yet, so those are hidden on their tabs.
+
+A manual run of the Cloudflare publish workflow on any branch other than `main` makes a preview deployment at `<branch>.scratchtastic.pages.dev` without touching the live site.
+
 ## What the app shows
 
 - **Smart pick for your budget:** the best-scoring game you can afford, how many tickets to buy, and your simulated chance to end ahead.

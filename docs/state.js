@@ -1,0 +1,70 @@
+/* Which state's scratch numbers the page shows. Loaded before app.js.
+   Pick with ?state=sc, or the tabs at the top; the last pick is remembered. */
+(function () {
+  const STATES = {
+    wa: {
+      code: 'wa', abbr: 'WA', name: 'Washington', zone: 'America/Los_Angeles', tz: 'PT',
+      data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json',
+      sourceLine: 'WA Lottery published', snapshot: 'Published WA Lottery snapshot',
+      evidence: "Reported directly by Washington's Lottery"
+    },
+    sc: {
+      code: 'sc', abbr: 'SC', name: 'South Carolina', zone: 'America/New_York', tz: 'ET',
+      data: 'data/sc.json', robot: 'data/robot-sc.json', hot: null,
+      sourceLine: 'SC prize report updated', snapshot: 'Published SC prize report snapshot',
+      evidence: "Reported directly in South Carolina's public prizes-remaining report",
+      help: ['1-877-452-5155', 'South Carolina Gambling Helpline', 'https://bhdd.sc.gov/office-substance-use-services/services/treatment/gambling-addiction-services'],
+      credit: 'Not affiliated with any state lottery. Data: South Carolina’s public prizes-remaining report and game pages.',
+      refs: 'Prize counts are the state’s estimated unclaimed prizes. Odds and prize tables come from each game’s public page.'
+    },
+    nm: {
+      code: 'nm', abbr: 'NM', name: 'New Mexico', zone: 'America/Denver', tz: 'MT',
+      data: 'data/nm.json', robot: 'data/robot-nm.json', hot: null,
+      sourceLine: 'NM prize page read', snapshot: 'NM prize page snapshot',
+      evidence: "Reported directly on New Mexico's public scratcher page",
+      help: ['1-800-572-1142', 'New Mexico Council on Problem Gambling', 'https://www.gcb.nm.gov/compulsive-and-problem-gambling/help-is-available/'],
+      credit: 'Not affiliated with any state lottery. Data: New Mexico’s public scratcher page. Free-ticket prizes have no cash value, so returns for those games are shown as a floor.',
+      refs: 'New Mexico posts no update time, so the time shown is when the page was read.'
+    }
+  };
+  const STORE = 'scratch-state';
+  const read = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
+  const asked = (new URLSearchParams(location.search).get('state') || '').toLowerCase();
+  const code = STATES[asked] ? asked : (STATES[read()] ? read() : 'wa');
+  if (STATES[asked]) { try { localStorage.setItem(STORE, code); } catch { /* private mode */ } }
+  // Washington keeps its original storage keys; other states get their own.
+  const current = Object.assign({ key: k => (code === 'wa' ? k : code + ':' + k) }, STATES[code]);
+  document.documentElement.dataset.state = code;
+
+  function pick(next) {
+    if (!STATES[next] || next === code) return;
+    try { localStorage.setItem(STORE, next); } catch { /* private mode: the address carries it */ }
+    const url = new URL(location.href);
+    url.searchParams.set('state', next);
+    url.hash = '';
+    location.assign(url.toString());
+  }
+  function fill() {
+    const s = current;
+    document.querySelectorAll('[data-st="abbr"]').forEach(el => { el.textContent = s.abbr; });
+    document.querySelectorAll('[data-st="upper"]').forEach(el => { el.textContent = s.name.toUpperCase(); });
+    if (s.help) {
+      const help = document.getElementById('st-help');
+      if (help) {
+        help.textContent = 'Need help? Call ' + s.help[0] + ' · ';
+        const a = document.createElement('a'); a.href = s.help[2]; a.textContent = s.help[1]; help.append(a);
+      }
+      const credit = document.getElementById('st-credit'); if (credit) credit.textContent = s.credit + ' Must be 18+.';
+      const refs = document.getElementById('st-refs'); if (refs) refs.textContent = s.refs;
+      document.title = 'Scratchtastic · ' + s.name + ' scratch odds';
+    }
+    const bar = document.getElementById('state-bar');
+    [...document.querySelectorAll('[data-state-pick]')].forEach((t, i) => {
+      const on = t.dataset.statePick === code;
+      t.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on && bar) bar.style.setProperty('--at', i);
+      t.addEventListener('click', () => pick(t.dataset.statePick));
+    });
+  }
+  window.ScratchState = { current, states: STATES, fill, pick };
+})();
