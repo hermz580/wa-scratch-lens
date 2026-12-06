@@ -89,6 +89,17 @@ jobs:
               echo "::warning::${st^^} source check failed; keeping the last good data."
             fi
           done
+      - name: Fetch New York prizes left (state open data)
+        run: |
+          # New York's open data has prize counts but no prices or odds, so it
+          # gets its own prizes-left file and page (docs/ny/). A failed read keeps
+          # the last good file and the old heartbeat.
+          if node loaders/ny/bin/run.mjs --out "$RUNNER_TEMP/ny.json"; then
+            mv "$RUNNER_TEMP/ny.json" docs/data/ny.json
+            printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot-ny.json
+          else
+            echo "::warning::NY source check failed; keeping the last good data."
+          fi
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -104,6 +115,6 @@ jobs:
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data docs/games docs/sitemap.xml
-          git commit -m "Update SC and NM scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Update SC, NM and NY scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

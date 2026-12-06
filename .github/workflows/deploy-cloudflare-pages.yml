@@ -51,7 +51,7 @@ jobs:
           repo_at=$(jq -r '.at' docs/data/robot.json)
           # SC and NM heartbeats too, so their updates reach the site even when WA's didn't change
           live_states=""; repo_states=""
-          for st in sc nm; do
+          for st in sc nm ny; do
             [ -f "docs/data/robot-$st.json" ] || continue
             live_states="$live_states $(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot-$st.json?t=$t" | jq -r '.at // empty')"
             repo_states="$repo_states $(jq -r '.at' "docs/data/robot-$st.json")"
@@ -89,7 +89,8 @@ jobs:
             "index.html", "app.js", "state.js", "state.css", "probability.js", "session.js", "feel.js", "rooms.js", "rooms.css", "probability.css", "slots.js", "flair.js", "styles.css",
             "refresh.css", "flair.css", "playful.css", "sw.js", "sitemap.xml", "learn-probability/index.html", "games/index.html",
             "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
-            "data/latest.json", "data/hotspots.json", "data/sc.json", "data/nm.json", "manifest.webmanifest",
+            "data/latest.json", "data/hotspots.json", "data/sc.json", "data/nm.json", "data/ny.json", "manifest.webmanifest",
+            "ny/index.html", "ny/ny.js", "ny/ny.css",
             "icons/favicon.ico", "icons/icon-16.png", "icons/icon-32.png",
             "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
             "icons/icon-512-maskable.png"
@@ -109,10 +110,10 @@ jobs:
           for part in ("const DATA_URL = ST.data","const ROBOT_STATUS = ST.robot","function tick()"):
             assert part in app, f"Clock/data integration missing {part}"
           state_js = (root/"state.js").read_text()
-          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'"):
+          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'","data: 'data/ny.json'"):
             assert part in state_js, f"State switcher missing {part}"
           assert 'src="state.js"' in index and 'id="state-bar"' in index, "State tabs missing"
-          for st in ("sc", "nm"):
+          for st in ("sc", "nm", "ny"):
             sd = json.loads((root/f"data/{st}.json").read_text())
             assert sd.get("games") and sd.get("generated_at") and sd.get("state") == st.upper(), f"{st} data invalid"
           latest = json.loads((root/"data/latest.json").read_text())
@@ -135,6 +136,7 @@ jobs:
           node --check docs/flair.js
           node --check docs/slots.js
           node --check docs/sw.js
+          node --check docs/ny/ny.js
 
       - name: Save complete Cloudflare upload bundle
         uses: actions/upload-artifact@v4
