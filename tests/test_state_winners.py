@@ -27,6 +27,10 @@ class StateWinnerTests(unittest.TestCase):
             self.assertGreaterEqual(c[1], 500)
         self.assertNotIn("Powerball", json.dumps(claims))
 
+    def test_sc_reads_cells_by_position_without_labels(self):
+        plain = (FIX / "sc_winners_plain.html").read_text(encoding="utf-8")
+        self.assertEqual(sw.parse_sc(plain, {}), sw.parse_sc(SC_PAGE, {}))
+
     def test_sc_name_match_counts_mixed_case_scratch(self):
         names = sw.game_index([{"id": 1, "name": "Pick 3"}])
         self.assertTrue(any(c[2] == "Pick 3" for c in sw.parse_sc(SC_PAGE, names)))
