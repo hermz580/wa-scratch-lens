@@ -73,7 +73,7 @@
         ${g.prizes_rem === g.prizes_total ? `<span class="ny-flag">Nothing claimed yet${g.tiers.length < 4 ? ` · only ${g.tiers.length} prize levels listed` : ''}</span>` : ''}
         ${topLine(g)}
         <span class="ny-bar" role="img" aria-label="${pct(claimed)} of prizes claimed"><i style="width:${(claimed * 100).toFixed(1)}%"></i></span>
-        <span class="ny-facts"><span>${pct(claimed)} of prizes claimed</span><span>${whole(g.big_rem)} of ${whole(g.big_total)} big prizes unclaimed</span></span>
+        <span class="ny-facts"><span>${pct(claimed)} of prizes claimed</span>${g.big_total ? `<span>${whole(g.big_rem)} of ${whole(g.big_total)} big prizes unclaimed</span>` : ''}</span>
       </summary>
       <div class="table-wrap"><table class="ny-table"><thead><tr><th>Prize</th><th>Unclaimed</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="fineprint">Counts from New York State's daily prize status report. Ticket price and odds aren't in the state's open data.</p>
