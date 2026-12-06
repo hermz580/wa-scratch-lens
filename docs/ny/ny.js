@@ -70,6 +70,7 @@
     return `<details class="ny-game" style="--i:${i % PAGE}">
       <summary>
         <span class="ny-name"><b>${safe(g.name)}</b><small>Game #${safe(g.id)}</small></span>
+        ${g.prizes_rem === g.prizes_total ? `<span class="ny-flag">Nothing claimed yet${g.tiers.length < 4 ? ` · only ${g.tiers.length} prize levels listed` : ''}</span>` : ''}
         ${topLine(g)}
         <span class="ny-bar" role="img" aria-label="${pct(claimed)} of prizes claimed"><i style="width:${(claimed * 100).toFixed(1)}%"></i></span>
         <span class="ny-facts"><span>${pct(claimed)} of prizes claimed</span><span>${whole(g.big_rem)} of ${whole(g.big_total)} big prizes unclaimed</span></span>

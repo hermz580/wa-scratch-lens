@@ -17,6 +17,7 @@
 .ny-name b { font-size:1rem; letter-spacing:.01em; }
 .ny-name small { color:var(--muted); white-space:nowrap; font-size:.75rem; }
 .ny-top { font-size:.88rem; }
+.ny-flag { justify-self:start; padding:2px 10px; border-radius:999px; border:1px solid #ffb34755; color:#ffd27a; font-size:.72rem; }
 .ny-top.live { color:#ffd27a; }
 .ny-top.live b { color:#fff1c7; }
 .ny-top.gone { color:var(--neg); }
