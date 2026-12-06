@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-state="ny">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Scratchtastic · New York scratch prizes left</title>
+  <meta name="description" content="New York scratch-off prizes left, from New York State's open data: top prizes unclaimed and how much of each game's prize pool has been claimed.">
+  <link rel="canonical" href="https://harpstarunlimited.com/scratchtastic/ny/">
+  <meta name="theme-color" content="#0d0912">
+  <link rel="icon" href="../icons/favicon.ico" sizes="any">
+  <link rel="icon" href="../icons/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../refresh.css">
+  <link rel="stylesheet" href="../flair.css">
+  <link rel="stylesheet" href="../playful.css">
+  <link rel="stylesheet" href="../state.css">
+  <link rel="stylesheet" href="ny.css">
+  <script>window.SCRATCH_FORCE = 'ny'; window.SCRATCH_BASE = '../';</script>
+  <script src="../state.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="../icons/icon-32.png" alt="" width="32" height="32">
+    <span class="brand-mini">Scratchtastic</span>
+  </div>
+  <div class="top-actions"><button id="refresh" class="icon-btn" type="button" aria-label="Refresh now" title="Refresh now">↻</button></div>
+</header>
+
+<section class="hero" aria-label="Scratchtastic by Harpstar">
+  <nav class="state-bar" id="state-bar" aria-label="Pick your state">
+    <button type="button" class="state-tab" data-state-pick="wa"><b>WA</b><span>Washington</span></button>
+    <button type="button" class="state-tab" data-state-pick="sc"><b>SC</b><span>South Carolina</span></button>
+    <button type="button" class="state-tab" data-state-pick="nm"><b>NM</b><span>New Mexico</span></button>
+    <button type="button" class="state-tab" data-state-pick="ny"><b>NY</b><span>New York</span></button>
+    <span class="state-glider" aria-hidden="true"></span>
+  </nav>
+  <p class="hero-eyebrow">NEW YORK SCRATCH • PRIZES LEFT, FROM STATE OPEN DATA</p>
+  <h1 class="title-gold"><span data-text="Scratchtastic">Scratchtastic</span></h1>
+  <p class="by-silver"><span data-text="by Harpstar">by Harpstar</span></p>
+  <p class="tagline">A little sparkle. A clearer picture.</p>
+  <figure class="wealth-scene">
+    <img src="../assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
+    <figcaption>All the sparkle. Know what the numbers mean.</figcaption>
+  </figure>
+</section>
+
+<section class="status" id="status" aria-live="polite">
+  <div class="timer" role="group" aria-label="Automatic data check countdown">
+    <svg viewBox="0 0 36 36" class="ring" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" id="ring-fg"/></svg>
+    <div><small>Next auto-check</small><b id="countdown">--:--</b></div>
+  </div>
+  <div class="status-lines">
+    <span id="source-line">Loading New York's open data…</span>
+    <span id="changed-line"></span>
+    <span id="sync-line" class="sync-time"></span>
+  </div>
+</section>
+
+<main id="main">
+  <section class="card ny-explain">
+    <p class="eyebrow">WHAT THIS TAB SHOWS</p>
+    <h2>Prizes left, nothing more.</h2>
+    <p class="muted">New York publishes how many prizes each game has paid and how many are still unclaimed. It does not publish ticket prices or overall odds, so this tab has no value ratings, returns or win chances. A prize that is unclaimed may still be on an unsold ticket, or on a sold ticket nobody has cashed yet.</p>
+  </section>
+
+  <section class="card" id="all-games">
+    <div class="head"><div><p class="eyebrow">EVERY GAME IN THE REPORT</p><h2 id="games-title">New York games</h2></div></div>
+    <div class="ny-controls">
+      <label class="ny-search"><span class="sr">Find a game</span><input id="q" type="search" placeholder="Find a game by name or number" autocomplete="off"></label>
+      <label class="ny-sort"><span>Sort</span>
+        <select id="sort">
+          <option value="top">Most top prizes left</option>
+          <option value="fresh">Least claimed so far</option>
+          <option value="big">Most big prizes left</option>
+          <option value="name">A to Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="ny-chips" role="group" aria-label="Filter">
+      <button type="button" class="ny-chip" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="ny-chip" data-f="top" aria-pressed="false">Top prize still unclaimed</button>
+      <button type="button" class="ny-chip" data-f="gone" aria-pressed="false">Top prizes all claimed</button>
+    </div>
+    <div id="ny-list" class="ny-list"><p class="muted">Loading games…</p></div>
+    <button type="button" id="more" class="ny-more" hidden>Show more games</button>
+  </section>
+
+  <section class="card">
+    <p class="eyebrow">READING THE NUMBERS</p>
+    <ul class="ny-notes">
+      <li><b>Top prize</b> is the biggest prize level the state lists for that game. Annuity prizes are shown as the state writes them.</li>
+      <li><b>Claimed so far</b> counts every prize paid out, small ones included. It is a rough sign of how far along a game is, not of tickets sold.</li>
+      <li><b>Big prizes</b> are $1,000 or more, plus any annuity or for-life prize.</li>
+      <li>Want the math behind odds and returns? <a href="../learn-probability/">Read the guide</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><b>Scratch tickets lose money on average — you get back less than you spend.</b> Prizes left can't tell you which ticket wins. Only spend money you're okay losing.</p>
+  <p id="st-help">Need help? Call or text 1-877-846-7369 · <a href="https://oasas.ny.gov/hopeline">NYS HOPEline</a></p>
+  <p class="muted small" id="st-credit">Not affiliated with the New York Lottery or the New York State Gaming Commission. Data: <a href="https://data.ny.gov/Government-Finance/Scratch-Off-Game-Daily-Prize-Status-Report/nzqa-7unk">New York State open data</a>, used under the OPEN-NY terms. Must be 18+.</p>
+</footer>
+<script src="ny.js"></script>
+<script>window.ScratchState && window.ScratchState.fill();</script>
+</body>
+</html>

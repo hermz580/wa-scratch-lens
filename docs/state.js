@@ -1,5 +1,7 @@
 /* Which state's scratch numbers the page shows. Loaded before app.js.
-   Pick with ?state=sc, or the tabs at the top; the last pick is remembered. */
+   Pick with ?state=sc, or the tabs at the top; the last pick is remembered.
+   A state with its own page (New York's prizes-left view at ny/) is opened there;
+   that page sets window.SCRATCH_FORCE and window.SCRATCH_BASE before loading this file. */
 (function () {
   const STATES = {
     wa: {
@@ -28,13 +30,26 @@
       help: ['1-800-572-1142', 'New Mexico Council on Problem Gambling', 'https://www.gcb.nm.gov/compulsive-and-problem-gambling/help-is-available/'],
       credit: 'Not affiliated with any state lottery. Data: New Mexico’s public scratcher page. Free-ticket prizes have no cash value, so returns for those games are shown as a floor.',
       refs: 'New Mexico posts no update time, so the time shown is when the page was read.'
+    },
+    ny: {
+      code: 'ny', abbr: 'NY', name: 'New York', zone: 'America/New_York', tz: 'ET', page: 'ny/',
+      data: 'data/ny.json', robot: 'data/robot-ny.json',
+      sourceLine: 'NY open data updated', snapshot: 'NY open data snapshot',
+      evidence: "Reported in New York State's open data prize status report",
+      help: ['1-877-846-7369', 'NYS HOPEline', 'https://oasas.ny.gov/hopeline'],
+      credit: 'Not affiliated with the New York Lottery or the New York State Gaming Commission. Data: New York State open data, used under the OPEN-NY terms.',
+      refs: 'New York publishes prize counts only, with no ticket prices or odds.'
     }
   };
+  const BASE = window.SCRATCH_BASE || '';
+  const forced = STATES[window.SCRATCH_FORCE] ? window.SCRATCH_FORCE : null;
   const STORE = 'scratch-state';
   const read = () => { try { return localStorage.getItem(STORE); } catch { return null; } };
   const asked = (new URLSearchParams(location.search).get('state') || '').toLowerCase();
-  const code = STATES[asked] ? asked : (STATES[read()] ? read() : 'wa');
-  if (STATES[asked]) { try { localStorage.setItem(STORE, code); } catch { /* private mode */ } }
+  const code = forced || (STATES[asked] ? asked : (STATES[read()] ? read() : 'wa'));
+  if (forced || STATES[asked]) { try { localStorage.setItem(STORE, code); } catch { /* private mode */ } }
+  // The main app can't show a state that has its own page: send the visitor there.
+  if (!forced && STATES[code].page) { location.replace(BASE + STATES[code].page); }
   // Washington keeps its original storage keys; other states get their own.
   const current = Object.assign({ key: k => (code === 'wa' ? k : code + ':' + k) }, STATES[code]);
   document.documentElement.dataset.state = code;
@@ -42,6 +57,8 @@
   function pick(next) {
     if (!STATES[next] || next === code) return;
     try { localStorage.setItem(STORE, next); } catch { /* private mode: the address carries it */ }
+    if (STATES[next].page) { location.assign(BASE + STATES[next].page); return; }
+    if (forced) { location.assign(BASE + '?state=' + next); return; }
     const url = new URL(location.href);
     url.searchParams.set('state', next);
     url.hash = '';
@@ -61,7 +78,7 @@
       }
       const credit = document.getElementById('st-credit'); if (credit) credit.textContent = s.credit + ' Must be 18+.';
       const refs = document.getElementById('st-refs'); if (refs) refs.textContent = s.refs;
-      document.title = 'Scratchtastic · ' + s.name + ' scratch odds';
+      document.title = 'Scratchtastic · ' + s.name + (s.page ? ' scratch prizes left' : ' scratch odds');
     }
     const bar = document.getElementById('state-bar');
     [...document.querySelectorAll('[data-state-pick]')].forEach((t, i) => {
