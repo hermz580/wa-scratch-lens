@@ -289,7 +289,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id}${ST.code === 'wa' ? ` · <a href="games/${g.id}/">Dated report ↗</a>` : ''}</p></div></div>
+    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · <a href="${ST.games}${g.id}/">Dated report ↗</a></p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
@@ -322,7 +322,7 @@ function openDetail(id) {
       ${g.tiers.map(t => { const [kind, cls] = tierKind(t, g); return `<tr class="${t.rem ? '' : 'gone'}"><td><b>${safe(t.label)}</b> <span class="kind ${cls}">${kind}</span><small class="left">${whole(t.rem)} of ${whole(t.total)} unclaimed</small></td><td>${t.p ? `modeled 1 in ${whole(1 / t.p)}` : '0 unclaimed reported'}</td><td>${t.p ? pct(1 - Math.pow(1 - t.p, n)) : '0% modeled'}</td></tr>`; }).join('')}
     </tbody></table></div>
     <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. ${ST.abbr} source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
-    <p><a href="games/${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
+    <p><a href="${ST.games}${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
   $('#detail').showModal();
   window.Feel?.reveal(4);
 }
@@ -615,17 +615,21 @@ const miles = (a, b) => { // haversine, in miles
   return 3958.8 * 2 * Math.asin(Math.sqrt(h));
 };
 function storeRow(s, i) {
-  const dist = here ? `<small class="muted"> · ${miles(here, s).toFixed(1)} mi</small>` : '';
-  const map = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
+  const pinned = s.lat != null && s.lon != null;
+  const dist = here && pinned ? `<small class="muted"> · ${miles(here, s).toFixed(1)} mi</small>` : '';
+  // SC and NM give addresses, not map positions, so their links search by address.
+  const where = pinned ? `${s.lat},${s.lon}` : encodeURIComponent([s.name, s.address, s.city, ST.abbr].filter(Boolean).join(', '));
+  const map = `https://www.google.com/maps/search/?api=1&query=${where}`;
   return `<a class="hot-row" href="${map}" target="_blank" rel="noopener"><span class="hot-rank">${i + 1}</span>
     <span class="hot-main"><b>${safe(s.name)}</b>${s.is_new ? ' <span class="tag-new">NEW</span>' : ''}
-    <small class="muted">${safe(s.city)}${dist}${s.wins > 1 ? ` · ${s.wins} wins seen` : ''}</small></span>
+    <small class="muted">${safe(s.city)}${dist}${s.wins > 1 ? ` · ${s.wins} ${safe(hot.win_word || 'wins seen')}` : ''}</small></span>
     <span class="hot-amt">${money(s.amount)}</span></a>`;
 }
 function renderHotspots() {
   const box = $('#hot-list'); if (!box) return;
   if (!hot) { box.innerHTML = '<p class="muted">Store data isn\'t available yet.</p>'; return; }
   $('#near-btn').textContent = here ? '📍 Sorted by distance' : '📍 Near me';
+  $('#near-btn').hidden = !!hot.no_coords; // no map positions to sort by
   if (hotTab === 'cities') {
     const top = hot.cities.slice(0, 8), max = top[0]?.wins || 1;
     box.innerHTML = top.map((c, i) => `<div class="hot-row"><span class="hot-rank">${i + 1}</span>
@@ -635,7 +639,7 @@ function renderHotspots() {
   } else if (hotTab === 'recent') {
     box.innerHTML = hot.events.length ? hot.events.map(e => `<div class="hot-row"><span class="hot-main"><b>${safe(e.message)}</b>
       <small class="muted">${ago(new Date(e.t))}</small></span></div>`).join('')
-      : '<p class="muted small">No new winning stores yet — we started tracking recently. New ones show up here as WA adds them.</p>';
+      : `<p class="muted small">No new winning stores yet — we started tracking recently. New ones show up here as ${ST.abbr} adds them.</p>`;
   } else {
     const list = here ? [...hot.stores].sort((a, b) => miles(here, a) - miles(here, b)) : hot.stores;
     box.innerHTML = list.slice(0, 10).map(storeRow).join('');

@@ -4,13 +4,15 @@
   const STATES = {
     wa: {
       code: 'wa', abbr: 'WA', name: 'Washington', zone: 'America/Los_Angeles', tz: 'PT',
-      data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json',
+      data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json', games: 'games/',
+      hotNote: "Stores that sold $600+ winners, from WA Lottery's winners map.",
       sourceLine: 'WA Lottery published', snapshot: 'Published WA Lottery snapshot',
       evidence: "Reported directly by Washington's Lottery"
     },
     sc: {
       code: 'sc', abbr: 'SC', name: 'South Carolina', zone: 'America/New_York', tz: 'ET',
-      data: 'data/sc.json', robot: 'data/robot-sc.json', hot: null,
+      data: 'data/sc.json', robot: 'data/robot-sc.json', hot: 'data/hotspots-sc.json', games: 'games/sc/',
+      hotNote: 'Stores where $500+ scratch prizes were claimed in the last three months, from South Carolina’s claimed-winners report. Map links search by address.',
       sourceLine: 'SC prize report updated', snapshot: 'Published SC prize report snapshot',
       evidence: "Reported directly in South Carolina's public prizes-remaining report",
       help: ['1-877-452-5155', 'South Carolina Gambling Helpline', 'https://bhdd.sc.gov/office-substance-use-services/services/treatment/gambling-addiction-services'],
@@ -19,7 +21,8 @@
     },
     nm: {
       code: 'nm', abbr: 'NM', name: 'New Mexico', zone: 'America/Denver', tz: 'MT',
-      data: 'data/nm.json', robot: 'data/robot-nm.json', hot: null,
+      data: 'data/nm.json', robot: 'data/robot-nm.json', hot: 'data/hotspots-nm.json', games: 'games/nm/',
+      hotNote: 'Stores that sold $5,000+ scratch winners, from New Mexico’s winners page. Winners’ names are left out. Map links search by address.',
       sourceLine: 'NM prize page read', snapshot: 'NM prize page snapshot',
       evidence: "Reported directly on New Mexico's public scratcher page",
       help: ['1-800-572-1142', 'New Mexico Council on Problem Gambling', 'https://www.gcb.nm.gov/compulsive-and-problem-gambling/help-is-available/'],
@@ -48,6 +51,8 @@
     const s = current;
     document.querySelectorAll('[data-st="abbr"]').forEach(el => { el.textContent = s.abbr; });
     document.querySelectorAll('[data-st="upper"]').forEach(el => { el.textContent = s.name.toUpperCase(); });
+    document.querySelectorAll('[data-st="games"]').forEach(el => { el.setAttribute('href', s.games); });
+    const note = document.getElementById('hot-note'); if (note && s.hotNote) note.textContent = s.hotNote;
     if (s.help) {
       const help = document.getElementById('st-help');
       if (help) {

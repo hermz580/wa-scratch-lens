@@ -13,8 +13,7 @@
 .state-tab:active { transform:scale(.95); }
 .state-tab:focus-visible { outline:2px solid #f4d68a; outline-offset:2px; }
 
-/* SC and NM have no dated game pages or winning-store map yet */
-html:not([data-state="wa"]) a[href^="games/"], html:not([data-state="wa"]) #hotspots { display:none; }
+/* Every state has dated game pages and a winning-store list; the app points each link at its own state. */
 
 /* ---------- South Carolina: palmetto night ---------- */
 html[data-state="sc"] { --bg:#090e1c; --card:#111a31; --muted:#b4bfd6; --line:#2e3b5c; --chip:#16213d; --st-accent:#bcd3ff;
