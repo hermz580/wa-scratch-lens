@@ -72,6 +72,10 @@ class FrontendTests(unittest.TestCase):
             self.assertGreaterEqual(len(data["games"]), 10)
             self.assertTrue(all(g["img"] for g in data["games"]), f"{code} ticket art missing")
             self.assertTrue((DOCS / "data" / f"robot-{code}.json").exists())
+            # each state has its own winning-store list and dated game pages
+            self.assertIn(f"hot: 'data/hotspots-{code}.json', games: 'games/{code}/'", state)
+            self.assertTrue((DOCS / "data" / f"hotspots-{code}.json").exists())
+            self.assertTrue((DOCS / "games" / code / "index.html").exists())
         # the same gold ticket scene stays on every state
         self.assertNotIn("gold-ticket", (DOCS / "state.css").read_text(encoding="utf-8"))
         for name in ["state.js", "state.css"]:
