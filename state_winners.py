@@ -24,7 +24,9 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from data_source import _fetch_html
+import time
+import urllib.request
+from urllib.error import URLError
 
 DATA_DIR = Path(__file__).parent / "docs" / "data"
 NEW_STORE_DAYS = 14
@@ -47,6 +49,21 @@ STATES = {
         "note": "Scratch wins of $5,000 or more, from New Mexico's winners page. Winners' names are left out.",
     },
 }
+
+def _fetch_html(url: str, timeout: int) -> str:
+    """Fetch a page the same way the Node state loaders do, with retries."""
+    last = None
+    for wait in (0, 3, 8):
+        time.sleep(wait)
+        try:
+            request = urllib.request.Request(url, headers={
+                "User-Agent": "Scratchtastic-data-loader (public scratch ticket data)", "Accept": "text/html,*/*"})
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except (URLError, TimeoutError) as exc:
+            last = exc
+    raise ValueError(f"could not read {url}: {last}")
+
 
 _TAG = re.compile(r"<[^>]+>")
 
@@ -77,37 +94,62 @@ def game_index(games: list[dict]) -> dict[str, list[int]]:
     return dict(index)
 
 
+SC_COLUMNS = {"date": "date", "amount": "amount", "game": "game", "county": "county",
+              "retailer name": "store", "name": "store", "address": "address", "city": "city"}
+
+
+def _sc_columns(table: str) -> list[str]:
+    """Column keys in table order, read from the header row so a reordered table still parses."""
+    head = table.split("</thead>", 1)[0] if "</thead>" in table else ""
+    keys = []
+    for th in re.findall(r"<th\b[^>]*>(.*?)</th>", head, flags=re.S):
+        label = _text(th).lower()
+        key = next((v for k, v in SC_COLUMNS.items() if k == label), None)
+        if key is None:
+            key = next((v for k, v in SC_COLUMNS.items() if k in label), label)
+        keys.append(key)
+    return keys or ["date", "amount", "game", "county", "store", "address", "city"]
+
+
 def parse_sc(page: str, names: dict[str, list[int]]) -> list[list]:
     """Rows of the claimed-winners table that are scratch games.
 
     Scratch names are printed in capitals and draw games in mixed case
     ("Powerball", "Pick 3"); a name that matches the game list always counts.
+    Cells are read by position under the header row, so the parser doesn't
+    depend on per-cell labels that the page may or may not include.
     """
     start = page.find('id="winnersreport"')
     if start < 0:
         raise ValueError("South Carolina winners table was not found")
-    body = page[start:page.find("</table>", start)]
+    end = page.find("</table>", start)
+    table = page[start:end if end > 0 else len(page)]
+    columns = _sc_columns(table)
+    body = table.split("</thead>", 1)[-1]
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", body, flags=re.S)
     claims = []
-    for row in re.findall(r"<tr>(.*?)</tr>", body, flags=re.S):
-        cells = dict(re.findall(r'<td data-th="([^"]+)">(.*?)</td>', row, flags=re.S))
-        if not cells:
+    for row in rows:
+        cells = [_text(c) for c in re.findall(r"<td\b[^>]*>(.*?)</td>", row, flags=re.S)]
+        if len(cells) < len(columns):
             continue
+        cell = dict(zip(columns, cells))
         try:
-            game = _text(cells["Game Name"])
+            game = cell["game"]
             if norm_name(game) not in names and game != game.upper():
                 continue  # a draw game
             claims.append([
-                datetime.strptime(_text(cells["Claim Date"]), "%m/%d/%Y").date().isoformat(),
-                _amount(cells["Prize Amount"]),
+                datetime.strptime(cell["date"], "%m/%d/%Y").date().isoformat(),
+                _amount(cell["amount"]),
                 game,
-                _text(cells["Retailer Name"]),
-                _text(cells["Retailer Address"]),
-                _text(cells["Retailer City"]).title(),
+                cell["store"],
+                cell["address"],
+                cell["city"].title(),
             ])
         except (KeyError, ValueError):
             continue  # skip one malformed row, keep the rest
     if not claims:
-        raise ValueError("South Carolina winners table had no scratch claims")
+        raise ValueError(f"South Carolina winners table had no scratch claims "
+                         f"(page {len(page):,} chars, table {len(table):,} chars, {len(rows)} rows, columns {columns})")
     return claims
 
 
