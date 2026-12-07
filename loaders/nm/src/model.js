@@ -42,6 +42,17 @@ export function deriveGame(raw) {
   const er = Math.round(printed * (1 - soldPct)); // est. tickets left
   const unknown = T.filter((t) => t.value === null).map((t) => t.label);
 
+  // Cross-check for tickets left, from the small cash tiers only (prizes worth no more than
+  // the ticket). They are cashed quickly, so their unclaimed share tracks sales better than
+  // the all-tier share. Display range only: the score still uses the all-tier estimate.
+  const small = T.filter((t) => t.value !== null && t.value <= cost);
+  const smallTot = small.reduce((a, t) => a + t.total, 0);
+  const smallRem = small.reduce((a, t) => a + t.rem, 0);
+  const erSmall = smallTot > 0 && printed ? Math.round(printed * smallRem / smallTot) : null;
+  const erPair = erSmall === null ? [er] : [er, erSmall];
+  // A free ticket pays a ticket's price when played: count it at face value, as a labeled assumption.
+  const freeRem = T.filter((t) => t.value === null && /free\s+ticket/i.test(t.label)).reduce((a, t) => a + t.rem, 0);
+
   const valRem = T.reduce((a, t) => a + (t.value ?? 0) * t.rem, 0);
   const valTot = T.reduce((a, t) => a + (t.value ?? 0) * t.total, 0);
   const rtp = er > 0 ? valRem / (er * cost) : 0;
@@ -57,6 +68,9 @@ export function deriveGame(raw) {
   const top = T[0];
   const p = (n) => (er > 0 ? n / er : 0);
   const pAny = p(sr);
+  const rtpWithFree = er > 0 && freeRem > 0 ? (valRem + freeRem * cost) / (er * cost) : null;
+  const topRem = top?.rem ?? 0;
+  const topRange = er > 0 && topRem >= 1 && topRem <= 3 ? [Math.round(er / (topRem + 1)), Math.round(er / Math.max(topRem - 1, 0.5))] : null;
   const pProfit = p(T.filter((t) => t.value !== null && t.value > cost).reduce((a, t) => a + t.rem, 0));
 
   // Parts and score use the 6-significant-figure values, as the source does.
@@ -79,6 +93,12 @@ export function deriveGame(raw) {
     printed,
     sold_pct: sig6(soldPct),
     est_remaining: er,
+    est_remaining_low: Math.min(...erPair),
+    est_remaining_high: Math.max(...erPair),
+    p_any_is_published: true,
+    rtp_with_free: sig6(rtpWithFree),
+    free_ticket_assumed_value: rtpWithFree === null ? null : cost,
+    top_one_in_range: topRange,
     rtp: sig6(rtp),
     launch_rtp: sig6(launchRtp),
     drift: sig6(drift),

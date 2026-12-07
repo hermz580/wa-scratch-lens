@@ -40,6 +40,30 @@ def prize_value(label: str):
     return None, False
 
 
+FREE_TICKET = re.compile(r"free\s+ticket", re.I)
+
+
+def small_prize_estimate(tiers, printed):
+    """Cross-check for tickets left, from the small cash tiers only.
+
+    Small prizes (worth no more than the ticket) are cashed quickly, so their
+    unclaimed share tracks sales better than the all-tier share does. Returns
+    an estimate of tickets left, or None when there are no usable small tiers.
+    """
+    small_total = sum(t["total"] for t in tiers if t["value"] is not None and t["is_small"])
+    small_rem = sum(t["rem"] for t in tiers if t["value"] is not None and t["is_small"])
+    if not printed or small_total <= 0:
+        return None
+    return printed * small_rem / small_total
+
+
+def top_prize_range(est_remaining, top_rem):
+    """Rough 'one in N' span for a top prize when only 1-3 are left (plus or minus one prize)."""
+    if not est_remaining or top_rem < 1 or top_rem > 3:
+        return None
+    return [round(est_remaining / (top_rem + 1)), round(est_remaining / max(top_rem - 1, 0.5))]
+
+
 def parse_odds(text: str) -> float:
     match = re.search(r"1\s+in\s+([0-9.,]+)", str(text), re.I)
     if not match:
@@ -61,7 +85,7 @@ def game_metrics(game: dict) -> dict:
     est_printed = odds * total_w
 
     tiers, rem_value, launch_value, profit_rem = [], 0.0, 0.0, 0
-    unknown, approximate = [], False
+    unknown, approximate, free_rem = [], False, 0
     for p in prizes:
         label = html.unescape(str(p["PrizeAmount"]))
         total, rem = int(p["TotalPrizesNumber"]), int(p["PrizesRemainingNumber"])
@@ -74,7 +98,11 @@ def game_metrics(game: dict) -> dict:
             launch_value += value * total
             if value > cost:
                 profit_rem += rem
+        is_free = value is None and bool(FREE_TICKET.search(label))
+        if is_free:
+            free_rem += rem
         tiers.append({"label": label, "value": value, "total": total, "rem": rem,
+                      "is_small": value is not None and value <= cost,
                       "p": rem / est_remaining if est_remaining else 0.0})
 
     top = prizes[0]
@@ -87,11 +115,21 @@ def game_metrics(game: dict) -> dict:
     rtp = rem_value / est_remaining / cost if est_remaining else 0.0
     launch_rtp = launch_value / est_printed / cost if est_printed else 0.0
     p_top = top_rem / est_remaining if est_remaining else 0.0
+    small_est = small_prize_estimate(tiers, est_printed)
+    est_pair = [est_remaining] + ([small_est] if small_est is not None else [])
+    # A free ticket pays a ticket's price when played; count it at face value as a labeled assumption.
+    rtp_with_free = (rem_value + free_rem * cost) / est_remaining / cost if est_remaining and free_rem else None
+    for t in tiers:
+        t.pop("is_small", None)
     return {
         "id": game["Id"], "name": html.unescape(str(game["GameName"])), "cost": cost,
         "img": game.get("GridImageUrl", ""), "odds": odds,
         "printed": est_printed, "sold_pct": 1 - share_left,
         "est_remaining": round(est_remaining),
+        "est_remaining_low": round(min(est_pair)), "est_remaining_high": round(max(est_pair)),
+        "p_any_is_published": True,
+        "rtp_with_free": rtp_with_free, "free_ticket_assumed_value": cost if rtp_with_free is not None else None,
+        "top_one_in_range": top_prize_range(est_remaining, top_rem),
         "rtp": rtp, "launch_rtp": launch_rtp, "drift": rtp - launch_rtp,
         "rtp_is_floor": bool(unknown), "rtp_is_approx": approximate, "unknown_prizes": unknown,
         "richness": richness,
