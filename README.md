@@ -17,6 +17,14 @@ A scheduled GitHub Action checks the official Washington Lottery feed four times
 
 The publish workflow requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in repository secrets (or the alternate names supported in the workflow). Check the publish job and the live `data/latest.json` timestamp to confirm an update reached the public site. A green data refresh alone does not establish that.
 
+### South Carolina and New Mexico
+
+Tabs at the top of the page switch between Washington, South Carolina and New Mexico (or open `?state=sc` / `?state=nm`). Each state has its own colors and its own saved settings, and every state keeps the same gold ticket scene. Washington still reads `data/latest.json`; the others read `data/sc.json` and `data/nm.json`.
+
+The `states` job in the same "Update lottery data" workflow runs right after the Washington job, four times a day, even if Washington's check failed. It runs the Node loaders in `loaders/sc` and `loaders/nm` (no installs), checks each result with `loaders/check.mjs`, and only then replaces that state's file and writes its heartbeat (`data/robot-sc.json`, `data/robot-nm.json`). A state whose source can't be read keeps its last good data, and the app shows its check as stale. Ticket pictures link to each state's own ticket images, the same way Washington's do. Each state also has dated game pages (`docs/games/sc/`, `docs/games/nm/`) and a winning-store list. `python state_winners.py` reads South Carolina's claimed-winners report ($500+ claims, last three months) and the first page of New Mexico's winners list ($5,000+), keeps scratch games only, never stores a winner's name or home town, and keeps its own history in `data/winners-sc.json` and `data/winners-nm.json` so counts can reach past each state's window. It writes `data/hotspots-sc.json` and `data/hotspots-nm.json` in the same shape as Washington's. Neither state gives map positions, so map links search by address and "Near me" is hidden on those tabs. The `states` job runs it, then `python game_pages.py`, which builds every state's pages and the sitemap.
+
+A manual run of the Cloudflare publish workflow on any branch other than `main` makes a preview deployment at `<branch>.scratchtastic.pages.dev` without touching the live site.
+
 ## What the app shows
 
 - **Smart pick for your budget:** the best-scoring game you can afford, how many tickets to buy, and your simulated chance to end ahead.

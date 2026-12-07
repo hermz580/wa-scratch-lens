@@ -47,6 +47,16 @@
 
   const path = () => location.pathname.replace(/\/{2,}/g, '/');
 
+  // Which state's numbers are on screen: state.js marks <html data-state>, and
+  // New York has its own page at /ny/ that sets SCRATCH_FORCE.
+  function stateCode() {
+    const html = document.documentElement.dataset.state;
+    if (html) return String(html).slice(0, 4);
+    if (/\/ny\/?$/.test(location.pathname)) return 'ny';
+    const q = new URLSearchParams(location.search).get('state');
+    return (q || 'wa').toLowerCase().slice(0, 4);
+  }
+
   function currentRoom() {
     const tab = document.querySelector('.room-tab[aria-selected="true"]');
     if (tab) return (tab.dataset.room || '').slice(0, 12);
@@ -55,7 +65,7 @@
   }
 
   function push(event) {
-    queue.push({ ts: Date.now(), p: path(), ...event });
+    queue.push({ ts: Date.now(), p: path(), st: stateCode(), ...event });
     if (queue.length >= MAX_QUEUE) flush();
     else schedule();
   }

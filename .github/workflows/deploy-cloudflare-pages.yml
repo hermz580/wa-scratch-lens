@@ -14,6 +14,10 @@ on:
     workflows: ["Update lottery data"]
     types: [completed]
     branches: [main]
+  # Self-heal: hourly, compare the live site's data with main and republish
+  # only if they differ (e.g. after a manual deploy from a stale checkout).
+  schedule:
+    - cron: "45 * * * *"
 
 permissions:
   contents: read
@@ -23,8 +27,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.compare.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/data
+      - name: Compare live data with main
+        id: compare
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          t=$(date +%s)
+          live_gen=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/latest.json?t=$t" | jq -r '.generated_at // empty')
+          live_at=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot.json?t=$t" | jq -r '.at // empty')
+          repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
+          repo_at=$(jq -r '.at' docs/data/robot.json)
+          # SC and NM heartbeats too, so their updates reach the site even when WA's didn't change
+          live_states=""; repo_states=""
+          for st in sc nm ny; do
+            [ -f "docs/data/robot-$st.json" ] || continue
+            live_states="$live_states $(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot-$st.json?t=$t" | jq -r '.at // empty')"
+            repo_states="$repo_states $(jq -r '.at' "docs/data/robot-$st.json")"
+          done
+          echo "live: $live_gen / $live_at /$live_states   repo: $repo_gen / $repo_at /$repo_states"
+          if [ "$live_gen" = "$repo_gen" ] && [ "$live_at" = "$repo_at" ] && [ "$live_states" = "$repo_states" ]; then
+            echo "Live matches main; nothing to do."
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Live site is stale (live $live_gen vs repo $repo_gen); republishing."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: check
+    if: needs.check.outputs.stale == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -43,10 +86,11 @@ jobs:
           import json
           root = Path("docs")
           files = [
-            "index.html", "app.js", "probability.js", "session.js", "feel.js", "rooms.js", "rooms.css", "probability.css", "slots.js", "flair.js", "styles.css",
+            "index.html", "app.js", "state.js", "state.css", "probability.js", "session.js", "feel.js", "rooms.js", "rooms.css", "probability.css", "slots.js", "flair.js", "styles.css",
             "refresh.css", "flair.css", "playful.css", "sw.js", "sitemap.xml", "learn-probability/index.html", "games/index.html",
             "assets/gold-ticket-scene.png", "assets/understanding-the-odds.png",
-            "data/latest.json", "data/hotspots.json", "manifest.webmanifest",
+            "data/latest.json", "data/hotspots.json", "data/sc.json", "data/nm.json", "data/ny.json", "manifest.webmanifest",
+            "ny/index.html", "ny/ny.js", "ny/ny.css",
             "icons/favicon.ico", "icons/icon-16.png", "icons/icon-32.png",
             "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
             "icons/icon-512-maskable.png"
@@ -63,8 +107,15 @@ jobs:
           app = (root/"app.js").read_text()
           for part in ("assets/gold-ticket-scene.png",'id="countdown"',"understand-your-odds"):
             assert part in index, f"Restored UI missing {part}"
-          for part in ("const DATA_URL = 'data/latest.json'","const ROBOT_STATUS = 'data/robot.json'","function tick()"):
+          for part in ("const DATA_URL = ST.data","const ROBOT_STATUS = ST.robot","function tick()"):
             assert part in app, f"Clock/data integration missing {part}"
+          state_js = (root/"state.js").read_text()
+          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'","data: 'data/ny.json'"):
+            assert part in state_js, f"State switcher missing {part}"
+          assert 'src="state.js"' in index and 'id="state-bar"' in index, "State tabs missing"
+          for st in ("sc", "nm", "ny"):
+            sd = json.loads((root/f"data/{st}.json").read_text())
+            assert sd.get("games") and sd.get("generated_at") and sd.get("state") == st.upper(), f"{st} data invalid"
           latest = json.loads((root/"data/latest.json").read_text())
           assert latest.get("games") and latest.get("generated_at"), "Data file invalid"
           status = root / "data/robot.json"
@@ -79,11 +130,13 @@ jobs:
           print("Release valid:",len(latest["games"]),"games, original art, timer.")
           PY
           node --check docs/app.js
+          node --check docs/state.js
           node --check docs/probability.js
           node --check docs/session.js && node --check docs/feel.js && node --check docs/rooms.js
           node --check docs/flair.js
           node --check docs/slots.js
           node --check docs/sw.js
+          node --check docs/ny/ny.js
 
       - name: Save complete Cloudflare upload bundle
         uses: actions/upload-artifact@v4
@@ -115,23 +168,30 @@ jobs:
           fi
           export CLOUDFLARE_API_TOKEN="$TOKEN"
           export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
-          npx --yes wrangler@3 pages deploy docs --project-name=scratchtastic --branch=main
+          # main is production. A manual run on any other branch makes a preview
+          # deployment at <branch>.scratchtastic.pages.dev and leaves the live site alone.
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then BRANCH=main; fi
+          npx --yes wrangler@3 pages deploy docs --project-name=scratchtastic --branch="$BRANCH"
           echo "deployed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "## Cloudflare publish requested, checking live HTML and artwork" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify actual public restored HTML and PNG
-        if: steps.deploy.outputs.deployed == 'true'
+        if: steps.deploy.outputs.deployed == 'true' && steps.deploy.outputs.branch == 'main'
         shell: bash
         run: |
           set -euo pipefail
           for i in 1 2 3 4 5 6; do
             code=$(curl -LsS --max-time 20 -o /tmp/scratch-home -w '%{http_code}' https://scratchtastic.pages.dev/)
             type=$(curl -LsS --max-time 20 -o /tmp/scratch-hero -w '%{content_type}' https://scratchtastic.pages.dev/assets/gold-ticket-scene.png)
-            if [ "$code" = '200' ] && grep -q 'gold-ticket-scene.png' /tmp/scratch-home && [[ "$type" == image/png* ]]; then
-              echo "Verified restored production page and artwork."
+            live_gen=$(curl -LsS --max-time 20 "https://scratchtastic.pages.dev/data/latest.json?t=$(date +%s)" | jq -r '.generated_at // empty' || true)
+            repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
+            if [ "$code" = '200' ] && grep -q 'gold-ticket-scene.png' /tmp/scratch-home && [[ "$type" == image/png* ]] && [ "$live_gen" = "$repo_gen" ]; then
+              echo "Verified restored production page, artwork, and data ($repo_gen)."
               exit 0
             fi
-            echo "Attempt $i: cloudflare page not yet updated (html=$code, hero=$type)."
+            echo "Attempt $i: cloudflare page not yet updated (html=$code, hero=$type, data=$live_gen vs $repo_gen)."
             sleep 8
           done
           echo "::error::Publish requested but live restored assets still unavailable."

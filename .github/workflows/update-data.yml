@@ -56,3 +56,65 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # South Carolina and New Mexico. Runs after the Washington job, even if that
+  # job failed, so one state's outage never freezes the others. A state whose
+  # source can't be read keeps its last good file and its old heartbeat, so the
+  # app shows that state's data as stale instead of showing bad numbers.
+  states:
+    needs: update
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch and score South Carolina and New Mexico games
+        run: |
+          set -u
+          for st in sc nm; do
+            prev=""
+            [ -s "docs/data/$st.json" ] && prev="--prev docs/data/$st.json"
+            if node "loaders/$st/bin/run.mjs" --images $prev --out "$RUNNER_TEMP/$st.json" \
+               && node loaders/check.mjs "$RUNNER_TEMP/$st.json" "${st^^}"; then
+              mv "$RUNNER_TEMP/$st.json" "docs/data/$st.json"
+              printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "docs/data/robot-$st.json"
+            else
+              echo "::warning::${st^^} source check failed; keeping the last good data."
+            fi
+          done
+      - name: Fetch New York prizes left (state open data)
+        run: |
+          # New York's open data has prize counts but no prices or odds, so it
+          # gets its own prizes-left file and page (docs/ny/). A failed read keeps
+          # the last good file and the old heartbeat.
+          if node loaders/ny/bin/run.mjs --out "$RUNNER_TEMP/ny.json"; then
+            mv "$RUNNER_TEMP/ny.json" docs/data/ny.json
+            printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot-ny.json
+          else
+            echo "::warning::NY source check failed; keeping the last good data."
+          fi
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch South Carolina and New Mexico winning stores
+        run: python state_winners.py sc nm # never fails the job; a state that can't be read keeps its last list
+      - name: Build dated game pages and sitemap for every state
+        run: python game_pages.py
+      - name: Publish successful checks
+        run: |
+          if [ -z "$(git status --porcelain -- docs/data docs/games docs/sitemap.xml)" ]; then
+            echo "No new state data to publish"; exit 0
+          fi
+          git config user.name "scratch-lens-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data docs/games docs/sitemap.xml
+          git commit -m "Update SC, NM and NY scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

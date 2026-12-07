@@ -1,6 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const DATA_URL = 'data/latest.json';
+const ST = window.ScratchState.current; // state.js: which state's data file this page reads
+const DATA_URL = ST.data;
 const POLL_MS = 5 * 60 * 1000;
 const PUBLISH_DELAY_MS = 4 * 60 * 1000; // scheduled job + Pages deploy take a few minutes
 const SIM_MAX_TICKETS = ScratchSession.MAX_TICKETS; // exact engine: docs/session.js
@@ -9,8 +10,8 @@ const WIN_EMAIL = 'harpstarunlimited@gmail.com';
 const VERDICT = {best: 'Higher model score', good: 'Higher model value', fair: 'Fair', skip: 'Skip'};
 
 const store = {
-  get(key, fallback) { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } },
+  get(key, fallback) { try { const v = localStorage.getItem(ST.key(key)); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(ST.key(key), JSON.stringify(value)); } catch { /* private mode */ } },
 };
 
 let data = null, priceFilter = 'all', nextCheckAt = null;
@@ -23,6 +24,30 @@ const money = x => x == null ? '—' : new Intl.NumberFormat('en-US', {style: 'c
 const whole = x => x == null ? '—' : new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(x);
 const pct = x => x == null ? '—' : x > 0 && x < 0.0001 ? '<0.01%' : `${(x * 100).toFixed(x < 0.01 && x > 0 ? 2 : 0)}%`;
 const cents = r => `${Math.round(r * 100)}¢`;
+// Round a modeled count to 2 significant figures so it never looks more exact than it is.
+const approx2 = x => x == null ? null : x < 100 ? Math.round(x) : Number(x.toPrecision(2));
+// Tickets-left range: data file value when present, else computed here from the prize tiers.
+// Small cash tiers (worth no more than the ticket) are cashed fast, so they cross-check the all-tier estimate.
+function ticketsLeft(g) {
+  if (g.est_remaining_low != null) return {mid: g.est_remaining, lo: g.est_remaining_low, hi: g.est_remaining_high};
+  const small = g.tiers.filter(t => t.value != null && t.value <= g.cost);
+  const tot = small.reduce((s, t) => s + t.total, 0), rem = small.reduce((s, t) => s + t.rem, 0);
+  const alt = tot > 0 && g.printed ? Math.round(g.printed * rem / tot) : g.est_remaining;
+  return {mid: g.est_remaining, lo: Math.min(g.est_remaining, alt), hi: Math.max(g.est_remaining, alt)};
+}
+// With only 1-3 top prizes left, "1 in N" swings a lot: show a span (plus or minus one prize).
+function topSpan(g) {
+  if (g.top_one_in_range) return g.top_one_in_range;
+  const e = g.est_remaining;
+  return e > 0 && g.top_rem >= 1 && g.top_rem <= 3 ? [Math.round(e / (g.top_rem + 1)), Math.round(e / Math.max(g.top_rem - 1, 0.5))] : null;
+}
+function freeReturn(g) {
+  if (g.rtp_with_free != null) return g.rtp_with_free;
+  const free = g.tiers.filter(t => t.value == null && /free\s+ticket/i.test(t.label)).reduce((s, t) => s + t.rem, 0);
+  if (!free || !g.est_remaining) return null;
+  const known = g.tiers.reduce((s, t) => s + (t.value ?? 0) * t.rem, 0);
+  return (known + free * g.cost) / (g.est_remaining * g.cost);
+}
 const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 function ago(date) {
   const s = Math.max(0, (Date.now() - date) / 1000);
@@ -32,8 +57,8 @@ function ago(date) {
   return `${Math.round(s / 86400)} days ago`;
 }
 function sourceLabel(text) { // "9/25/2026 12:35:05 AM" (Pacific time) -> "9/25 12:35 AM PT"
-  const m = /^(\d+)\/(\d+)\/\d+ (\d+:\d+):\d+ ([AP]M)$/.exec(String(text).trim());
-  return m ? `${m[1]}/${m[2]} ${m[3]} ${m[4]} PT` : String(text);
+  const m = /^(\d+)\/(\d+)\/\d+ (\d+:\d+)(?::\d+)? ([AP]M)$/.exec(String(text).trim());
+  return m ? `${+m[1]}/${+m[2]} ${m[3].replace(/^0/, '')} ${m[4]} ${ST.tz}` : String(text);
 }
 
 // ---------- exact session outcomes ----------
@@ -78,7 +103,7 @@ function outcomeBlock(sim) {
 
 // ---------- evidence: what kind of number is this? ----------
 const EVIDENCE = {
-  published: ['Published', 'Reported directly by Washington\'s Lottery'],
+  published: ['Published', ST.evidence],
   derived: ['Derived', 'Exact arithmetic on the published launch prize table'],
   modeled: ['Modeled', 'Depends on an assumption: claims track sales, winners and losers leave the pool evenly'],
   unknown: ['Unknown', 'The needed input is not public'],
@@ -91,6 +116,23 @@ function launchFacts(g) {
   return {any: sumBy(() => true) / printed, profit: sumBy(t => t.value != null && t.value > g.cost) / printed};
 }
 const oneIn = p => p > 0 ? `1 in ${p >= 0.1 ? (1 / p).toFixed(1) : whole(1 / p)}` : '—';
+function topOdds(g) {
+  if (!g.top_one_in) return '0 unclaimed reported';
+  const span = topSpan(g);
+  if (span) return `Roughly 1 in ${whole(approx2(span[0]))} to ${whole(approx2(span[1]))} <small class="muted">(only ${g.top_rem} left: a rough sensitivity range, not a confidence interval${g.top_rem === 1 ? '; if the last one is already claimed, the chance is zero' : ''})</small>`;
+  return `About 1 in ${whole(approx2(g.top_one_in))}`;
+}
+function leftText(g) {
+  const t = ticketsLeft(g);
+  const mid = whole(approx2(t.mid)), lo = approx2(t.lo), hi = approx2(t.hi);
+  const gap = t.hi > 0 ? (t.hi - t.lo) / t.hi : 0;
+  const warn = gap >= 0.2 ? ` <b>The two methods disagree by ${Math.round(gap * 100)}%, so treat this loosely.</b>` : '';
+  return lo === hi ? `About ${mid}` : `About ${mid} <small class="muted">(two-method range ${whole(lo)} to ${whole(hi)}, not a statistical interval)${warn}</small>`;
+}
+function freeRow(g) {
+  const f = freeReturn(g);
+  return f == null ? '' : `<div><small>Up to: return if free tickets count at ticket price ${evidenceChip('modeled')}</small><b>${cents(f)}</b><small class="muted">Face-value assumption, not cash. A free ticket really pays back about its game's return, so the true figure sits between the lower number above (free tickets as $0) and this one.</small></div>`;
+}
 function truthPanel(g) {
   const L = launchFacts(g), floor = g.rtp_is_floor ? '≥' : '';
   let i = 0;
@@ -123,7 +165,7 @@ function thumb(g) { return `<img class="thumb" src="${safe(g.img)}" alt="" loadi
 
 // The scheduled robot (GitHub Action) only commits when WA's numbers change,
 // so "last checked" comes from robot.json (written at each deploy) instead of the data file.
-const ROBOT_STATUS = 'data/robot.json'; // written by the deploy workflow
+const ROBOT_STATUS = ST.robot; // written by the deploy workflow
 let robot = null, robotFetchedAt = 0;
 async function loadRobot() {
   if (Date.now() - robotFetchedAt < 4 * 60 * 1000) return;
@@ -137,7 +179,7 @@ async function loadRobot() {
 }
 
 function renderStatus() {
-  $('#source-line').innerHTML = `WA Lottery published: <b>${safe(sourceLabel(data.source_updated))}</b> · ${data.game_count} games`;
+  $('#source-line').innerHTML = `${safe(ST.sourceLine)}: <b>${safe(sourceLabel(data.source_updated))}</b> · ${data.game_count} games`;
   let statusDot = '🟡', statusText = 'Checking…';
   if (robot) {
     const stale = Date.now() - robot.at > 24 * 60 * 60 * 1000;
@@ -159,7 +201,7 @@ function renderStatus() {
 
   // Show the source snapshot and local data generation time separately.
   const lotterySyncTime = sourceLabel(data.source_updated);
-  const ourSyncTime = new Date(data.generated_at).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Los_Angeles'}) + ' PT';
+  const ourSyncTime = new Date(data.generated_at).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: ST.zone}) + ' ' + ST.tz;
   $('#sync-line').innerHTML = `<small>Published source timestamp: ${safe(lotterySyncTime)} · Data file generated: ${ourSyncTime}. A recent check does not prove live ticket inventory.</small>`;
 }
 
@@ -288,7 +330,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · <a href="games/${g.id}/">Dated report ↗</a></p></div></div>
+    <div class="detail-head"><img src="${safe(g.img)}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · <a href="${ST.games}${g.id}/">Dated report ↗</a></p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
@@ -300,15 +342,15 @@ function openDetail(id) {
       <div><small>Return at launch ${evidenceChip('derived')}</small><b>${cents(g.launch_rtp)}</b></div>
       <div><small>Prize pattern change</small><b class="${drift >= 0 ? 'pos' : 'neg'}">${drift >= 0 ? '+' : ''}${drift.toFixed(1)}</b></div>
       <div><small>Winning prizes claimed ${evidenceChip('derived')}</small><b>${pct(g.sold_pct)}</b></div>
-      <div><small>Overall odds ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b></div>
-      <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${g.top_one_in ? `About 1 in ${whole(g.top_one_in)}` : '0 unclaimed reported'}</b></div>
-      <div><small>Modeled ticket-equivalent ${evidenceChip('modeled')}</small><b>${whole(g.est_remaining)}</b></div>
+      <div><small>Original published odds, any prize ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b><small class="muted">Set when printed. Not a current probability; it does not change as tickets sell.</small></div>
+      <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${topOdds(g)}</b></div>
+      <div><small>Estimated tickets remaining, two-method range ${evidenceChip('modeled')}</small><b>${leftText(g)}</b></div>${freeRow(g)}
       <div><small>Store stock / sell-out ${evidenceChip('unknown')}</small><b>Unknown</b></div>
     </div>
     <p class="eyebrow">With ${money(n * g.cost)} (${n} ticket${n === 1 ? '' : 's'})</p>
     ${outcomeBlock(sim)}
     <p class="win-truth">${winTruth(g)}</p>
-    <p class="fineprint"><b>Evidence:</b> Published = ticket price, overall odds and reported prize claims. Derived = counts from that report. Modeled = remaining-ticket estimate, return and session chances. Unknown = actual unsold inventory, claim delay and store stock. The published odds denominator is rounded, so model estimates are not exact.</p>
+    <p class="fineprint"><b>Evidence:</b> Published = ticket price, overall odds and reported prize claims. Derived = counts from that report. Modeled = remaining-ticket estimate, return and session chances. Unknown = actual unsold inventory, claim delay and store stock. The published odds denominator is rounded, so model estimates are not exact. Tickets left is estimated from the published odds and the prizes still unclaimed; the range also uses the small cash prizes, which are cashed faster. ${safe(ST.counts || '')}</p>
     <p class="eyebrow">One ticket, three different outcomes</p>
     <div class="stats">
       <div><small>Any listed prize · modeled</small><b>${pct(categories.any)}</b></div>
@@ -320,8 +362,8 @@ function openDetail(id) {
     <div class="table-wrap"><table class="prize-table"><thead><tr><th>Prize</th><th>Odds</th><th>Your chance</th></tr></thead><tbody>
       ${g.tiers.map(t => { const [kind, cls] = tierKind(t, g); return `<tr class="${t.rem ? '' : 'gone'}"><td><b>${safe(t.label)}</b> <span class="kind ${cls}">${kind}</span><small class="left">${whole(t.rem)} of ${whole(t.total)} unclaimed</small></td><td>${t.p ? `modeled 1 in ${whole(1 / t.p)}` : '0 unclaimed reported'}</td><td>${t.p ? pct(1 - Math.pow(1 - t.p, n)) : '0% modeled'}</td></tr>`; }).join('')}
     </tbody></table></div>
-    <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. WA source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
-    <p><a href="games/${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
+    <p class="fineprint">“Unclaimed” is a claim report, not verified store inventory. ${ST.abbr} source timestamp ${safe(sourceLabel(g.source_updated))}.</p>
+    <p><a href="${ST.games}${encodeURIComponent(g.id)}/">Read this game's dated, shareable prize report ↗</a></p>`;
   $('#detail').showModal();
   window.Feel?.reveal(4);
 }
@@ -372,8 +414,8 @@ function checkNewForUser() {
       const names = fresh.map(g => g.name).join(', ');
       showBanner(`🆕 ${fresh.length} new ticket${fresh.length > 1 ? 's' : ''} since your last visit: ${names}`);
       if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
-        navigator.serviceWorker?.ready.then(r => r.showNotification('New WA scratch tickets', {body: names, icon: 'icons/icon-192.png', tag: 'new-tickets'}))
-          .catch(() => new Notification('New WA scratch tickets', {body: names}));
+        navigator.serviceWorker?.ready.then(r => r.showNotification(`New ${ST.abbr} scratch tickets`, {body: names, icon: 'icons/icon-192.png', tag: 'new-tickets'}))
+          .catch(() => new Notification(`New ${ST.abbr} scratch tickets`, {body: names}));
       }
     }
   }
@@ -426,7 +468,7 @@ function renderOdds() {
     // Quick stats row
     html.push(`<div class="odds-row">`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Your tickets</div><div class="odds-stat-value">${n}</div></div>`);
-    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Win anything</div><div class="odds-stat-value">${chanceAny.toFixed(0)}%</div></div>`);
+    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Win anything (published odds)</div><div class="odds-stat-value">${chanceAny.toFixed(0)}%</div></div>`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Come ahead</div><div class="odds-stat-value">${profitRange}</div></div>`);
     html.push(`</div>`);
 
@@ -453,7 +495,7 @@ function renderOdds() {
     html.push(`<div class="odds-top">`);
     topGames.forEach(g => {
       const p = pct(1 - Math.pow(1 - g.p_any, 1));
-      html.push(`<div class="top-game" onclick="$('#odds-game').value='${g.id}'; renderOdds();"><b>${safe(g.name)}</b><small>${money(g.cost)} · ${p} modeled any-prize chance</small></div>`);
+      html.push(`<div class="top-game" onclick="$('#odds-game').value='${g.id}'; renderOdds();"><b>${safe(g.name)}</b><small>${money(g.cost)} · ${p} published any-prize odds</small></div>`);
     });
     html.push(`</div>`);
   }
@@ -499,7 +541,7 @@ function renderGameProbabilityLab() {
   const limit = Math.max(0, Math.min(500, Number($('#lab-game-budget').value) || 0));
   const count = ticketsFor(limit, game), spent = count * game.cost;
   $('#lab-ticket-count').textContent = `${count} × ${money(game.cost)} = ${money(spent)}`;
-  $('#lab-game-source').textContent = `Published WA Lottery snapshot: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
+  $('#lab-game-source').textContent = `${ST.snapshot}: ${sourceLabel(game.source_updated || data.source_updated)} · Game #${game.id} · ${money(game.cost)} per ticket. Prize counts are unclaimed reports, not store inventory.`;
   if (!count) { container.innerHTML = `<p class="lab-note">A ${money(game.cost)} ticket is above this ${money(limit)} limit, so there is no session to calculate.</p>`; $('#lab-prize-ladder').innerHTML = ''; return; }
   // Same exact engine as the rest of the app (docs/session.js): bounded work, never freezes the page.
   const s = ScratchSession.exactSession(game.tiers, game.cost, count);
@@ -564,7 +606,7 @@ $('#notify-btn').addEventListener('click', async () => {
 });
 $('#share-btn').addEventListener('click', async () => {
   const url = location.href.split('#')[0];
-  try { if (navigator.share) await navigator.share({title: 'Scratchtastic by Harpstar', text: 'Smart picks for WA scratch tickets', url}); else { await navigator.clipboard.writeText(url); showBanner('Link copied — paste it to anyone.'); } } catch { /* cancelled */ }
+  try { if (navigator.share) await navigator.share({title: 'Scratchtastic by Harpstar', text: `Smart picks for ${ST.abbr} scratch tickets`, url}); else { await navigator.clipboard.writeText(url); showBanner('Link copied — paste it to anyone.'); } } catch { /* cancelled */ }
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(true); });
 
@@ -606,7 +648,7 @@ window.playJackpot = () => {
 };
 
 // ---------- winning stores (hotspots) ----------
-const HOT_URL = 'data/hotspots.json';
+const HOT_URL = ST.hot;
 let hot = null, hotTab = 'cities', here = null;
 const miles = (a, b) => { // haversine, in miles
   const r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
@@ -614,17 +656,21 @@ const miles = (a, b) => { // haversine, in miles
   return 3958.8 * 2 * Math.asin(Math.sqrt(h));
 };
 function storeRow(s, i) {
-  const dist = here ? `<small class="muted"> · ${miles(here, s).toFixed(1)} mi</small>` : '';
-  const map = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
+  const pinned = s.lat != null && s.lon != null;
+  const dist = here && pinned ? `<small class="muted"> · ${miles(here, s).toFixed(1)} mi</small>` : '';
+  // SC and NM give addresses, not map positions, so their links search by address.
+  const where = pinned ? `${s.lat},${s.lon}` : encodeURIComponent([s.name, s.address, s.city, ST.abbr].filter(Boolean).join(', '));
+  const map = `https://www.google.com/maps/search/?api=1&query=${where}`;
   return `<a class="hot-row" href="${map}" target="_blank" rel="noopener"><span class="hot-rank">${i + 1}</span>
     <span class="hot-main"><b>${safe(s.name)}</b>${s.is_new ? ' <span class="tag-new">NEW</span>' : ''}
-    <small class="muted">${safe(s.city)}${dist}${s.wins > 1 ? ` · ${s.wins} wins seen` : ''}</small></span>
+    <small class="muted">${safe(s.city)}${dist}${s.wins > 1 ? ` · ${s.wins} ${safe(hot.win_word || 'wins seen')}` : ''}</small></span>
     <span class="hot-amt">${money(s.amount)}</span></a>`;
 }
 function renderHotspots() {
   const box = $('#hot-list'); if (!box) return;
   if (!hot) { box.innerHTML = '<p class="muted">Store data isn\'t available yet.</p>'; return; }
   $('#near-btn').textContent = here ? '📍 Sorted by distance' : '📍 Near me';
+  $('#near-btn').hidden = !!hot.no_coords; // no map positions to sort by
   if (hotTab === 'cities') {
     const top = hot.cities.slice(0, 8), max = top[0]?.wins || 1;
     box.innerHTML = top.map((c, i) => `<div class="hot-row"><span class="hot-rank">${i + 1}</span>
@@ -634,13 +680,14 @@ function renderHotspots() {
   } else if (hotTab === 'recent') {
     box.innerHTML = hot.events.length ? hot.events.map(e => `<div class="hot-row"><span class="hot-main"><b>${safe(e.message)}</b>
       <small class="muted">${ago(new Date(e.t))}</small></span></div>`).join('')
-      : '<p class="muted small">No new winning stores yet — we started tracking recently. New ones show up here as WA adds them.</p>';
+      : `<p class="muted small">No new winning stores yet — we started tracking recently. New ones show up here as ${ST.abbr} adds them.</p>`;
   } else {
     const list = here ? [...hot.stores].sort((a, b) => miles(here, a) - miles(here, b)) : hot.stores;
     box.innerHTML = list.slice(0, 10).map(storeRow).join('');
   }
 }
 async function loadHotspots() {
+  if (!HOT_URL) return;
   try {
     const r = await fetch(`${HOT_URL}?t=${Math.floor(Date.now() / 60000)}`, {cache: 'no-store'});
     if (r.ok) hot = await r.json();

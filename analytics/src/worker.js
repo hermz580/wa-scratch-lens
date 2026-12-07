@@ -112,8 +112,8 @@ async function collect(request, env) {
 
   const stmt = env.DB.prepare(
     `INSERT INTO events (ts, day, session, visitor, kind, path, target, tag, href, value, ref,
-                         country, region, city, tz, device, browser, os, colo, asn, room, game, depth, external, meta)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+                         country, region, city, tz, device, browser, os, colo, asn, room, game, depth, external, state, meta)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   const rows = [];
@@ -139,6 +139,7 @@ async function collect(request, env) {
       isClick ? clip(e.game, 20) : null,
       kind === "scroll" ? Math.max(0, Math.min(100, value)) : 0,
       isClick && e.x ? 1 : 0,
+      clip(e.st, 4),
       meta
     ));
   }
@@ -231,6 +232,13 @@ async function stats(request, env) {
     q(`SELECT depth, COUNT(*) AS n FROM events WHERE kind='scroll' AND ts >= ? GROUP BY depth ORDER BY depth`, since),
     // 18 room switches
     q(`SELECT room, COUNT(*) AS n FROM events WHERE kind='room' AND ts >= ? GROUP BY room ORDER BY n DESC`, since),
+    // 19 states: which state's numbers people are looking at
+    q(`SELECT COALESCE(NULLIF(state,''),'wa') AS state,
+              COUNT(DISTINCT session) AS sessions,
+              SUM(kind='view') AS views,
+              SUM(kind='click') AS clicks,
+              MAX(depth) AS depth
+       FROM events WHERE ts >= ? GROUP BY state ORDER BY sessions DESC`, since),
     // 19 funnel counts
     q(`SELECT COUNT(*) AS sessions, SUM(has_click) AS clicked, SUM(has_game) AS game,
               SUM(has_out) AS outbound, SUM(has_scroll) AS scrolled
@@ -325,6 +333,7 @@ async function stats(request, env) {
     hourly: r(22),
     scroll: r(17),
     rooms: r(18),
+    states: r(19),
     funnel: {
       sessions: Number(funnelRow.sessions) || 0,
       clicked: Number(funnelRow.clicked) || 0,

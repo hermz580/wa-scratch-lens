@@ -133,6 +133,8 @@ export const DASHBOARD_HTML = String.raw`<!doctype html>
       <table><thead><tr><th>Referrer</th><th class="n">Views</th></tr></thead><tbody id="refs"></tbody></table>
       <h2 style="margin-top:14px">Rooms</h2>
       <table><thead><tr><th>Room</th><th class="n">Switches</th></tr></thead><tbody id="rooms"></tbody></table>
+      <h2 style="margin-top:14px">States</h2>
+      <table><thead><tr><th>State</th><th class="n">Sessions</th><th class="n">Views</th><th class="n">Taps</th></tr></thead><tbody id="states"></tbody></table>
     </section>
 
     <section class="card wide"><h2>Recent sessions <em>newest first</em></h2><div id="recent"></div></section>
@@ -241,6 +243,8 @@ export const DASHBOARD_HTML = String.raw`<!doctype html>
     table('#os',d.os,function(x){return '<tr><td>'+esc(x.os)+'</td><td class="n">'+num(x.people)+'</td></tr>'},2);
     table('#refs',d.referrers,function(x){return '<tr><td>'+esc(x.ref||'direct')+'</td><td class="n">'+num(x.n)+'</td></tr>'},2);
     table('#rooms',d.rooms,function(x){return '<tr><td>'+esc(x.room||'?')+'</td><td class="n">'+num(x.n)+'</td></tr>'},2);
+    var STNAME={wa:'Washington',sc:'South Carolina',nm:'New Mexico',ny:'New York'};
+    table('#states',d.states,function(x){var k=(x.state||'wa').toLowerCase();return '<tr><td>'+esc(STNAME[k]||k.toUpperCase())+'</td><td class="n">'+num(x.sessions)+'</td><td class="n">'+num(x.views)+'</td><td class="n">'+num(x.clicks)+'</td></tr>'},4);
 
     $('#recent').innerHTML=(d.recent||[]).map(function(s){
       var when=new Date(s.last).toLocaleString(), mins=Math.round(s.dur/60);

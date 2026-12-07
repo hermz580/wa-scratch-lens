@@ -16,7 +16,7 @@ class FrontendTests(unittest.TestCase):
 
     def test_script_reads_static_data_and_supports_features(self):
         script = (DOCS / "app.js").read_text(encoding="utf-8")
-        for marker in ["data/latest.json", "simulate", "check_minutes", "seen-ids", "results-log",
+        for marker in ["ST.data", "simulate", "check_minutes", "seen-ids", "results-log",
                        "Notification", "serviceWorker", "navigator.share", "is_new"]:
             self.assertIn(marker, script)
 
@@ -53,6 +53,33 @@ class FrontendTests(unittest.TestCase):
         self.assertIn("https://cash.app/$nasgoth", html)
         self.assertIn("WIN_EMAIL", script)
         self.assertIn("mailto:", script)
+
+    def test_state_tabs_switch_data_files(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        state = (DOCS / "state.js").read_text(encoding="utf-8")
+        sw = (DOCS / "sw.js").read_text(encoding="utf-8")
+        # state.js loads before app.js so app.js can read the chosen state
+        self.assertLess(html.index('src="state.js"'), html.index('src="app.js"'))
+        self.assertIn("ScratchState.fill()", html)
+        for code in ["wa", "sc", "nm"]:
+            self.assertIn(f'data-state-pick="{code}"', html)
+        # Washington keeps its original files; each new state has data plus a heartbeat
+        self.assertIn("data: 'data/latest.json', robot: 'data/robot.json'", state)
+        for code in ["sc", "nm"]:
+            self.assertIn(f"data: 'data/{code}.json', robot: 'data/robot-{code}.json'", state)
+            data = json.loads((DOCS / "data" / f"{code}.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["state"], code.upper())
+            self.assertGreaterEqual(len(data["games"]), 10)
+            self.assertTrue(all(g["img"] for g in data["games"]), f"{code} ticket art missing")
+            self.assertTrue((DOCS / "data" / f"robot-{code}.json").exists())
+            # each state has its own winning-store list and dated game pages
+            self.assertIn(f"hot: 'data/hotspots-{code}.json', games: 'games/{code}/'", state)
+            self.assertTrue((DOCS / "data" / f"hotspots-{code}.json").exists())
+            self.assertTrue((DOCS / "games" / code / "index.html").exists())
+        # the same gold ticket scene stays on every state
+        self.assertNotIn("gold-ticket", (DOCS / "state.css").read_text(encoding="utf-8"))
+        for name in ["state.js", "state.css"]:
+            self.assertIn(name, sw)
 
     def test_manifest_icons_exist(self):
         manifest = json.loads((DOCS / "manifest.webmanifest").read_text(encoding="utf-8"))
