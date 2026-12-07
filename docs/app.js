@@ -24,6 +24,30 @@ const money = x => x == null ? '—' : new Intl.NumberFormat('en-US', {style: 'c
 const whole = x => x == null ? '—' : new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(x);
 const pct = x => x == null ? '—' : x > 0 && x < 0.0001 ? '<0.01%' : `${(x * 100).toFixed(x < 0.01 && x > 0 ? 2 : 0)}%`;
 const cents = r => `${Math.round(r * 100)}¢`;
+// Round a modeled count to 2 significant figures so it never looks more exact than it is.
+const approx2 = x => x == null ? null : x < 100 ? Math.round(x) : Number(x.toPrecision(2));
+// Tickets-left range: data file value when present, else computed here from the prize tiers.
+// Small cash tiers (worth no more than the ticket) are cashed fast, so they cross-check the all-tier estimate.
+function ticketsLeft(g) {
+  if (g.est_remaining_low != null) return {mid: g.est_remaining, lo: g.est_remaining_low, hi: g.est_remaining_high};
+  const small = g.tiers.filter(t => t.value != null && t.value <= g.cost);
+  const tot = small.reduce((s, t) => s + t.total, 0), rem = small.reduce((s, t) => s + t.rem, 0);
+  const alt = tot > 0 && g.printed ? Math.round(g.printed * rem / tot) : g.est_remaining;
+  return {mid: g.est_remaining, lo: Math.min(g.est_remaining, alt), hi: Math.max(g.est_remaining, alt)};
+}
+// With only 1-3 top prizes left, "1 in N" swings a lot: show a span (plus or minus one prize).
+function topSpan(g) {
+  if (g.top_one_in_range) return g.top_one_in_range;
+  const e = g.est_remaining;
+  return e > 0 && g.top_rem >= 1 && g.top_rem <= 3 ? [Math.round(e / (g.top_rem + 1)), Math.round(e / Math.max(g.top_rem - 1, 0.5))] : null;
+}
+function freeReturn(g) {
+  if (g.rtp_with_free != null) return g.rtp_with_free;
+  const free = g.tiers.filter(t => t.value == null && /free\s+ticket/i.test(t.label)).reduce((s, t) => s + t.rem, 0);
+  if (!free || !g.est_remaining) return null;
+  const known = g.tiers.reduce((s, t) => s + (t.value ?? 0) * t.rem, 0);
+  return (known + free * g.cost) / (g.est_remaining * g.cost);
+}
 const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 function ago(date) {
   const s = Math.max(0, (Date.now() - date) / 1000);
@@ -92,6 +116,23 @@ function launchFacts(g) {
   return {any: sumBy(() => true) / printed, profit: sumBy(t => t.value != null && t.value > g.cost) / printed};
 }
 const oneIn = p => p > 0 ? `1 in ${p >= 0.1 ? (1 / p).toFixed(1) : whole(1 / p)}` : '—';
+function topOdds(g) {
+  if (!g.top_one_in) return '0 unclaimed reported';
+  const span = topSpan(g);
+  if (span) return `Roughly 1 in ${whole(approx2(span[0]))} to ${whole(approx2(span[1]))} <small class="muted">(only ${g.top_rem} left: a rough sensitivity range, not a confidence interval${g.top_rem === 1 ? '; if the last one is already claimed, the chance is zero' : ''})</small>`;
+  return `About 1 in ${whole(approx2(g.top_one_in))}`;
+}
+function leftText(g) {
+  const t = ticketsLeft(g);
+  const mid = whole(approx2(t.mid)), lo = approx2(t.lo), hi = approx2(t.hi);
+  const gap = t.hi > 0 ? (t.hi - t.lo) / t.hi : 0;
+  const warn = gap >= 0.2 ? ` <b>The two methods disagree by ${Math.round(gap * 100)}%, so treat this loosely.</b>` : '';
+  return lo === hi ? `About ${mid}` : `About ${mid} <small class="muted">(two-method range ${whole(lo)} to ${whole(hi)}, not a statistical interval)${warn}</small>`;
+}
+function freeRow(g) {
+  const f = freeReturn(g);
+  return f == null ? '' : `<div><small>Up to: return if free tickets count at ticket price ${evidenceChip('modeled')}</small><b>${cents(f)}</b><small class="muted">Face-value assumption, not cash. A free ticket really pays back about its game's return, so the true figure sits between the lower number above (free tickets as $0) and this one.</small></div>`;
+}
 function truthPanel(g) {
   const L = launchFacts(g), floor = g.rtp_is_floor ? '≥' : '';
   let i = 0;
@@ -301,15 +342,15 @@ function openDetail(id) {
       <div><small>Return at launch ${evidenceChip('derived')}</small><b>${cents(g.launch_rtp)}</b></div>
       <div><small>Prize pattern change</small><b class="${drift >= 0 ? 'pos' : 'neg'}">${drift >= 0 ? '+' : ''}${drift.toFixed(1)}</b></div>
       <div><small>Winning prizes claimed ${evidenceChip('derived')}</small><b>${pct(g.sold_pct)}</b></div>
-      <div><small>Overall odds ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b></div>
-      <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${g.top_one_in ? `About 1 in ${whole(g.top_one_in)}` : '0 unclaimed reported'}</b></div>
-      <div><small>Modeled ticket-equivalent ${evidenceChip('modeled')}</small><b>${whole(g.est_remaining)}</b></div>
+      <div><small>Original published odds, any prize ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b><small class="muted">Set when printed. Not a current probability; it does not change as tickets sell.</small></div>
+      <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${topOdds(g)}</b></div>
+      <div><small>Estimated tickets remaining, two-method range ${evidenceChip('modeled')}</small><b>${leftText(g)}</b></div>${freeRow(g)}
       <div><small>Store stock / sell-out ${evidenceChip('unknown')}</small><b>Unknown</b></div>
     </div>
     <p class="eyebrow">With ${money(n * g.cost)} (${n} ticket${n === 1 ? '' : 's'})</p>
     ${outcomeBlock(sim)}
     <p class="win-truth">${winTruth(g)}</p>
-    <p class="fineprint"><b>Evidence:</b> Published = ticket price, overall odds and reported prize claims. Derived = counts from that report. Modeled = remaining-ticket estimate, return and session chances. Unknown = actual unsold inventory, claim delay and store stock. The published odds denominator is rounded, so model estimates are not exact.</p>
+    <p class="fineprint"><b>Evidence:</b> Published = ticket price, overall odds and reported prize claims. Derived = counts from that report. Modeled = remaining-ticket estimate, return and session chances. Unknown = actual unsold inventory, claim delay and store stock. The published odds denominator is rounded, so model estimates are not exact. Tickets left is estimated from the published odds and the prizes still unclaimed; the range also uses the small cash prizes, which are cashed faster. ${safe(ST.counts || '')}</p>
     <p class="eyebrow">One ticket, three different outcomes</p>
     <div class="stats">
       <div><small>Any listed prize · modeled</small><b>${pct(categories.any)}</b></div>
@@ -427,7 +468,7 @@ function renderOdds() {
     // Quick stats row
     html.push(`<div class="odds-row">`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Your tickets</div><div class="odds-stat-value">${n}</div></div>`);
-    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Win anything</div><div class="odds-stat-value">${chanceAny.toFixed(0)}%</div></div>`);
+    html.push(`  <div class="odds-stat"><div class="odds-stat-label">Win anything (published odds)</div><div class="odds-stat-value">${chanceAny.toFixed(0)}%</div></div>`);
     html.push(`  <div class="odds-stat"><div class="odds-stat-label">Come ahead</div><div class="odds-stat-value">${profitRange}</div></div>`);
     html.push(`</div>`);
 
@@ -454,7 +495,7 @@ function renderOdds() {
     html.push(`<div class="odds-top">`);
     topGames.forEach(g => {
       const p = pct(1 - Math.pow(1 - g.p_any, 1));
-      html.push(`<div class="top-game" onclick="$('#odds-game').value='${g.id}'; renderOdds();"><b>${safe(g.name)}</b><small>${money(g.cost)} · ${p} modeled any-prize chance</small></div>`);
+      html.push(`<div class="top-game" onclick="$('#odds-game').value='${g.id}'; renderOdds();"><b>${safe(g.name)}</b><small>${money(g.cost)} · ${p} published any-prize odds</small></div>`);
     });
     html.push(`</div>`);
   }

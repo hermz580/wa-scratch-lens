@@ -9,7 +9,8 @@
       data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json', games: 'games/',
       hotNote: "Stores that sold $600+ winners, from WA Lottery's winners map.",
       sourceLine: 'WA Lottery published', snapshot: 'Published WA Lottery snapshot',
-      evidence: "Reported directly by Washington's Lottery"
+      evidence: "Reported directly by Washington's Lottery",
+      counts: 'Washington reports prizes still unclaimed. Some may be sold but not yet cashed.'
     },
     sc: {
       code: 'sc', abbr: 'SC', name: 'South Carolina', zone: 'America/New_York', tz: 'ET',
@@ -19,6 +20,7 @@
       evidence: "Reported directly in South Carolina's public prizes-remaining report",
       help: ['1-877-452-5155', 'South Carolina Gambling Helpline', 'https://bhdd.sc.gov/office-substance-use-services/services/treatment/gambling-addiction-services'],
       credit: 'Not affiliated with any state lottery. Data: South Carolina’s public prizes-remaining report and game pages.',
+      counts: 'South Carolina reports estimated unclaimed prizes, so these counts are the state’s own estimates.',
       refs: 'Prize counts are the state’s estimated unclaimed prizes. Odds and prize tables come from each game’s public page.'
     },
     nm: {
@@ -29,6 +31,7 @@
       evidence: "Reported directly on New Mexico's public scratcher page",
       help: ['1-800-572-1142', 'New Mexico Council on Problem Gambling', 'https://www.gcb.nm.gov/compulsive-and-problem-gambling/help-is-available/'],
       credit: 'Not affiliated with any state lottery. Data: New Mexico’s public scratcher page. Free-ticket prizes have no cash value, so returns for those games are shown as a floor.',
+      counts: 'New Mexico posts approximate prize counts and no update time, so every number here is approximate.',
       refs: 'New Mexico posts no update time, so the time shown is when the page was read.'
     },
     ny: {
