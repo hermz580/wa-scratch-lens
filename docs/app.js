@@ -119,17 +119,19 @@ const oneIn = p => p > 0 ? `1 in ${p >= 0.1 ? (1 / p).toFixed(1) : whole(1 / p)}
 function topOdds(g) {
   if (!g.top_one_in) return '0 unclaimed reported';
   const span = topSpan(g);
-  if (span) return `Roughly 1 in ${whole(approx2(span[0]))} to ${whole(approx2(span[1]))} <small class="muted">(only ${g.top_rem} left, so rough)</small>`;
+  if (span) return `Roughly 1 in ${whole(approx2(span[0]))} to ${whole(approx2(span[1]))} <small class="muted">(only ${g.top_rem} left: a rough sensitivity range, not a confidence interval${g.top_rem === 1 ? '; if the last one is already claimed, the chance is zero' : ''})</small>`;
   return `About 1 in ${whole(approx2(g.top_one_in))}`;
 }
 function leftText(g) {
   const t = ticketsLeft(g);
   const mid = whole(approx2(t.mid)), lo = approx2(t.lo), hi = approx2(t.hi);
-  return lo === hi ? `About ${mid}` : `About ${mid} <small class="muted">(range ${whole(lo)} to ${whole(hi)})</small>`;
+  const gap = t.hi > 0 ? (t.hi - t.lo) / t.hi : 0;
+  const warn = gap >= 0.2 ? ` <b>The two methods disagree by ${Math.round(gap * 100)}%, so treat this loosely.</b>` : '';
+  return lo === hi ? `About ${mid}` : `About ${mid} <small class="muted">(two-method range ${whole(lo)} to ${whole(hi)}, not a statistical interval)${warn}</small>`;
 }
 function freeRow(g) {
   const f = freeReturn(g);
-  return f == null ? '' : `<div><small>Return if a free ticket counts at its price ${evidenceChip('modeled')}</small><b>${cents(f)}</b><small class="muted">An assumption. The lower number above counts free tickets as $0.</small></div>`;
+  return f == null ? '' : `<div><small>Up to: return if free tickets count at ticket price ${evidenceChip('modeled')}</small><b>${cents(f)}</b><small class="muted">Face-value assumption, not cash. A free ticket really pays back about its game's return, so the true figure sits between the lower number above (free tickets as $0) and this one.</small></div>`;
 }
 function truthPanel(g) {
   const L = launchFacts(g), floor = g.rtp_is_floor ? '≥' : '';
@@ -340,9 +342,9 @@ function openDetail(id) {
       <div><small>Return at launch ${evidenceChip('derived')}</small><b>${cents(g.launch_rtp)}</b></div>
       <div><small>Prize pattern change</small><b class="${drift >= 0 ? 'pos' : 'neg'}">${drift >= 0 ? '+' : ''}${drift.toFixed(1)}</b></div>
       <div><small>Winning prizes claimed ${evidenceChip('derived')}</small><b>${pct(g.sold_pct)}</b></div>
-      <div><small>Published odds, any prize ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b><small class="muted">Set when printed. It does not change as tickets sell.</small></div>
+      <div><small>Original published odds, any prize ${evidenceChip('published')}</small><b>About 1 in ${g.odds}</b><small class="muted">Set when printed. Not a current probability; it does not change as tickets sell.</small></div>
       <div><small>Top-prize odds ${evidenceChip('modeled')}</small><b>${topOdds(g)}</b></div>
-      <div><small>Tickets left, estimated ${evidenceChip('modeled')}</small><b>${leftText(g)}</b></div>${freeRow(g)}
+      <div><small>Estimated tickets remaining, two-method range ${evidenceChip('modeled')}</small><b>${leftText(g)}</b></div>${freeRow(g)}
       <div><small>Store stock / sell-out ${evidenceChip('unknown')}</small><b>Unknown</b></div>
     </div>
     <p class="eyebrow">With ${money(n * g.cost)} (${n} ticket${n === 1 ? '' : 's'})</p>
