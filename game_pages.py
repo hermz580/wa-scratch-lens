@@ -273,7 +273,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 <p>One ticket's profit and a whole session's profit differ. See <a href="../../../learn-probability/">how scratch ticket odds work</a>.</p>
 <p class="fineprint">Official sources: <a href="{escape(str(game_link), quote=True)}">{cfg["name"]} game page</a> · <a href="{cfg["src"][1]}">{cfg["src"][0]}</a> · <a href="{cfg["win"][1]}">{cfg["win"][0]}</a>. Check the current official report before making a decision.</p>
 {help_line}
-</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with any state lottery.</p></footer></body></html>'''
+</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with any state lottery.</p></footer><script src="../../../track.js"></script></body></html>'''
         path = out / number / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
@@ -288,7 +288,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 <main><section class="card probability-lab"><p class="eyebrow">DATED SOURCE REPORTS</p><h1>{cfg["name"]} scratch games</h1>
 <p>These {len(games)} pages reflect the source snapshot labeled {escape(str(stamp))}. They are not live ticket inventory or buying recommendations. Confirm any game with <a href="{cfg["src"][1]}">{cfg["src"][0]}</a>.</p>
 <p>Read <a href="../../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul>
-{help_line}</section></main></body></html>''', encoding="utf-8")
+{help_line}</section></main><script src="../../track.js"></script></body></html>''', encoding="utf-8")
     return paths, [base] + [base + str(int(g["id"])) + "/" for g in games]
 
 
