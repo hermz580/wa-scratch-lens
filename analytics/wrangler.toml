@@ -1,0 +1,16 @@
+name = "scratchtastic-analytics"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+account_id = "d356cbe65649e29deeba28b6ee00c229"
+
+# Deployed at https://scratchtastic-analytics.hermanharp.workers.dev
+# The site calls /collect from https://harpstarunlimited.com/scratchtastic/.
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scratchtastic-analytics"
+database_id = "359f1ff2-c0d2-48d8-bba9-d0d1c6405939"
+
+[observability]
+enabled = true

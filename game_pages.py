@@ -95,7 +95,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 <p class="fineprint">Published: price, rounded overall odds, and prize claim counts. Derived: the launch figures and one-ticket prize categories above. Modeled odds are intentionally omitted here because actual unsold inventory is unknown. “Unclaimed” does not mean a prize ticket is still on sale; it may already be sold or awaiting a claim.</p>
 <p>One ticket's profit and a whole session's profit differ. See <a href="../../learn-probability/">how scratch ticket odds work</a> or try the <a href="../../#probability-lab">hypothetical Probability Lab</a>.</p>
 <p class="fineprint">Official source: <a href="https://walottery.com/Scratch/explorer.aspx">Washington Lottery scratch explorer</a>. Check the current official report before making a decision.</p>
-</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with Washington's Lottery.</p></footer></body></html>'''
+</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with Washington's Lottery.</p></footer><script src="../../track.js"></script></body></html>'''
         path = out / number / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
@@ -108,7 +108,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 <body><header class="top"><div class="brand"><img src="../icons/icon-32.png" width="32" height="32" alt=""><span class="brand-mini">Scratchtastic</span></div><a href="../">Main app ↗</a></header>
 <main><section class="card probability-lab"><p class="eyebrow">DATED SOURCE REPORTS</p><h1>Washington scratch games</h1>
 <p>These {len(games)} pages reflect the source snapshot labeled {escape(str(stamp))}. They are not live ticket inventory or buying recommendations. Confirm any game with <a href="https://walottery.com/Scratch/explorer.aspx">Washington Lottery</a>.</p>
-<p>Read <a href="../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul></section></main></body></html>''', encoding="utf-8")
+<p>Read <a href="../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul></section></main><script src="../track.js"></script></body></html>''', encoding="utf-8")
     urls = [BASE, BASE + "learn-probability/", BASE + "games/"] + [BASE + "games/" + str(int(g["id"])) + "/" for g in games]
     for code in STATE_PAGES:
         if (root / "data" / f"{code}.json").exists():
@@ -273,7 +273,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 <p>One ticket's profit and a whole session's profit differ. See <a href="../../../learn-probability/">how scratch ticket odds work</a>.</p>
 <p class="fineprint">Official sources: <a href="{escape(str(game_link), quote=True)}">{cfg["name"]} game page</a> · <a href="{cfg["src"][1]}">{cfg["src"][0]}</a> · <a href="{cfg["win"][1]}">{cfg["win"][0]}</a>. Check the current official report before making a decision.</p>
 {help_line}
-</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with any state lottery.</p></footer></body></html>'''
+</article></main><footer><p>These pages are dated snapshots, not predictions. Scratchtastic is not affiliated with any state lottery.</p></footer><script src="../../../track.js"></script></body></html>'''
         path = out / number / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
@@ -288,7 +288,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 <main><section class="card probability-lab"><p class="eyebrow">DATED SOURCE REPORTS</p><h1>{cfg["name"]} scratch games</h1>
 <p>These {len(games)} pages reflect the source snapshot labeled {escape(str(stamp))}. They are not live ticket inventory or buying recommendations. Confirm any game with <a href="{cfg["src"][1]}">{cfg["src"][0]}</a>.</p>
 <p>Read <a href="../../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul>
-{help_line}</section></main></body></html>''', encoding="utf-8")
+{help_line}</section></main><script src="../../track.js"></script></body></html>''', encoding="utf-8")
     return paths, [base] + [base + str(int(g["id"])) + "/" for g in games]
 
 

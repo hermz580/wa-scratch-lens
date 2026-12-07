@@ -22,3 +22,6 @@ Thumbs.db
 
 # App icons are source assets
 !docs/icons/*.png
+
+# Cloudflare local state
+.wrangler/
