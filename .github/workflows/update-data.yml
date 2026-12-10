@@ -100,6 +100,18 @@ jobs:
           else
             echo "::warning::NY source check failed; keeping the last good data."
           fi
+      - name: Fetch Vermont top prizes left
+        run: |
+          # Vermont's outstanding-prizes page lists only each game's top prize
+          # levels, price and % sold (no smaller prizes, no odds), so it gets its
+          # own top-prizes page (docs/vt/). A failed read keeps the last good file
+          # and the old heartbeat.
+          if node loaders/vt/bin/run.mjs --out "$RUNNER_TEMP/vt.json"; then
+            mv "$RUNNER_TEMP/vt.json" docs/data/vt.json
+            printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot-vt.json
+          else
+            echo "::warning::VT source check failed; keeping the last good data."
+          fi
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -115,6 +127,6 @@ jobs:
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data docs/games docs/sitemap.xml
-          git commit -m "Update SC, NM and NY scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Update SC, NM, NY and VT scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

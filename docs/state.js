@@ -1,6 +1,6 @@
 /* Which state's scratch numbers the page shows. Loaded before app.js.
    Pick with ?state=sc, or the tabs at the top; the last pick is remembered.
-   A state with its own page (New York's prizes-left view at ny/) is opened there;
+   A state with its own page (New York's prizes-left view at ny/, Vermont's top-prizes view at vt/) is opened there;
    that page sets window.SCRATCH_FORCE and window.SCRATCH_BASE before loading this file. */
 (function () {
   const STATES = {
@@ -42,6 +42,15 @@
       help: ['1-877-846-7369', 'NYS HOPEline', 'https://oasas.ny.gov/hopeline'],
       credit: 'Not affiliated with the New York Lottery or the New York State Gaming Commission. Data: New York State open data, used under the OPEN-NY terms.',
       refs: 'New York publishes prize counts only, with no ticket prices or odds.'
+    },
+    vt: {
+      code: 'vt', abbr: 'VT', name: 'Vermont', zone: 'America/New_York', tz: 'ET', page: 'vt/',
+      data: 'data/vt.json', robot: 'data/robot-vt.json',
+      sourceLine: 'VT prize page read', snapshot: 'VT prize page snapshot',
+      evidence: "Listed on the Vermont Lottery's public outstanding-prizes page",
+      help: ['1-800-GAMBLER', 'Vermont Gambling Help', 'https://vtgamblinghelp.org/get-help-now/'],
+      credit: 'Not affiliated with the Vermont Lottery. Data: the Vermont Lottery’s public outstanding-prizes page.',
+      refs: 'Vermont lists only each game’s top prize levels, price and share sold, with no smaller prizes or odds.'
     }
   };
   const BASE = window.SCRATCH_BASE || '';
