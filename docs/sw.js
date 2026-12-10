@@ -1,5 +1,5 @@
 // Offline support: app shell cache-first, game data network-first.
-const SHELL = 'scratch-lens-shell-v17';
+const SHELL = 'scratch-lens-shell-v18';
 const DATA = 'scratch-lens-data';
 const SHELL_FILES = ['./', 'index.html', 'app.js', 'probability.js', 'session.js', 'feel.js', 'rooms.js', 'rooms.css', 'state.js', 'state.css', 'probability.css', 'slots.js', 'styles.css', 'refresh.css', 'flair.css', 'playful.css', 'flair.js', 'assets/gold-ticket-scene.png', 'assets/understanding-the-odds.png', 'manifest.webmanifest', 'icons/favicon.ico', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'scratchtastic.mp3', 'jackpot.mp3'];
 
