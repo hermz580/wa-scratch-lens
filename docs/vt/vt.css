@@ -1,0 +1,9 @@
+/* Vermont: Green Mountain autumn. Deep spruce with maple orange; gold stays the shared thread.
+   Layout comes from ../ny/ny.css (the shared prizes-left list); this file only recolours it. */
+html[data-state="vt"] .ny-game[open] { border-color:#f0844b66; box-shadow:0 0 0 1px #f0844b22, 0 10px 30px #0007; }
+html[data-state="vt"] .ny-flag { border-color:#f0844b55; color:#ffb48a; }
+html[data-state="vt"] .ny-top.live { color:#ffb48a; }
+html[data-state="vt"] .ny-top.live b { color:#ffe3d1; }
+html[data-state="vt"] .ny-bar i { background:linear-gradient(90deg,#d9542b,#f0844b 60%,#f2c14e); }
+html[data-state="vt"] .ny-more { border-color:#f0844b66; color:#ffb48a; }
+html[data-state="vt"] .ny-controls .ny-sort { flex:0 1 200px; }

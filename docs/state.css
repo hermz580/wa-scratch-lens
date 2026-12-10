@@ -1,12 +1,13 @@
-/* One Scratchtastic look, four state moods.
+/* One Scratchtastic look, five state moods.
    WA keeps the live midnight jade. SC = palmetto night (indigo + moon silver).
    NM = desert dusk (adobe red + turquoise). NY = Broadway night (plum + marquee amber).
+   VT = Green Mountain autumn (deep spruce + maple orange).
    Gold stays the shared thread. */
 
 
 /* State tabs: same velvet pill as the rooms bar, one gold glider */
-.state-bar { --at:0; position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:680px; margin:0 auto 26px; padding:5px; border:1px solid #e6c87955; border-radius:999px; background:var(--st-bar,linear-gradient(135deg,#132a25f2,#0c1517f2)); box-shadow:0 12px 30px #0008, inset 0 1px 0 #ffffff12; }
-.state-glider { position:absolute; z-index:0; top:5px; bottom:5px; left:5px; width:calc((100% - 10px) / 4); border-radius:999px; background:linear-gradient(105deg,transparent 38%,#ffffffa8 50%,transparent 62%),linear-gradient(180deg,#fff2bf,#f2c14e 45%,#c08a1c); background-size:250% 100%,100% 100%; box-shadow:0 4px 14px #e5bd4355, inset 0 -2px 0 #8a5c0c66; transform:translateX(calc(var(--at) * 100%)); transition:transform .45s cubic-bezier(.3,1.35,.5,1); animation:shine 4.5s ease-in-out infinite; }
+.state-bar { --at:0; position:relative; z-index:2; display:grid; --tabs:5; grid-template-columns:repeat(var(--tabs),minmax(0,1fr)); max-width:680px; margin:0 auto 26px; padding:5px; border:1px solid #e6c87955; border-radius:999px; background:var(--st-bar,linear-gradient(135deg,#132a25f2,#0c1517f2)); box-shadow:0 12px 30px #0008, inset 0 1px 0 #ffffff12; }
+.state-glider { position:absolute; z-index:0; top:5px; bottom:5px; left:5px; width:calc((100% - 10px) / var(--tabs)); border-radius:999px; background:linear-gradient(105deg,transparent 38%,#ffffffa8 50%,transparent 62%),linear-gradient(180deg,#fff2bf,#f2c14e 45%,#c08a1c); background-size:250% 100%,100% 100%; box-shadow:0 4px 14px #e5bd4355, inset 0 -2px 0 #8a5c0c66; transform:translateX(calc(var(--at) * 100%)); transition:transform .45s cubic-bezier(.3,1.35,.5,1); animation:shine 4.5s ease-in-out infinite; }
 .state-tab { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:52px; padding:6px 4px; border:0; border-radius:999px; background:none; color:#d9e2d9; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:color .25s, transform .15s; }
 .state-tab b { font:900 1rem/1 Cinzel,Georgia,serif; letter-spacing:.06em; }
 .state-tab span { font:600 .72rem/1.1 system-ui,sans-serif; opacity:.8; white-space:nowrap; }
@@ -67,9 +68,22 @@ html[data-state="ny"] .card { background:linear-gradient(135deg,#21152af5,#130c1
 html[data-state="ny"] .ring-fg { stroke:#ffb347; }
 html[data-state="ny"] :focus-visible { outline-color:#ffb347; }
 
+/* ---------- Vermont: Green Mountain autumn ---------- */
+html[data-state="vt"] { --bg:#08130e; --card:#10221a; --muted:#bccfc2; --line:#2a4436; --chip:#13281e; --st-accent:#f0844b;
+  --st-bar:linear-gradient(135deg,#143326f2,#0a1610f2); }
+html[data-state="vt"] body { background:radial-gradient(ellipse at 12% 0%,#1f5a3d77,transparent 45%),radial-gradient(ellipse at 88% 18%,#d9542b2e,transparent 45%),#08130e; }
+html[data-state="vt"] .top { background:#0a1711e8; }
+html[data-state="vt"] .hero-eyebrow { color:#f0844b; }
+html[data-state="vt"] .status { background:linear-gradient(110deg,#183d2c,#0c1913); border-color:#f0844b38; }
+html[data-state="vt"] .status::before { content:"🍁"; }
+html[data-state="vt"] .card { background:linear-gradient(135deg,#132a20f5,#0b1812f5); }
+html[data-state="vt"] .ring-fg { stroke:#f0844b; }
+html[data-state="vt"] :focus-visible { outline-color:#f0844b; }
+
 @media (max-width:600px) {
   .state-bar { margin-bottom:20px; }
-  .state-tab span { font-size:.6rem; }
+  .state-tab span { font-size:.56rem; }
+  .state-tab { padding:6px 2px; }
   .state-tab b { font-size:.92rem; }
 }
 @media (prefers-reduced-motion:reduce) { .state-glider { animation:none; transition:none; } }
