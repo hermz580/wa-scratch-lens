@@ -92,13 +92,41 @@
       const refs = document.getElementById('st-refs'); if (refs) refs.textContent = s.refs;
       document.title = 'Scratchtastic · ' + s.name + (s.page ? ' scratch prizes left' : ' scratch odds');
     }
-    const bar = document.getElementById('state-bar');
-    [...document.querySelectorAll('[data-state-pick]')].forEach((t, i) => {
+    let active = null;
+    document.querySelectorAll('[data-state-pick]').forEach(t => {
       const on = t.dataset.statePick === code;
       t.setAttribute('aria-current', on ? 'true' : 'false');
-      if (on && bar) bar.style.setProperty('--at', i);
+      if (on) active = t;
       t.addEventListener('click', () => pick(t.dataset.statePick));
     });
+    tabRow(document.getElementById('state-track'), active);
+  }
+  // The state row scrolls sideways when the tabs don't all fit. Put the gold glider under the
+  // picked tab, bring that tab into view, and fade whichever edge has more tabs past it.
+  function tabRow(track, active) {
+    if (!track) return;
+    const edges = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      track.classList.toggle('more-left', track.scrollLeft > 4);
+      track.classList.toggle('more-right', max - track.scrollLeft > 4);
+    };
+    const place = () => {
+      if (active) {
+        track.style.setProperty('--gx', active.offsetLeft + 'px');
+        track.style.setProperty('--gw', active.offsetWidth + 'px');
+        track.classList.add('placed');
+      }
+      edges();
+    };
+    place();
+    if (active && track.scrollWidth > track.clientWidth) {
+      track.scrollLeft = Math.max(0, active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2);
+      edges();
+    }
+    requestAnimationFrame(() => track.classList.add('ready'));
+    track.addEventListener('scroll', edges, { passive: true });
+    addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   }
   window.ScratchState = { current, states: STATES, fill, pick };
 })();
