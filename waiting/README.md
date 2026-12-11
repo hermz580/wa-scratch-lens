@@ -19,8 +19,8 @@ gives written permission.
 | AR | `loaders/ar` | asked Dec 9, no reply yet |
 | NC | none (no collecting) | Dec 10 reply: no automated or bulk downloads; no permission |
 | MD | none (terms bar collecting) | asked Dec 9, no reply yet |
-| CT | none (terms bar collecting) | asked by web form |
-| OR | none (no public feed) | asked by web form |
+| CT | none (terms bar collecting) | request goes by web form |
+| OR | none (no public feed) | request goes by web form |
 
 ## What is here
 
