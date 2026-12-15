@@ -48,8 +48,9 @@ export function parsePrizesRemaining(html) {
     if (!id || seen.has(id)) continue;
     seen.add(id);
     const priceClass = box.match(/^[^"]*\bprice_(\d+(?:\.\d+)?)/)?.[1];
-    // The official page for this game (kept as a link only; nothing from it is shown).
-    const href = head.match(/class="gamename"[^>]*>\s*<a[^>]*href="(https:\/\/nclottery\.com\/scratch-off\/\d+[^"]*)"/i)?.[1] ?? null;
+    // The official page for this game. nclottery.com sends /scratch-off/<number>/<anything>
+    // to the right game page, so the link carries only the game number and no game name.
+    const href = `${BASE}/scratch-off/${id}/game`;
     const table = box.slice(0, Math.max(0, box.indexOf('</table>')) || box.length);
     const body = table.match(/<tbody[^>]*>([\s\S]*)/i)?.[1] ?? '';
     const tiers = [];
