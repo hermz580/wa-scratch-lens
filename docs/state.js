@@ -34,6 +34,20 @@
       counts: 'New Mexico posts approximate prize counts and no update time, so every number here is approximate.',
       refs: 'New Mexico posts no update time, so the time shown is when the page was read.'
     },
+    nc: {
+      code: 'nc', abbr: 'NC', name: 'North Carolina', zone: 'America/New_York', tz: 'ET',
+      data: 'data/nc.json', robot: 'data/robot-nc.json',
+      // The NC Education Lottery asked for two things: no use of its trademarks (game names,
+      // logos, ticket art), and a clear line that Scratchtastic isn't affiliated with it.
+      notice: 'Scratchtastic and Harpstar Unlimited are not affiliated with or endorsed by the North Carolina Education Lottery. Games are listed by game number and price only.',
+      sourceLine: 'NC claims counted through', snapshot: 'NC prizes-remaining snapshot',
+      evidence: "Reported directly in North Carolina's public prizes-remaining report",
+      officialLink: 'Official game page on nclottery.com',
+      help: ['1-877-718-5543', 'North Carolina Problem Gambling Helpline', 'https://morethanagame.nc.gov/'],
+      credit: 'Not affiliated with or endorsed by the North Carolina Education Lottery. Data: North Carolina’s public prizes-remaining report at nclottery.com, shown by game number and price only.',
+      counts: 'North Carolina reports prizes not yet claimed, counted through the date shown. Some may be sold but not yet cashed.',
+      refs: 'Prize counts, prices and each level’s odds come from North Carolina’s public prizes-remaining report. Tickets printed is worked out from those odds. Check the game number on nclottery.com before buying.'
+    },
     ny: {
       code: 'ny', abbr: 'NY', name: 'New York', zone: 'America/New_York', tz: 'ET', page: 'ny/',
       data: 'data/ny.json', robot: 'data/robot-ny.json',
@@ -80,7 +94,7 @@
     const s = current;
     document.querySelectorAll('[data-st="abbr"]').forEach(el => { el.textContent = s.abbr; });
     document.querySelectorAll('[data-st="upper"]').forEach(el => { el.textContent = s.name.toUpperCase(); });
-    document.querySelectorAll('[data-st="games"]').forEach(el => { el.setAttribute('href', s.games); });
+    document.querySelectorAll('[data-st="games"]').forEach(el => { if (s.games) el.setAttribute('href', s.games); else el.hidden = true; });
     const note = document.getElementById('hot-note'); if (note && s.hotNote) note.textContent = s.hotNote;
     if (s.help) {
       const help = document.getElementById('st-help');
@@ -90,6 +104,8 @@
       }
       const credit = document.getElementById('st-credit'); if (credit) credit.textContent = s.credit + ' Must be 18+.';
       const refs = document.getElementById('st-refs'); if (refs) refs.textContent = s.refs;
+      const notice = document.getElementById('st-notice');
+      if (notice && s.notice) { notice.textContent = s.notice; notice.hidden = false; }
       document.title = 'Scratchtastic · ' + s.name + (s.page ? ' scratch prizes left' : ' scratch odds');
     }
     let active = null;

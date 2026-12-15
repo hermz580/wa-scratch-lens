@@ -112,6 +112,21 @@ jobs:
           else
             echo "::warning::VT source check failed; keeping the last good data."
           fi
+      - name: Fetch North Carolina prizes remaining
+        run: |
+          # North Carolina's one prizes-remaining page has every game's prize levels, odds and
+          # counts. The NC Education Lottery doesn't allow its trademarks, so the loader keeps
+          # only game numbers and prices (no names, logos or ticket art). A failed read keeps
+          # the last good file and the old heartbeat.
+          prev=""
+          [ -s docs/data/nc.json ] && prev="--prev docs/data/nc.json"
+          if node loaders/nc/bin/run.mjs $prev --out "$RUNNER_TEMP/nc.json" \
+             && node loaders/check.mjs "$RUNNER_TEMP/nc.json" NC; then
+            mv "$RUNNER_TEMP/nc.json" docs/data/nc.json
+            printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot-nc.json
+          else
+            echo "::warning::NC source check failed; keeping the last good data."
+          fi
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -127,6 +142,6 @@ jobs:
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data docs/games docs/sitemap.xml
-          git commit -m "Update SC, NM, NY and VT scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Update SC, NM, NC, NY and VT scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

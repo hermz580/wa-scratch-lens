@@ -1,7 +1,7 @@
 /* One Scratchtastic look, five state moods.
    WA keeps the live midnight jade. SC = palmetto night (indigo + moon silver).
    NM = desert dusk (adobe red + turquoise). NY = Broadway night (plum + marquee amber).
-   VT = Green Mountain autumn (deep spruce + maple orange).
+   VT = Green Mountain autumn (deep spruce + maple orange). NC = carolina blue night.
    Gold stays the shared thread. */
 
 
@@ -67,6 +67,45 @@ html[data-state="nm"] .gallery-picture, html[data-state="nm"] .deal-more { backg
 html[data-state="nm"] :focus-visible { outline-color:#5fd9c9; }
 html[data-state="nm"] .gallery-ticket { background:linear-gradient(155deg,#6b2c1a,#1f100b); border-color:#5fd9c955; }
 
+/* ---------- North Carolina: carolina blue ---------- */
+html[data-state="nc"] { --bg:#0a1222; --card:#132036; --muted:#b9c8dc; --line:#2a3d5c; --chip:#16263f; --st-accent:#7bafd4;
+  --st-bar:linear-gradient(135deg,#1a2f55f2,#0a1222f2); --st-ticket:linear-gradient(150deg,#22427a,#0c1730); }
+html[data-state="nc"] body { background:radial-gradient(ellipse at 12% 0%,#1e3a8a73,transparent 45%),radial-gradient(ellipse at 88% 20%,#7bafd42e,transparent 45%),#0a1222; }
+html[data-state="nc"] .top { background:#0b1426e8; }
+html[data-state="nc"] .hero-eyebrow { color:#7bafd4; }
+html[data-state="nc"] .explore-nav a { background:#132036; border-color:#7bafd440; }
+html[data-state="nc"] .explore-nav .nav-primary { background:linear-gradient(120deg,#f8df9b,#d7ad55); border-color:#f5dfab; }
+html[data-state="nc"] .status { background:linear-gradient(110deg,#1b315e,#0c1628); border-color:#7bafd44d; }
+html[data-state="nc"] .status::before { content:"✦"; color:#7bafd4; }
+html[data-state="nc"] .card { background:linear-gradient(135deg,#152540f5,#0c1628f5); }
+html[data-state="nc"] .pick-card { background:radial-gradient(ellipse at 90% 0%,#1e3a8a40,transparent 65%),#132036; }
+html[data-state="nc"] .money, html[data-state="nc"] .pick .thumb { background:#0a1222; }
+html[data-state="nc"] .rooms { background:linear-gradient(135deg,#1a2f55f2,#0a1222f2); }
+html[data-state="nc"] .gallery-picture, html[data-state="nc"] .deal-more { background-color:#0c1730; }
+html[data-state="nc"] .gallery-ticket { background:linear-gradient(155deg,#22427a,#0c1730); border-color:#7bafd466; }
+html[data-state="nc"] .ring-fg { stroke:#7bafd4; }
+html[data-state="nc"] :focus-visible { outline-color:#7bafd4; }
+/* North Carolina has no dated game pages or winning-store list yet; each game links to its official page instead. */
+html[data-state="nc"] .explore-nav [data-st="games"], html[data-state="nc"] #hotspots { display:none !important; }
+
+/* A state's own notice (North Carolina's "not affiliated" line), shown in the hero where everyone sees it. */
+.st-notice { position:relative; z-index:2; max-width:min(100%,640px); margin:-10px auto 18px; padding:9px 16px; border:1px solid var(--st-accent,#e6c879); border-radius:14px; background:color-mix(in srgb,var(--card,#10201c) 88%,transparent); color:var(--text,#f3efe2); font:600 .86rem/1.4 system-ui,sans-serif; text-align:center; box-shadow:0 8px 22px #0006; }
+.st-notice[hidden] { display:none; }
+
+/* Number plate in place of ticket art, for a state that shares no ticket pictures (North Carolina). */
+.num-plate { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; flex:none; width:56px; height:56px; border-radius:10px; border:1px solid color-mix(in srgb,var(--st-accent,#e6c879) 55%,transparent); background:linear-gradient(150deg,color-mix(in srgb,var(--st-accent,#e6c879) 22%,var(--card,#10201c)),var(--bg,#08110f)); color:#fff; text-align:center; line-height:1; }
+.num-plate b { font:900 .95rem/1 Cinzel,Georgia,serif; letter-spacing:.03em; }
+.num-plate small { font:700 .68rem/1 system-ui,sans-serif; color:#f2c14e; }
+.num-plate.big { width:min(100%,150px); height:auto; aspect-ratio:3/4; border-radius:14px; transform:rotate(var(--tilt,0deg)); }
+.new-card .num-plate.big { width:100%; aspect-ratio:1; transform:none; }
+.num-plate.big b { font-size:1.6rem; }
+.num-plate.big small { font-size:.95rem; }
+.num-plate.head { width:84px; height:84px; border-radius:12px; }
+.num-plate.head b { font-size:1.2rem; }
+.alt .num-plate { width:40px; height:40px; }
+.alt .num-plate b { font-size:.72rem; }
+.alt .num-plate small { font-size:.58rem; }
+
 /* ---------- New York: Broadway night ---------- */
 html[data-state="ny"] { --bg:#0d0912; --card:#1a1220; --muted:#c9b8cf; --line:#3d2a47; --chip:#21162a; --st-accent:#ffb347;
   --st-bar:linear-gradient(135deg,#2c1838f2,#120b18f2); }
@@ -93,6 +132,7 @@ html[data-state="vt"] :focus-visible { outline-color:#f0844b; }
 
 @media (max-width:600px) {
   .state-bar { margin-bottom:20px; }
+  .st-notice { margin:-6px 4px 16px; font-size:.8rem; }
   .state-tab { min-width:74px; padding:6px 10px; }
   .state-tab span { font-size:.64rem; }
   .state-tab b { font-size:.92rem; }
