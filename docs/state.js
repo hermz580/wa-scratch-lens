@@ -106,6 +106,8 @@
       const refs = document.getElementById('st-refs'); if (refs) refs.textContent = s.refs;
       const notice = document.getElementById('st-notice');
       if (notice && s.notice) { notice.textContent = s.notice; notice.hidden = false; }
+      const intro = document.getElementById('gallery-intro');
+      if (intro && s.notice) intro.textContent = 'Tap a game number for its prize breakdown. This gallery is not a recommendation.';
       document.title = 'Scratchtastic · ' + s.name + (s.page ? ' scratch prizes left' : ' scratch odds');
     }
     let active = null;
