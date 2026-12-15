@@ -76,6 +76,20 @@ class FrontendTests(unittest.TestCase):
             self.assertIn(f"hot: 'data/hotspots-{code}.json', games: 'games/{code}/'", state)
             self.assertTrue((DOCS / "data" / f"hotspots-{code}.json").exists())
             self.assertTrue((DOCS / "games" / code / "index.html").exists())
+        # North Carolina: game numbers and prices only (no names or ticket art),
+        # a visible not-affiliated line and NC's own helpline
+        self.assertIn('data-state-pick="nc"', html)
+        self.assertIn("data: 'data/nc.json', robot: 'data/robot-nc.json'", state)
+        self.assertIn("not affiliated with or endorsed by the North Carolina Education Lottery", state)
+        self.assertIn("1-877-718-5543", state)
+        self.assertIn('id="st-notice"', html)
+        nc = json.loads((DOCS / "data" / "nc.json").read_text(encoding="utf-8"))
+        self.assertEqual(nc["state"], "NC")
+        self.assertGreaterEqual(len(nc["games"]), 10)
+        for g in nc["games"]:
+            self.assertEqual(g["name"], f"Game #{g['id']}")
+            self.assertFalse(g["img"])
+        self.assertTrue((DOCS / "data" / "robot-nc.json").exists())
         # the same gold ticket scene stays on every state
         self.assertNotIn("gold-ticket", (DOCS / "state.css").read_text(encoding="utf-8"))
         for name in ["state.js", "state.css"]:
