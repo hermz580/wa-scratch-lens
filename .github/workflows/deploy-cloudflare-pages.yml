@@ -49,9 +49,9 @@ jobs:
           live_at=$(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot.json?t=$t" | jq -r '.at // empty')
           repo_gen=$(jq -r '.generated_at' docs/data/latest.json)
           repo_at=$(jq -r '.at' docs/data/robot.json)
-          # SC and NM heartbeats too, so their updates reach the site even when WA's didn't change
+          # SC, NM, NC, NY and VT heartbeats too, so their updates reach the site even when WA's didn't change
           live_states=""; repo_states=""
-          for st in sc nm ny vt; do
+          for st in sc nm nc ny vt; do
             [ -f "docs/data/robot-$st.json" ] || continue
             live_states="$live_states $(curl -fsS --max-time 20 "https://scratchtastic.pages.dev/data/robot-$st.json?t=$t" | jq -r '.at // empty')"
             repo_states="$repo_states $(jq -r '.at' "docs/data/robot-$st.json")"
@@ -110,10 +110,10 @@ jobs:
           for part in ("const DATA_URL = ST.data","const ROBOT_STATUS = ST.robot","function tick()"):
             assert part in app, f"Clock/data integration missing {part}"
           state_js = (root/"state.js").read_text()
-          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'","data: 'data/ny.json'","data: 'data/vt.json'"):
+          for part in ("data: 'data/latest.json'","robot: 'data/robot.json'","data: 'data/sc.json'","data: 'data/nm.json'","data: 'data/nc.json'","data: 'data/ny.json'","data: 'data/vt.json'"):
             assert part in state_js, f"State switcher missing {part}"
           assert 'src="state.js"' in index and 'id="state-bar"' in index, "State tabs missing"
-          for st in ("sc", "nm", "ny", "vt"):
+          for st in ("sc", "nm", "nc", "ny", "vt"):
             sd = json.loads((root/f"data/{st}.json").read_text())
             assert sd.get("games") and sd.get("generated_at") and sd.get("state") == st.upper(), f"{st} data invalid"
           latest = json.loads((root/"data/latest.json").read_text())

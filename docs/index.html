@@ -48,11 +48,13 @@
       <button type="button" class="state-tab" data-state-pick="wa"><b>WA</b><span>Washington</span></button>
       <button type="button" class="state-tab" data-state-pick="sc"><b>SC</b><span>South Carolina</span></button>
       <button type="button" class="state-tab" data-state-pick="nm"><b>NM</b><span>New Mexico</span></button>
+      <button type="button" class="state-tab" data-state-pick="nc"><b>NC</b><span>North Carolina</span></button>
       <button type="button" class="state-tab" data-state-pick="ny"><b>NY</b><span>New York</span></button>
       <button type="button" class="state-tab" data-state-pick="vt"><b>VT</b><span>Vermont</span></button>
       <span class="state-glider" aria-hidden="true"></span>
     </div>
   </nav>
+  <p class="st-notice" id="st-notice" role="note" hidden></p>
   <p class="hero-eyebrow"><span data-st="upper">WASHINGTON</span> SCRATCH • THE NUMBERS, EXPLAINED</p>
   <div class="burst" id="burst" aria-hidden="true"></div>
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
@@ -99,7 +101,7 @@
   <span class="room-glider" aria-hidden="true"></span>
 </nav>
 <main id="main" role="tabpanel">
-  <section class="card ticket-showcase" id="ticket-showcase" data-room="play"><div class="head"><div><p class="eyebrow">THE TICKET GALLERY</p><h2>Take a closer look.</h2></div><a href="#all-games">See all games ↗</a></div><p class="muted">Browse the artwork. Tap a ticket for its prize breakdown. This gallery is not a recommendation.</p><div id="ticket-gallery" class="ticket-gallery"><p class="muted">Loading ticket pictures…</p></div></section>
+  <section class="card ticket-showcase" id="ticket-showcase" data-room="play"><div class="head"><div><p class="eyebrow">THE TICKET GALLERY</p><h2>Take a closer look.</h2></div><a href="#all-games">See all games ↗</a></div><p class="muted" id="gallery-intro">Browse the artwork. Tap a ticket for its prize breakdown. This gallery is not a recommendation.</p><div id="ticket-gallery" class="ticket-gallery"><p class="muted">Loading ticket pictures…</p></div></section>
   <section class="visual-primer" id="primer" data-room="odds" aria-label="Three things to know before playing">
     <a href="#understand-your-odds" class="primer-card">
       <span class="primer-art" aria-hidden="true">🎟️</span><span class="eyebrow">01 / THE TICKET</span>
