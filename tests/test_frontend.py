@@ -95,6 +95,18 @@ class FrontendTests(unittest.TestCase):
         for name in ["state.js", "state.css"]:
             self.assertIn(name, sw)
 
+    def test_washington_shows_no_ticket_art(self):
+        # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show a number plate instead
+        data = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(not g["img"] for g in data["games"]))
+        self.assertIn("ST.code === 'wa' ? '' : g.img", (DOCS / "app.js").read_text(encoding="utf-8"))
+        for page in (DOCS / "games").glob("[0-9]*/index.html"):
+            self.assertNotIn("walottery.com/scratch/assets", page.read_text(encoding="utf-8"))
+        builder = (ROOT / "smart_score.py").read_text(encoding="utf-8")
+        self.assertNotIn('"img": game.get("GridImageUrl"', builder)
+        # the gold ticket scene stays
+        self.assertIn("assets/gold-ticket-scene.png", (DOCS / "index.html").read_text(encoding="utf-8"))
+
     def test_manifest_icons_exist(self):
         manifest = json.loads((DOCS / "manifest.webmanifest").read_text(encoding="utf-8"))
         for icon in manifest["icons"]:

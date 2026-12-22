@@ -105,6 +105,8 @@ html[data-state="nc"] .explore-nav [data-st="games"], html[data-state="nc"] #hot
 .alt .num-plate { width:40px; height:40px; }
 .alt .num-plate b { font-size:.72rem; }
 .alt .num-plate small { font-size:.58rem; }
+/* Washington shows no ticket art (WA Lottery asked, Dec 2026): its number plates are jade. */
+html[data-state="wa"] .num-plate { --st-accent:#4fbf98; }
 
 /* ---------- New York: Broadway night ---------- */
 html[data-state="ny"] { --bg:#0d0912; --card:#1a1220; --muted:#c9b8cf; --line:#3d2a47; --chip:#21162a; --st-accent:#ffb347;
