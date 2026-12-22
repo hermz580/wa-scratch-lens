@@ -83,6 +83,7 @@
     if (g.big_rem) facts.push(`<span>${whole(g.big_rem)} prizes of $1,000+ unclaimed</span>`);
     return `<details class="ny-game" style="--i:${i % PAGE}">
       <summary>
+        <img class="vt-tile" src="../tiles/vt/${safe(String(g.id).replace(/[^0-9A-Za-z-]/g, ''))}.svg" alt="" width="54" height="72" loading="lazy" onerror="this.style.visibility='hidden'">
         <span class="ny-name"><b>${safe(g.name)}</b><small>${money(g.cost)} · Game #${safe(g.id)}</small></span>
         ${s === 0 ? '<span class="ny-flag">New: 0% sold so far</span>' : ''}
         ${topLine(g)}

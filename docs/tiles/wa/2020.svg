@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Scratchtastic art for game #2020, $10">
+<title>Scratchtastic art for game #2020, $10</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#11462f"/><stop offset="1" stop-color="#06170f"/></radialGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6d7684"/><stop offset="25%" stop-color="#f2f5f9"/><stop offset="50%" stop-color="#a9b2bf"/><stop offset="75%" stop-color="#ffffff"/><stop offset="100%" stop-color="#7a8494"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6d7684"/><stop offset="25%" stop-color="#f2f5f9"/><stop offset="50%" stop-color="#a9b2bf"/><stop offset="75%" stop-color="#ffffff"/><stop offset="100%" stop-color="#7a8494"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d9c2"/><stop offset=".55" stop-color="#4fbf8e"/><stop offset="1" stop-color="#276c4e"/></linearGradient>
+<linearGradient id="sh2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="md" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1b6f4b"/><stop offset="1" stop-color="#06170f"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06170f" stop-opacity="0"/><stop offset=".35" stop-color="#06170f" stop-opacity=".88"/><stop offset="1" stop-color="#06170f"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<clipPath id="card"><rect x="6" y="6" width="288" height="388" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="300" height="400" fill="url(#bg)"/>
+<g fill="none" stroke="#a5d9c2" stroke-width=".9" opacity=".12"><circle cx="150" cy="180" r="24"/><circle cx="150" cy="180" r="38"/><circle cx="150" cy="180" r="52"/><circle cx="150" cy="180" r="70"/><circle cx="150" cy="180" r="82"/><circle cx="150" cy="180" r="96"/><circle cx="150" cy="180" r="113"/><circle cx="150" cy="180" r="129"/><circle cx="150" cy="180" r="142"/><circle cx="150" cy="180" r="156"/><circle cx="150" cy="180" r="170"/><circle cx="150" cy="180" r="188"/><circle cx="150" cy="180" r="201"/><circle cx="150" cy="180" r="217"/><circle cx="150" cy="180" r="231"/><circle cx="150" cy="180" r="249"/></g>
+<path d="M150,180 L476,231.1 L448.1,321.6 Z M150,180 L406.8,387.3 L337.3,451.7 Z M150,180 L268.7,487.9 L176.4,508.9 Z M150,180 L98.9,506 L8.4,478.1 Z M150,180 L-57.3,436.8 L-121.7,367.3 Z M150,180 L-157.9,298.7 L-178.9,206.4 Z M150,180 L-176,128.9 L-148.1,38.4 Z M150,180 L-106.8,-27.3 L-37.3,-91.7 Z M150,180 L31.3,-127.9 L123.6,-148.9 Z M150,180 L201.1,-146 L291.6,-118.1 Z M150,180 L357.3,-76.8 L421.7,-7.3 Z M150,180 L457.9,61.3 L478.9,153.6 Z " fill="#a5d9c2" opacity=".07"/>
+<g fill="#fff"><path d="M245,201.3L246.1,205.8L250.6,206.9L246.1,208L245,212.5L243.9,208L239.4,206.9L243.9,205.8Z" opacity="0.7"/><path d="M250.2,41L251.3,45.3L255.6,46.4L251.3,47.5L250.2,51.8L249.1,47.5L244.8,46.4L249.1,45.3Z" opacity="0.9"/><path d="M46.5,222.6L47.2,225.6L50.2,226.3L47.2,227L46.5,230L45.8,227L42.8,226.3L45.8,225.6Z" opacity="0.9"/><path d="M100.4,268.5L101,271.3L103.8,271.9L101,272.5L100.4,275.3L99.8,272.5L97,271.9L99.8,271.3Z" opacity="0.8"/><path d="M271.9,235.2L273.2,240.6L278.6,241.9L273.2,243.2L271.9,248.6L270.6,243.2L265.2,241.9L270.6,240.6Z" opacity="0.6"/><path d="M128.5,270.1L129.3,273.7L132.9,274.5L129.3,275.3L128.5,278.9L127.7,275.3L124.1,274.5L127.7,273.7Z" opacity="0.7"/><path d="M64,244.3L65.1,248.9L69.7,250L65.1,251.1L64,255.7L62.9,251.1L58.3,250L62.9,248.9Z" opacity="0.5"/></g>
+<g filter="url(#glow)"><circle cx="150" cy="180" r="92" fill="#7fe0bb" opacity=".22"/></g>
+<circle cx="150" cy="180" r="92" fill="url(#md)"/><circle cx="150" cy="180" r="92" fill="none" stroke="url(#fr)" stroke-width="4.2"/>
+<circle cx="150" cy="180" r="84" fill="none" stroke="#a5d9c2" stroke-width="1" stroke-dasharray="3 6" opacity=".55"/>
+<g transform="translate(150 180) rotate(1.3) scale(1.08)"><g transform="translate(-34 22)"><circle r="32" fill="#4fbf8e"/>
+<circle r="18.6" fill="#fff"/><text y="7" text-anchor="middle" font-family="'Trebuchet MS',Verdana,Arial,sans-serif" font-weight="700" font-size="19.2" fill="#081f14">40</text>
+<ellipse cx="-12.8" cy="-14.4" rx="9" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-35 -12.8 -14.4)"/></g><g transform="translate(36 26)"><circle r="28" fill="#b8f0d8"/>
+<circle r="16.2" fill="#fff"/><text y="6.2" text-anchor="middle" font-family="'Trebuchet MS',Verdana,Arial,sans-serif" font-weight="700" font-size="16.8" fill="#081f14">54</text>
+<ellipse cx="-11.2" cy="-12.6" rx="7.8" ry="3.9" fill="#fff" opacity=".55" transform="rotate(-35 -11.2 -12.6)"/></g><g transform="translate(2 -26)"><circle r="38" fill="url(#mt)"/>
+<circle r="22" fill="#fff"/><text y="8.4" text-anchor="middle" font-family="'Trebuchet MS',Verdana,Arial,sans-serif" font-weight="700" font-size="22.8" fill="#081f14">34</text>
+<ellipse cx="-15.2" cy="-17.1" rx="10.6" ry="5.3" fill="#fff" opacity=".55" transform="rotate(-35 -15.2 -17.1)"/></g></g>
+<path d="M-46.7,400 L196.5,0 L257.8,0 L109.6,400 Z" fill="url(#sh2)" opacity="0.38"/>
+<rect y="300" width="300" height="100" fill="url(#band)"/>
+<line x1="34" y1="328" x2="266" y2="328" stroke="url(#fr)" stroke-width="1" opacity=".6"/>
+<text x="34" y="368" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="28" fill="#a5d9c2" letter-spacing="1">#2020</text>
+<text x="266" y="370" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="36" fill="#eef2f7" stroke="#081f14" stroke-width=".8">$10</text>
+<text x="150" y="40" text-anchor="middle" font-family="'Trebuchet MS',Verdana,Arial,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#a5d9c2" opacity=".8">SCRATCHTASTIC · WA</text>
+</g>
+<rect x="9" y="9" width="282" height="382" rx="16" fill="none" stroke="url(#fr)" stroke-width="5"/>
+<circle cx="24" cy="24" r="4" fill="url(#fr)"/><circle cx="276" cy="24" r="4" fill="url(#fr)"/><circle cx="24" cy="376" r="4" fill="url(#fr)"/><circle cx="276" cy="376" r="4" fill="url(#fr)"/>
+</svg>

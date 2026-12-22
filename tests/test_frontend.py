@@ -96,10 +96,10 @@ class FrontendTests(unittest.TestCase):
             self.assertIn(name, sw)
 
     def test_washington_shows_no_ticket_art(self):
-        # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show a number plate instead
+        # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show Scratchtastic's own tiles instead
         data = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))
         self.assertTrue(all(not g["img"] for g in data["games"]))
-        self.assertIn("ST.code === 'wa' ? '' : g.img", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertIn("const OWN_ART = new Set(['wa', 'nc']);", (DOCS / "app.js").read_text(encoding="utf-8"))
         for page in (DOCS / "games").glob("[0-9]*/index.html"):
             self.assertNotIn("walottery.com/scratch/assets", page.read_text(encoding="utf-8"))
         builder = (ROOT / "smart_score.py").read_text(encoding="utf-8")
@@ -124,3 +124,28 @@ class FrontendTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OriginalTileArtTest(unittest.TestCase):
+    """Every listed game has its own Scratchtastic tile, drawn in code, with no outside pictures."""
+    SOURCES = {"wa": "latest", "sc": "sc", "nm": "nm", "nc": "nc", "vt": "vt"}
+
+    def test_every_game_has_a_tile(self):
+        for code, name in self.SOURCES.items():
+            games = json.loads((DOCS / "data" / f"{name}.json").read_text(encoding="utf-8"))["games"]
+            tiles = {p.stem for p in (DOCS / "tiles" / code).glob("*.svg")}
+            ids = {str(g["id"]) for g in games}
+            self.assertEqual(ids, tiles, f"{code} tiles out of step with its data")
+
+    def test_tiles_are_self_contained_and_nameless(self):
+        for code, name in self.SOURCES.items():
+            games = json.loads((DOCS / "data" / f"{name}.json").read_text(encoding="utf-8"))["games"]
+            for g in games:
+                svg = (DOCS / "tiles" / code / f"{g['id']}.svg").read_text(encoding="utf-8")
+                self.assertTrue(svg.startswith("<svg"), g["id"])
+                self.assertNotIn("<image", svg)
+                self.assertNotIn("href=\"http", svg)
+                # No game name is ever written onto a tile (North Carolina allows number and price only).
+                game_name = str(g.get("name") or "")
+                if len(game_name) > 3 and not game_name.startswith("Game #"):
+                    self.assertNotIn(game_name, svg, f"{code} {g['id']} tile shows its name")

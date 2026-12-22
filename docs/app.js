@@ -161,10 +161,18 @@ function winTruth(g) {
 
 // ---------- rendering ----------
 function scoreBadge(g) { return `<span class="score v-${g.verdict}" title="Value Rating"><b>${g.score}</b><small>${VERDICT[g.verdict]}</small></span>`; }
-// A state that shares no ticket art (North Carolina, and Washington since Dec 2026) gets a plain number plate instead.
-function artOf(g) { return ST.code === 'wa' ? '' : g.img; }
+// Washington and North Carolina share no ticket art, so they show Scratchtastic's own original
+// art: one picture per game in tiles/<state>/, drawn by tiles/build.mjs on every data refresh.
+// Other states show the state's own picture, and our tile if that picture is missing or fails.
+const OWN_ART = new Set(['wa', 'nc']);
+function tileOf(g) { return `tiles/${ST.code}/${String(g.id).replace(/[^0-9A-Za-z-]/g, '')}.svg`; }
+function ownArt(g) { return OWN_ART.has(ST.code) || !g.img || g.img === 'None'; }
+function artOf(g) { return ownArt(g) ? tileOf(g) : g.img; }
+function artAlt(g) { return ownArt(g) ? `Scratchtastic art for game #${g.id}` : `${g.name} scratch ticket`; }
+window.tileFallback = img => { const t = img.dataset.tile; if (t && !img.src.endsWith(t)) img.src = t; else img.style.visibility = 'hidden'; };
+function artImg(g, attrs = '') { return `<img ${attrs} src="${safe(artOf(g))}" data-tile="${safe(tileOf(g))}" loading="lazy" onerror="tileFallback(this)"`; }
 function plate(g, cls = '') { return `<span class="num-plate ${cls}" aria-hidden="true"><b>#${safe(g.id)}</b><small>${money(g.cost)}</small></span>`; }
-function thumb(g) { return artOf(g) ? `<img class="thumb" src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'thumb'); }
+function thumb(g) { return `${artImg(g, 'class="thumb"')} alt="">`; }
 // Each game's own page: the dated report where a state has them, else the state's official game page.
 function gameLink(g, text) {
   if (ST.games) return `<a href="${ST.games}${encodeURIComponent(g.id)}/">${text} ↗</a>`;
@@ -250,7 +258,7 @@ function renderTicketGallery() {
   for (const price of [...new Set(games.map(g => g.cost))]) {
     selected.push(...games.filter(g => g.cost === price).slice(0, 2));
   }
-  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture">${artOf(g) ? `<img src="${safe(artOf(g))}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true">` : plate(g, 'big')}</span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
+  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture">${artImg(g)} alt="${safe(artAlt(g))}"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
 }
 
 function renderTicketGallery() {
@@ -262,7 +270,7 @@ function renderTicketGallery() {
   for (const price of [...new Set(games.map(g => g.cost))]) {
     selected.push(...games.filter(g => g.cost === price).slice(0, 2));
   }
-  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture">${artOf(g) ? `<img src="${safe(artOf(g))}" alt="${safe(g.name)} scratch ticket" loading="lazy" onerror="this.hidden=true">` : plate(g, 'big')}</span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
+  gallery.innerHTML = selected.slice(0, 12).map((g, i) => `<button class="gallery-ticket" data-id="${g.id}" style="--tilt:${i % 2 ? 3 : -3}deg"><span class="gallery-picture">${artImg(g)} alt="${safe(artAlt(g))}"></span><span class="gallery-price">${money(g.cost)}</span><b>${safe(g.name)}</b><small>Explore prizes ↗</small></button>`).join('');
 }
 
 function budget() { const b = Number($('#budget').value); return Number.isFinite(b) && b > 0 ? b : 0; }
@@ -298,7 +306,7 @@ function renderNew() {
   $('#new-list').innerHTML = fresh.length ? fresh.map(g => `
     <button class="new-card" data-id="${g.id}">
       ${!seen.has(g.id) && seen.size ? '<span class="dot-new">NEW TO YOU</span>' : ''}
-      ${artOf(g) ? `<img src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'big')}
+      ${artImg(g)} alt="">
       <b>${safe(g.name)}</b>
       <small>${money(g.cost)} · top ${safe(g.top_label)} · ${g.top_rem}/${g.top_total} unclaimed</small>
       <small>${g.first_seen ? `Added ${ago(new Date(g.first_seen))}` : `${pct(1 - g.sold_pct)} of prizes unclaimed`}</small>
@@ -339,7 +347,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head">${artOf(g) ? `<img src="${safe(artOf(g))}" alt="" onerror="this.style.visibility='hidden'">` : plate(g, 'head')}<div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · ${gameLink(g, 'Dated report')}</p></div></div>
+    <div class="detail-head">${artImg(g)} alt=""><div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · ${gameLink(g, 'Dated report')}</p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>

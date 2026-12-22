@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="Scratchtastic art for game #659, $5">
+<title>Scratchtastic art for game #659, $5</title>
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#643218"/><stop offset="1" stop-color="#1c0f08"/></radialGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b4220"/><stop offset="25%" stop-color="#e0a96d"/><stop offset="50%" stop-color="#9a6434"/><stop offset="75%" stop-color="#f3c896"/><stop offset="100%" stop-color="#7a4b24"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b4220"/><stop offset="25%" stop-color="#e0a96d"/><stop offset="50%" stop-color="#9a6434"/><stop offset="75%" stop-color="#f3c896"/><stop offset="100%" stop-color="#7a4b24"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbf7f5"/><stop offset=".55" stop-color="#7be6e1"/><stop offset="1" stop-color="#25c2bb"/></linearGradient>
+<linearGradient id="sh2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="md" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#8d4722"/><stop offset="1" stop-color="#1c0f08"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f08" stop-opacity="0"/><stop offset=".35" stop-color="#1c0f08" stop-opacity=".88"/><stop offset="1" stop-color="#1c0f08"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<clipPath id="card"><rect x="6" y="6" width="288" height="388" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="300" height="400" fill="url(#bg)"/>
+<g fill="none" stroke="#dbf7f5" stroke-width=".9" opacity=".12"><circle cx="150" cy="180" r="24"/><circle cx="150" cy="180" r="37"/><circle cx="150" cy="180" r="51"/><circle cx="150" cy="180" r="64"/><circle cx="150" cy="180" r="79"/><circle cx="150" cy="180" r="95"/><circle cx="150" cy="180" r="113"/><circle cx="150" cy="180" r="130"/><circle cx="150" cy="180" r="146"/><circle cx="150" cy="180" r="163"/><circle cx="150" cy="180" r="177"/><circle cx="150" cy="180" r="193"/><circle cx="150" cy="180" r="206"/><circle cx="150" cy="180" r="219"/><circle cx="150" cy="180" r="233"/><circle cx="150" cy="180" r="250"/></g>
+<path d="M150,180 L478.8,151.5 L478.8,208.5 Z M150,180 L471.5,254.5 L453.9,308.7 Z M150,180 L432.7,350.2 L399.2,396.3 Z M150,180 L366.3,429.2 L320.2,462.7 Z M150,180 L278.7,483.9 L224.5,501.5 Z M150,180 L178.5,508.8 L121.5,508.8 Z M150,180 L75.5,501.5 L21.3,483.9 Z M150,180 L-20.2,462.7 L-66.3,429.2 Z M150,180 L-99.2,396.3 L-132.7,350.2 Z M150,180 L-153.9,308.7 L-171.5,254.5 Z M150,180 L-178.8,208.5 L-178.8,151.5 Z M150,180 L-171.5,105.5 L-153.9,51.3 Z M150,180 L-132.7,9.8 L-99.2,-36.3 Z M150,180 L-66.3,-69.2 L-20.2,-102.7 Z M150,180 L21.3,-123.9 L75.5,-141.5 Z M150,180 L121.5,-148.8 L178.5,-148.8 Z M150,180 L224.5,-141.5 L278.7,-123.9 Z M150,180 L320.2,-102.7 L366.3,-69.2 Z M150,180 L399.2,-36.3 L432.7,9.8 Z M150,180 L453.9,51.3 L471.5,105.5 Z " fill="#dbf7f5" opacity=".07"/>
+<g fill="#fff"><path d="M272.1,147.7L273.1,151.6L277,152.6L273.1,153.6L272.1,157.5L271.1,153.6L267.2,152.6L271.1,151.6Z" opacity="0.8"/><path d="M276.1,184.1L277.5,189.7L283.1,191.1L277.5,192.5L276.1,198.1L274.7,192.5L269.1,191.1L274.7,189.7Z" opacity="0.6"/><path d="M261.2,185.8L262,189L265.2,189.8L262,190.6L261.2,193.8L260.4,190.6L257.2,189.8L260.4,189Z" opacity="0.5"/><path d="M69.2,77.7L70,80.8L73.1,81.6L70,82.4L69.2,85.5L68.4,82.4L65.3,81.6L68.4,80.8Z" opacity="0.8"/></g>
+<g filter="url(#glow)"><circle cx="150" cy="180" r="92" fill="#9ff6ea" opacity=".22"/></g>
+<path d="M150,84L160,91.6L171.4,86.4L179.4,96L191.7,93.5L197.4,104.6L209.9,104.9L212.9,117.1L225.1,120.1L225.4,132.6L236.5,138.3L234,150.6L243.6,158.6L238.4,170L246,180L238.4,190L243.6,201.4L234,209.4L236.5,221.7L225.4,227.4L225.1,239.9L212.9,242.9L209.9,255.1L197.4,255.4L191.7,266.5L179.4,264L171.4,273.6L160,268.4L150,276L140,268.4L128.6,273.6L120.6,264L108.3,266.5L102.6,255.4L90.1,255.1L87.1,242.9L74.9,239.9L74.6,227.4L63.5,221.7L66,209.4L56.4,201.4L61.6,190L54,180L61.6,170L56.4,158.6L66,150.6L63.5,138.3L74.6,132.6L74.9,120.1L87.1,117.1L90.1,104.9L102.6,104.6L108.3,93.5L120.6,96L128.6,86.4L140,91.6Z" fill="url(#md)" stroke="url(#fr)" stroke-width="3.6" stroke-linejoin="round"/>
+<circle cx="150" cy="180" r="84" fill="none" stroke="#dbf7f5" stroke-width="1" stroke-dasharray="3 6" opacity=".55"/>
+<g transform="translate(150 180) rotate(-5.3) scale(1.08)"><g transform="translate(-8 12) rotate(-20)" opacity="0.75">
+<rect x="-62" y="-32" width="124" height="64" rx="6" fill="url(#em)" stroke="#dbf7f5" stroke-width="1.5"/>
+<rect x="-55" y="-25" width="110" height="50" rx="4" fill="none" stroke="#dbf7f5" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+<circle r="18" fill="#24130a" opacity=".55"/><circle r="18" fill="none" stroke="#dbf7f5" stroke-width="1.2"/>
+<text y="9" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="#dbf7f5">$</text>
+<circle cx="-42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/><circle cx="42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/></g><g transform="translate(6 4) rotate(8)" opacity="0.9">
+<rect x="-62" y="-32" width="124" height="64" rx="6" fill="url(#em)" stroke="#dbf7f5" stroke-width="1.5"/>
+<rect x="-55" y="-25" width="110" height="50" rx="4" fill="none" stroke="#dbf7f5" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+<circle r="18" fill="#24130a" opacity=".55"/><circle r="18" fill="none" stroke="#dbf7f5" stroke-width="1.2"/>
+<text y="9" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="#dbf7f5">$</text>
+<circle cx="-42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/><circle cx="42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/></g><g transform="translate(0 -8) rotate(-6.117619359400123)" opacity="1">
+<rect x="-62" y="-32" width="124" height="64" rx="6" fill="url(#em)" stroke="#dbf7f5" stroke-width="1.5"/>
+<rect x="-55" y="-25" width="110" height="50" rx="4" fill="none" stroke="#dbf7f5" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+<circle r="18" fill="#24130a" opacity=".55"/><circle r="18" fill="none" stroke="#dbf7f5" stroke-width="1.2"/>
+<text y="9" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="#dbf7f5">$</text>
+<circle cx="-42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/><circle cx="42" cy="0" r="6" fill="none" stroke="#dbf7f5" opacity=".6"/></g><rect x="-14" y="-40" width="28" height="64" rx="3" fill="url(#mt)" opacity=".95" transform="rotate(-4)"/></g>
+
+<rect y="300" width="300" height="100" fill="url(#band)"/>
+<line x1="34" y1="328" x2="266" y2="328" stroke="url(#fr)" stroke-width="1" opacity=".6"/>
+<text x="34" y="368" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="28" fill="#dbf7f5" letter-spacing="1">#659</text>
+<text x="266" y="370" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="36" fill="#f3c896" stroke="#24130a" stroke-width=".8">$5</text>
+<text x="150" y="40" text-anchor="middle" font-family="'Trebuchet MS',Verdana,Arial,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#dbf7f5" opacity=".8">SCRATCHTASTIC · NM</text>
+</g>
+<rect x="9" y="9" width="282" height="382" rx="16" fill="none" stroke="url(#fr)" stroke-width="5"/>
+<circle cx="24" cy="24" r="4" fill="url(#fr)"/><circle cx="276" cy="24" r="4" fill="url(#fr)"/><circle cx="24" cy="376" r="4" fill="url(#fr)"/><circle cx="276" cy="376" r="4" fill="url(#fr)"/>
+</svg>
