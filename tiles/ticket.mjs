@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as ART from './art.mjs';
 
-const { hash, rng, r1, shade, starPath, burstPath, polar, money, esc, finishFor, EMBLEMS, themeFor, SERIF, SANS } = ART;
+const { hash, rng, r1, shade, starPath, burstPath, polar, money, esc, finishFor, EMBLEMS, themeFor, bingoLook, variantOf, SERIF, SANS } = ART;
 
 export const TICKET_VERSION = 2;
 
@@ -48,12 +48,12 @@ const SCENES = {
   vault: S('#101218', '#4a5060', '#ffd34d', 'steel'),
   chest: S('#040f24', '#164a72', '#ffe9a8', 'sea', 'p'),
   fire: S('#220402', '#c8381a', '#ffcf3a', 'embers'),
-  seven: S('#220205', '#a8141c', '#ffd34d', 'stage', 'r'),
-  multi: S('#1c0533', '#b01c7e', '#ffe14d', 'glowfield', 'r'),
+  seven: S('#031a1c', '#127a6e', '#ffd34d', 'stage', 'r'),
+  multi: S('#0a0618', '#3a1d6a', '#ffe14d', 'glowfield', 'r'),
   gem: S('#0e0628', '#5a2cb8', '#7ff3ff', 'cave'),
   bolt: S('#060820', '#2d3aa8', '#ffe14d', 'storm'),
   clover: S('#0a3a1c', '#3aa650', '#ffd34d', 'hills'),
-  crown: S('#1e0424', '#7a1660', '#ffd34d', 'curtain'),
+  crown: S('#0e0620', '#3e1a6a', '#ffd34d', 'curtain'),
   trophy: S('#08061e', '#2c2a8a', '#ffd34d', 'arena'),
   star: S('#030722', '#16246e', '#ffe14d', 'ceiling'),
   constellation: S('#0c0418', '#40205e', '#ffe14d', 'ceiling'),   // plum, never a team's navy
@@ -65,36 +65,45 @@ const SCENES = {
   cards: S('#03200f', '#147a48', '#ffffff', 'felt'),
   dice: S('#03200f', '#147a48', '#ffffff', 'felt'),
   potion: S('#080420', '#3c1c8a', '#7fffb0', 'lab'),
-  heart: S('#30041a', '#e0406e', '#ffd0e0', 'rose'),
+  heart: S('#1c0410', '#7a1a3a', '#ffe08a', 'rose'),
   fruit: S('#220e04', '#8a4a1c', '#7fe07f', 'crate'),
   holiday: S('#061230', '#22508e', '#ffd34d', 'snownight', 'r'),
   snow: S('#08244a', '#5aaee0', '#ffffff', 'ice'),
-  shield: S('#0e0c34', '#b0405a', '#ffd34d', 'dusk2'),
+  shield: S('#0e0c34', '#2e3a8a', '#ffd34d', 'dusk2'),
   rosette: S('#04201a', '#1f7a62', '#ffd34d', 'kemetic'),
   compass: S('#061830', '#1f5a8a', '#ffd34d', 'kemetic'),
   prism: S('#120830', '#4a3cb0', '#7ff3ff', 'kemetic'),
   campfire: S('#030812', '#1c2a3a', '#ffb84a', 'campfire'),
   forest: S('#06201f', '#2e7a6a', '#ffd34d', 'forest', 'p'),
   cloche: S('#160406', '#6a1a1e', '#ffd34d', 'dining'),
-  summit: S('#140e38', '#e07a3a', '#ffe08a', 'summit', 'r'),
+  summit: S('#0c0820', '#b8622a', '#ffe08a', 'dunes', 'r'),
+  hourglass: S('#02181a', '#127a6e', '#ffe08a', 'kemetic', 'r'),
   treasury: S('#03100c', '#0f4a3a', '#ffd34d', 'temple', 'rp'),
 };
-// Loteria and bingo: four looks, each with its own palette (orange, teal, violet, crimson).
-const BINGO = [['#3a1204', '#e0601c'], ['#02242a', '#159a94'], ['#160632', '#7a34c8'], ['#2a030c', '#c01c3a']];
+// Second looks for a few themes, so two games on the same theme don't share a palette or
+// a composition. v is 0 or 1 from the game number; skies stay violet-black, Nile Teal or jade.
+const ALT_SCENES = {
+  multi: (v, name) => /extra play|plus/.test(name) ? { sky0: VOID, sky1: '#127a6e', kind: 'kemetic' } : v ? { sky0: '#031a1c', sky1: '#0f6a62' } : {},
+  seven: v => v ? { sky0: '#0a0620', sky1: '#34216e', kind: 'kemetic' } : {},
+  gem: (v, name) => !/\b[2-9]s\b/.test(name) ? { sky0: '#050a24', sky1: '#1f3a8a', kind: 'kemetic' } : v ? { sky0: '#02181a', sky1: '#0f6a62', kind: 'dusk' } : {},
+  hourglass: v => v ? { sky0: '#0a0618', sky1: '#3a1d6a', kind: 'ceiling', rays: false } : {},
+  holiday: (v, name) => /countdown/.test(name) ? { sky0: '#08061e', sky1: '#2a2a7a' } : {},
+};
 
 // Midground props: smaller theme pieces placed off-centre behind the hero.
 const COMPANIONS = {
-  cash: ['cash', 'cash'], keys: ['cash', 'coins'], bag: ['bag', 'bag'], coins: ['coins', 'coins'], bars: ['bars'],
-  vault: ['bars', 'bag'], chest: ['gem'], fire: [], seven: ['seven', 'seven'], multi: ['multi'], gem: ['gem'],
+  cash: ['cash', 'cash'], keys: ['coins'], bag: ['bag', 'bag'], coins: ['coins', 'coins'], bars: ['bars'],
+  vault: ['bars'], chest: ['gem'], fire: [], seven: [], multi: ['multi'], gem: [],
   bolt: ['bolt', 'bolt'], clover: ['clover', 'clover'], crown: ['gem'], trophy: ['star'], star: [], constellation: [],
   comet: [], party: ['party'], wheel: [], word: [], bingo: [], cards: ['dice'], dice: ['cards'], potion: ['potion'],
   heart: ['heart', 'heart'], fruit: ['fruit'], holiday: ['holiday'], snow: ['snow', 'snow'], shield: ['star'],
-  rosette: [], compass: [], prism: [], campfire: [], forest: ['cash'], cloche: ['coins'], summit: [], treasury: [],
+  rosette: [], compass: [], prism: [], campfire: [], forest: [], cloche: ['coins'], summit: [], treasury: [], hourglass: [],
 };
 // A few games get a different prop because of a theme word in the name (the name is never drawn).
 const NAME_PROPS = [
   [/inferno/, ['coins', 'bag']], [/riches/, ['bars']], [/red hot money/, ['cash']],
-  [/struck/, ['bolt']], [/treasure/, ['chest']], [/lucky dog/, ['clover']], [/moneybag/, ['multi']],
+  [/struck/, ['bolt']], [/treasure/, ['snow']], [/lucky dog/, ['clover']], [/moneybag/, ['coins']], [/monster/, ['coins']],
+  [/mistle/, []], [/countdown/, ['snow']], [/extra play/, []],
   [/wishes/, ['multi']], [/sweater/, []], [/tic tac/, []],
 ];
 
@@ -142,8 +151,9 @@ function shafts(c, R, n = 3) {
   return s;
 }
 function coinPile(R, n = 9) {
-  let out = '';
-  const coin = (x, y, r) => `<g transform="translate(${x} ${y})"><ellipse rx="${r}" ry="${r1(r * .5)}" cy="2.4" fill="#5a3c08"/><ellipse rx="${r}" ry="${r1(r * .5)}" fill="url(#coin)"/><ellipse rx="${r1(r * .64)}" ry="${r1(r * .3)}" fill="none" stroke="#a8761c" stroke-width="1"/></g>`;
+  // one coin drawn at unit size and reused, scaled, for every coin in the pile
+  let out = `<defs><g id="pc"><ellipse rx="1" ry=".5" cy=".18" fill="#5a3c08"/><ellipse rx="1" ry=".5" fill="url(#coin)"/><ellipse rx=".64" ry=".3" fill="none" stroke="#a8761c" stroke-width=".08"/></g></defs>`;
+  const coin = (x, y, r) => `<use href="#pc" transform="translate(${x} ${y}) scale(${r})"/>`;
   const side = R() < .5;
   for (let i = 0; i < n; i++) {
     const t = i / n, x = r1(side ? 18 + t * 110 + R.range(-6, 6) : 282 - t * 110 + R.range(-6, 6));
@@ -204,7 +214,7 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
     case 'glowfield': {
       let r = '';
       for (let i = 1; i < 7; i++) r += `<circle cx="150" cy="124" r="${i * 26}" fill="none" stroke="${c.hi}" stroke-width="${7 - i}" opacity=".07"/>`;
-      return [r, confetti(14, R, [c.hi, '#5ff0ff', '#ffffff', '#ff8fd2'])];
+      return [r, confetti(14, R, [c.hi, '#5ff0ff', '#ffffff', '#1AB8A0'])];
     }
     case 'cave': {
       let g = '', st = '';
@@ -247,7 +257,7 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
       return [`<path d="M${X0},${Y0} L60,${Y0} L190,178 L130,178 Z M${X1},${Y0} L240,${Y0} L110,178 L170,178 Z" fill="#fff" opacity=".07"/>
 <path d="${crowd}" stroke="${mid}" stroke-width="7" stroke-linecap="round" opacity=".6"/><rect x="${X0}" y="164" width="${W}" height="42" fill="${dk2}"/><ellipse cx="150" cy="182" rx="70" ry="10" fill="${c.hi}" opacity=".18"/>
 <rect x="118" y="168" width="64" height="20" rx="2" fill="${shade(c.sky1, 0, -20, -6)}"/><rect x="112" y="186" width="76" height="8" rx="2" fill="${shade(c.sky1, 0, -20, -12)}"/><rect x="118" y="168" width="64" height="2" fill="${c.hi}" opacity=".5"/>`,
-        confetti(12, R, [c.hi, '#ff5a7a', '#5ff0ff', '#ffffff'], Y0, 170)];
+        confetti(12, R, [c.hi, '#1AB8A0', '#5ff0ff', '#ffffff'], Y0, 170)];
     }
     case 'ceiling':
     case 'comet': {
@@ -262,14 +272,14 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
     case 'fireworks': {
       let fw = '';
       for (let i = 0; i < 3; i++) {
-        const x = 50 + i * 100 + R.range(-20, 20), y = R.range(76, 110), r = R.range(18, 30), col = R.pick([c.hi, '#ff8fd2', '#ffe14d', '#8affc1']);
+        const x = 50 + i * 100 + R.range(-20, 20), y = R.range(76, 110), r = R.range(18, 30), col = R.pick([c.hi, '#1AB8A0', '#ffe14d', '#8affc1']);
         let d = '';
         for (let a = 0; a < 360; a += 24) { const [dx, dy] = polar(r, a), [ex, ey] = polar(r * .45, a); d += `M${r1(x + ex)},${r1(y + ey)}L${r1(x + dx)},${r1(y + dy)}`; }
         fw += `<path d="${d}" stroke="${col}" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>`;
       }
       let sky = '';
       for (let x = X0; x < X1; x += R.int(14, 24)) { const h = R.int(12, 40); sky += `M${x},${Y1}V${Y1 - h}h${R.int(12, 22)}V${Y1}Z`; }
-      return [`${dots(24, R, Y0, 130, 1)}${fw}<path d="${sky}" fill="${dk2}"/>`, confetti(14, R, [c.hi, '#ff8fd2', '#ffe14d', '#ffffff'])];
+      return [`${dots(24, R, Y0, 130, 1)}${fw}<path d="${sky}" fill="${dk2}"/>`, confetti(14, R, [c.hi, '#1AB8A0', '#ffe14d', '#ffffff'])];
     }
     case 'paper': {
       const L = 'ABCDEFGHIJKLMNOPRSTUVWY'.split('');
@@ -284,7 +294,7 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
       let b = '';
       for (const y of [Y0 + 14, Y0 + 30]) {
         b += `<path d="M${X0},${y} Q150,${y + 52} ${X1},${y}" fill="none" stroke="#000" stroke-width="1" opacity=".4"/>`;
-        for (let i = 1; i < 12; i++) { const t = i / 12, x = X0 + W * t, yy = y + 52 * t * (1 - t); b += `<circle cx="${r1(x)}" cy="${r1(yy + 3)}" r="2.6" fill="${R.pick([c.hi, '#ffffff', '#ff8fd2', '#8affc1'])}" opacity=".9"/>`; }
+        for (let i = 1; i < 12; i++) { const t = i / 12, x = X0 + W * t, yy = y + 52 * t * (1 - t); b += `<circle cx="${r1(x)}" cy="${r1(yy + 3)}" r="2.6" fill="${R.pick([c.hi, '#ffffff', '#1AB8A0', '#8affc1'])}" opacity=".9"/>`; }
       }
       const glow = [40, 110, 190, 260].map(x => `<circle cx="${x + R.int(-10, 10)}" cy="${R.int(120, 150)}" r="${R.int(8, 14)}" fill="${c.hi}" opacity=".14"/>`).join('');
       return [`${b}${glow}<path d="M${X0},178 Q150,166 ${X1},178 V${Y1} H${X0}Z" fill="${toL(c.sky0, 7)}"/><path d="M${X0},178 Q150,166 ${X1},178" fill="none" stroke="url(#mt)" stroke-width="1.5" opacity=".7"/>`, confetti(10, R, [c.hi, '#ffffff', '#8affc1'])];
@@ -347,9 +357,23 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
       return [`<rect x="${X0}" y="136" width="${W}" height="2" fill="${c.hi}" opacity=".3"/><path d="${Array.from({ length: 9 }, (_, i) => `M${X0 + 15 + i * 30},138V170`).join('')}" stroke="#000" stroke-width="2" opacity=".2"/>
 <ellipse cx="150" cy="124" rx="120" ry="60" fill="${c.hi}" opacity=".12"/>`,
         `<path d="M${X0},172 H${X1} V${Y1} H${X0} Z" fill="#efe6d2"/><path d="M${X0},172 H${X1}" stroke="${c.hi}" stroke-width="1.5"/><path d="${Array.from({ length: 10 }, (_, i) => `M${X0 + i * 30},172 l-8,34`).join('')}" stroke="#c8b898" stroke-width="1"/>`];
-    case 'summit': {
-      return [`<circle cx="150" cy="160" r="40" fill="${c.hi}" opacity=".85"/><circle cx="150" cy="160" r="56" fill="${c.hi}" opacity=".18"/><path d="${ridge(146, 22, 46, R)}" fill="${shade(c.sky0, 0, -20, 10)}"/><path d="${ridge(170, 10, 40, R)}" fill="${shade(c.sky0, 0, -10, 2)}"/>`,
-        `<path d="M${X0},${Y1} V188 q40,-12 80,0 q40,-10 90,2 q50,-12 102,0 V${Y1} Z" fill="#fff" opacity=".55"/>`];
+    case 'dunes':   // low sand dunes at dawn: no peak, no landmark
+      return [`<circle cx="150" cy="150" r="64" fill="${c.hi}" opacity=".2"/><circle cx="150" cy="150" r="36" fill="#fff0c0" opacity=".45"/><path d="${ridge(166, 7, 80, R, false)}" fill="${shade(c.sky1, 0, -20, -16)}"/><path d="${ridge(182, 5, 60, R, false)}" fill="${toL(c.sky0, 12)}"/>`,
+        `<path d="M${X0},${Y1} V190 q60,-14 120,-3 q70,-12 152,2 V${Y1} Z" fill="${toL(c.sky0, 8)}"/><path d="M${X0},190 q60,-14 120,-3 q70,-12 152,2" fill="none" stroke="${c.hi}" stroke-width="1" opacity=".45"/>`];
+    case 'papel': {   // rows of cut-paper flags, each with a four-point star cut out
+      let f = '';
+      const cols = [c.hi, '#fff6d0', TEAL, shade(c.sky1, 0, 0, 22)];
+      [[Y0 + 1, 9], [Y0 + 22, 8]].forEach(([y, n], row) => {
+        const w = W / n - 4;
+        f += `<path d="M${X0},${y} H${X1}" stroke="#000" stroke-width="1" opacity=".35"/>`;
+        for (let i = 0; i < n; i++) f += `<g transform="translate(${r1(X0 + i * (w + 4) + 2 + row * 6)} ${y})"><path d="M0,0 H${r1(w)} V16 L${r1(w * .75)},13 L${r1(w / 2)},16 L${r1(w * .25)},13 L0,16Z" fill="${cols[(i + row) % 4]}" opacity=".5"/><path d="${star4(w / 2, 7, 3.6)}" fill="${c.sky0}" opacity=".7"/></g>`;
+      });
+      return [`${f}<ellipse cx="150" cy="150" rx="130" ry="50" fill="${c.hi}" opacity=".1"/>`, `<path d="M${X0},182 Q150,172 ${X1},182 V${Y1} H${X0}Z" fill="${toL(c.sky0, 7)}"/><path d="M${X0},182 Q150,172 ${X1},182" fill="none" stroke="url(#mt)" stroke-width="1.5" opacity=".7"/>`];
+    }
+    case 'pixels': {
+      let d = '';
+      for (let i = 0; i < 44; i++) d += `M${X0 + R.int(0, 33) * 8},${Y0 + R.int(0, 18) * 8}h6v6h-6z`;
+      return [`<path d="${d}" fill="${c.hi}" opacity=".13"/>`, `<rect x="${X0}" y="190" width="${W}" height="16" fill="${toL(c.sky0, 6)}"/><rect x="${X0}" y="190" width="${W}" height="1.2" fill="${c.hi}" opacity=".4"/>`];
     }
     case 'temple': {
       let py = 'M60,176';
@@ -365,7 +389,7 @@ ${[150, 164, 178].map((y, i) => `<path d="M${X0},${y} q15,-6 30,0 t30,0 t30,0 t3
 // ---------------------------------------------------------------- scratch panel
 const DENOMS = [1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 500, 1000, 2500, 5000];
 function spotLabel(kind, x, y, s) {
-  if (kind === 'star') return `<path d="${starPath(r1(x), r1(y), r1(s * .46), r1(s * .2), 5)}" fill="${GOLD}" stroke="${VOID}" stroke-width=".8"/>`;
+  if (kind === 'star') return `<path d="${starPath(r1(x), r1(y), r1(s * .5), r1(s * .15), 4)}" fill="${GOLD}" stroke="${VOID}" stroke-width=".8"/>`;
   if (kind === 'diamond') return `<path d="M${r1(x)},${r1(y - s * .45)} L${r1(x + s * .34)},${r1(y)} L${r1(x)},${r1(y + s * .45)} L${r1(x - s * .34)},${r1(y)} Z" fill="#1a8a6e" stroke="${VOID}" stroke-width=".8"/><path d="M${r1(x - s * .34)},${r1(y)} H${r1(x + s * .34)}" stroke="#b8f0d8" stroke-width=".6"/>`;
   // a multiplier: the times sign drawn as two strokes, then the digit
   const k = s * .17;
@@ -376,6 +400,17 @@ function capsule(cx, cy, L, T, ang, R) {
   for (let side = 0; side < 2; side++) for (let j = 0; j <= 4; j++) {
     const t = -Math.PI / 2 + j * Math.PI / 4 + side * Math.PI, ox = side ? -hx : hx;
     const rr = r * R.range(.82, 1.12), px = ox + rr * Math.cos(t), py = rr * Math.sin(t);
+    pts.push(`${r1(cx + px * Math.cos(a) - py * Math.sin(a))},${r1(cy + px * Math.sin(a) + py * Math.cos(a))}`);
+  }
+  return 'M' + pts.join('L') + 'Z';
+}
+
+// a short swipe with a torn, uneven edge (for the half-scratched spot)
+function ragged(cx, cy, L, T, ang, R) {
+  const pts = [], a = ang * Math.PI / 180, hx = (L - T) / 2, r = T / 2;
+  for (let side = 0; side < 2; side++) for (let j = 0; j <= 8; j++) {
+    const t = -Math.PI / 2 + j * Math.PI / 8 + side * Math.PI, ox = side ? -hx : hx;
+    const rr = r * R.range(.7, 1.15), px = ox + rr * Math.cos(t) + R.range(-1.2, 1.2), py = rr * Math.sin(t);
     pts.push(`${r1(cx + px * Math.cos(a) - py * Math.sin(a))},${r1(cy + px * Math.sin(a) + py * Math.cos(a))}`);
   }
   return 'M' + pts.join('L') + 'Z';
@@ -397,6 +432,7 @@ function scratchPanel(R, cost, fin, topValue) {
   labels[R.int(0, labels.length - 1)] = R.pick(['x2', 'x5', 'star', 'diamond']);
   const es = r1(Math.min(sh, sw) * .2);
   let spots = '', defs = '', reveal = '', emb = '', edge = '', crumbA = '', crumbB = '', shav = '';
+  const covered = [];   // centres of spots still under the coating
   for (let i = 0; i < total; i++) {
     const sx = x + pad + (i % cols) * (sw + gx), sy = y + pad + Math.floor(i / cols) * (sh + gy);
     const mx = sx + sw / 2, my = sy + sh / 2, si = Math.min(sh, sw);
@@ -404,37 +440,55 @@ function scratchPanel(R, cost, fin, topValue) {
     const k = scratched.indexOf(i);
     if (k < 0 && i !== half) {
       emb += `<use href="#es" x="${r1(mx / es)}" y="${r1(my / es)}"/>`;
+      covered.push([sx, sy]);
       continue;
     }
-    // swipe-shaped holes in the coating: a few rounded strokes, ragged at the edges
+    // A scratched spot: one swipe sized so the whole value sits inside it (never cut by its edge),
+    // plus a thinner stroke or two for texture. The half-scratched spot (one per card) gets one
+    // short ragged swipe, with flecks of coating left over the value.
     const isHalf = i === half;
-    const n = isHalf ? 1 : R.int(2, Math.max(2, Math.min(4, Math.round(sh / 8))));
-    const ang = R.range(-18, -12);
-    let d = '';
-    for (let j = 0; j < n; j++) {
-      const cy = isHalf ? sy + sh * R.range(.3, .45) : sy + sh * (j + .5) / n + R.range(-1.5, 1.5);
-      const cx = isHalf ? sx + sw * R.range(.3, .42) : mx + R.range(-sw * .08, sw * .08);
-      const L = sw * (isHalf ? R.range(.5, .62) : R.range(.95, 1.06)), T = Math.max(6, sh * (isHalf ? R.range(.42, .5) : R.range(.66, .8) * 2 / n));
-      d += capsule(cx, cy, L, T, ang, R);
-      const ex = Math.cos(ang * Math.PI / 180) * L / 2, ey = Math.sin(ang * Math.PI / 180) * L / 2;
-      for (let f = 0; f < 2; f++) {
-        const s = R() < .5 ? 1 : -1, fx = r1(cx + s * ex * R.range(1.02, 1.25) + R.range(-3, 3)), fy = r1(cy + s * ey * R.range(1, 1.3) + R.range(-3, 3));
-        const q = `M${fx},${fy}l${R.int(1, 3)},${R.int(-1, 1)}l${R.int(-1, 1)},${R.int(1, 2)}Z`;
-        if (R() < .6) crumbA += q; else crumbB += q;
-      }
-    }
     const label = isHalf ? R.pick(pool) : labels[k];
-    defs += `<path id="q${i}" d="${d}"/><clipPath id="k${i}"><use href="#q${i}"/></clipPath>`;
-    edge += `<use href="#q${i}"/>`;
-    const fs = r1(Math.min(sh * .6, sw * .74 / [...label].reduce((n, ch) => n + (ch === ',' ? .35 : .68), 0)));
-    const ink = label.startsWith('$')
+    const ang = isHalf ? R.range(-18, -12) : R.range(-8, -3), sa = Math.abs(Math.sin(ang * Math.PI / 180));
+    const dollar = label.startsWith('$');
+    const em = dollar ? [...label].reduce((n, ch) => n + (ch === ',' ? .35 : .68), 0) : 1.15;
+    let fs = Math.min(sh * .6, sw * .72 / em), T = 0, L = 0;
+    for (let tries = 0; tries < 8; tries++) {
+      const wt = dollar ? fs * em : si * (label === 'star' || label === 'diamond' ? 1 : 1.15), ht = dollar ? fs * .78 : si * .95;
+      T = (ht + wt * sa) / .74 + 2; L = wt + T * .95 + 3;
+      if (T <= sh + 3 && L <= sw + 7) break;
+      fs *= .9; if (!dollar) break;
+    }
+    T = Math.min(T, sh + 3); L = Math.min(L, sw + 7);
+    let d = '', flecks = '';
+    if (isHalf) {
+      const cx = sx + sw * R.range(.3, .4), cy = sy + sh * R.range(.34, .44);
+      d = ragged(cx, cy, sw * R.range(.5, .6), Math.max(7, sh * R.range(.46, .54)), ang, R);
+      for (let f = 0; f < 4; f++) { const fx = r1(cx + R.range(-sw * .2, sw * .2)), fy = r1(cy + R.range(-sh * .2, sh * .2)); flecks += `M${fx},${fy}l${r1(R.range(1.5, 3.5))},${r1(R.range(-1, 1))}l${r1(R.range(-1, 1))},${r1(R.range(1.5, 3))}l-2,-.6Z`; }
+    } else {
+      d = capsule(mx, my, L, T, ang, R);
+      for (let j = 0, n = 1; j < n; j++) d += capsule(mx + R.range(-sw * .06, sw * .06), my + (j ? 1 : -1) * T * R.range(.18, .28), L * R.range(.8, .95), T * R.range(.5, .62), ang + R.range(-3, 3), R);
+    }
+    const cx0 = mx, cy0 = my, ex = Math.cos(ang * Math.PI / 180) * L / 2, ey = Math.sin(ang * Math.PI / 180) * L / 2;
+    for (let f = 0; f < 3; f++) {
+      const s = R() < .5 ? 1 : -1, fx = r1(cx0 + s * ex * R.range(1.02, 1.2) + R.range(-2, 2)), fy = r1(cy0 + s * ey * R.range(1, 1.3) + R.range(-3, 3));
+      const q = `M${fx},${fy}l${R.int(1, 3)},${R.int(-1, 1)}l${R.int(-1, 1)},${R.int(1, 2)}Z`;
+      if (R() < .6) crumbA += q; else crumbB += q;
+    }
+    defs += `<path id="q${i}" d="${d}"/>${isHalf ? `<clipPath id="k${i}"><use href="#q${i}"/></clipPath>` : ''}<clipPath id="c${i}"><rect x="${r1(sx - 2.5)}" y="${r1(sy - 2.5)}" width="${r1(sw + 5)}" height="${r1(sh + 5)}"/></clipPath>`;
+    edge += `<use href="#q${i}" clip-path="url(#c${i})"/>`;
+    fs = r1(fs);
+    const ink = dollar
       ? `<text x="${r1(mx)}" y="${r1(my + fs * .34)}" font-size="${fs}">${esc(label)}</text>`
       : spotLabel(label, mx, my, si);
-    reveal += `<g clip-path="url(#k${i})"><rect x="${r1(sx - 4)}" y="${r1(sy - 4)}" width="${r1(sw + 8)}" height="${r1(sh + 8)}" fill="url(#dm)"/>${ink}<use href="#q${i}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2" transform="translate(.6 .9)"/></g>`;
+    // a full spot's value sits wholly inside its swipe, so only the half spot needs clipping to it
+    reveal += isHalf
+      ? `<g clip-path="url(#c${i})"><g clip-path="url(#k${i})"><use href="#q${i}" fill="url(#dm)"/>${ink}<path d="${flecks}" fill="#b5bdc5" stroke="#7f8790" stroke-width=".3"/><use href="#q${i}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2" transform="translate(.6 .9)"/></g></g>`
+      : `<g clip-path="url(#c${i})"><use href="#q${i}" fill="url(#dm)"/>${ink}</g>`;
   }
-  // curled shavings resting on the coating
-  for (let s = 0, n = R.int(1, 2); s < n; s++) {
-    const sx = r1(R.range(x + 10, x + w - 20)), sy = r1(R.range(y + 6, y + h - 8)), a = R.int(-40, 40);
+  // curled shavings resting on the coating, only on spots that are still covered
+  for (let s = 0, n = Math.min(covered.length, R.int(1, 2)); s < n; s++) {
+    const [cx, cy] = covered[R.int(0, covered.length - 1)];
+    const sx = r1(cx + R.range(2, sw - 12)), sy = r1(cy + R.range(4, sh - 3)), a = R.int(-40, 40);
     const p = 'M0,0q5,-6 10,-1q-2,4 -4,2q-1,-3 -6,-1Z';
     shav += `<g transform="translate(${sx} ${sy}) rotate(${a})"><path d="${p}" fill="#000" opacity=".25" transform="translate(.8 1.2)"/><path d="${p}" fill="#e6eaee" stroke="#7f8790" stroke-width=".4"/></g>`;
   }
@@ -449,9 +503,9 @@ function scratchPanel(R, cost, fin, topValue) {
 <path d="${spots}" fill="none" stroke="#6f7782" stroke-width=".6" stroke-dasharray="2 1.5"/>
 <path id="es" d="M0,-1L.3,-.3L1,0L.3,.3L0,1L-.3,.3L-1,0L-.3,-.3Z"/>
 <g fill="#000" opacity=".18" transform="translate(.5 .6) scale(${es})"><g id="eg">${emb}</g></g><use href="#eg" fill="#fff" opacity=".6" transform="scale(${es})"/>
+<path d="${scuff}" fill="none" stroke="#fff" stroke-width=".7" opacity=".35"/>
 <g fill="none" stroke="#9aa2ad" stroke-width="1.6">${edge}</g>
 <g text-anchor="middle" class="n" fill="${VOID}">${reveal}</g>
-<path d="${scuff}" fill="none" stroke="#fff" stroke-width=".7" opacity=".35"/>
 <path d="${crumbA}" fill="#c9cfd6"/><path d="${crumbB}" fill="#7f8790"/>${shav}
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>`;
 }
@@ -479,15 +533,15 @@ function steps(x0, x1, yb, h = 2) {
   for (let x = x0; x + 12 <= x1; x += 12) d += `v-${h}h2v-${h}h2v-${h}h4v${h}h2v${h}h2v${h}`;
   return d + 'Z';
 }
-// Winged sun-disc crest for the $50 Astral finish: a disc with stepped, geometric wings.
+// Crest for the $50 finish: the Harpstar four-point star with stepped, geometric wings.
 function crest() {
   let w = '';
   for (let i = 0; i < 4; i++) {
     const y = r1(1.5 + i * 3.2), len = 30 - i * 5;
-    w += `M143,${y}L${143 - len},${r1(y + 1)}L${146 - len},${r1(y + 3)}L143,${r1(y + 3)}Z`;
-    w += `M157,${y}L${157 + len},${r1(y + 1)}L${154 + len},${r1(y + 3)}L157,${r1(y + 3)}Z`;
+    w += `M141,${y}L${141 - len},${r1(y + 1)}L${144 - len},${r1(y + 3)}L141,${r1(y + 3)}Z`;
+    w += `M159,${y}L${159 + len},${r1(y + 1)}L${156 + len},${r1(y + 3)}L159,${r1(y + 3)}Z`;
   }
-  return `<path d="${w}" fill="url(#fr)" stroke="${VOID}" stroke-width=".6"/><circle cx="150" cy="7" r="7.5" fill="url(#pz)" stroke="${VOID}" stroke-width="1"/><circle cx="150" cy="7" r="4.6" fill="none" stroke="${VOID}" stroke-width=".6" opacity=".6"/>`;
+  return `<path d="${w}" fill="url(#fr)" stroke="${VOID}" stroke-width=".6"/><path d="${star4(150, 7.5, 11.5, .26)}" fill="url(#pz)" stroke="${VOID}" stroke-width="1" stroke-linejoin="round"/><path d="${star4(150, 7.5, 4, .3)}" fill="#fff6d0"/>`;
 }
 const lotus = (x, y) => `<path transform="translate(${x} ${y})" d="M0,-5C2,-2 2,1 0,3C-2,1 -2,-2 0,-5ZM0,3C-3,1 -5,-1 -5,-3C-3,-2 -1,0 0,3ZM0,3C3,1 5,-1 5,-3C3,-2 1,0 0,3Z" fill="${GOLD}" opacity=".8"/>`;
 
@@ -495,9 +549,8 @@ const lotus = (x, y) => `<path transform="translate(${x} ${y})" d="M0,-5C2,-2 2,
 function prizeText(game) {
   const label = String(game.topLabel || '').trim();
   if (/^\$[\d,]+$/.test(label)) return label;
-  if (/^life$/i.test(label)) return 'FOR LIFE';
   if (!label && Number(game.top) > 0) return money(game.top);
-  return 'BIG PRIZE';   // any other word (for example a vehicle brand) is never printed
+  return 'BIG PRIZE';   // any other label (a yearly prize, a vehicle brand) is never printed
 }
 
 export function ticketSVG(game) {
@@ -507,18 +560,20 @@ export function ticketSVG(game) {
   const theme = game.theme || themeFor({ state: 'wa', name: game.name, cost, top: Number(game.top) || 0 }, R);
   const name = String(game.name || '').toLowerCase();
   const sc = { ...(SCENES[theme] || SCENES.coins) };
-  const sub = hash(`bingo:${id}`) % 4;
-  if (theme === 'bingo') [sc.sky0, sc.sky1] = BINGO[sub];
+  if (theme === 'bingo') { const look = bingoLook({ name: game.name, id }); Object.assign(sc, { sky0: look.sky[0], sky1: look.sky[1], hi: look.hi, kind: look.back }); }
+  if (ALT_SCENES[theme]) Object.assign(sc, ALT_SCENES[theme](variantOf(theme, id), name));
   let dh = R.range(-8, 8), dl = 0;
   if (theme === 'bolt') { dh = { 5: -26, 10: 0, 20: 28, 30: 52 }[cost] ?? dh; dl = cost >= 30 ? -3 : cost <= 5 ? 4 : 0; }
   const c = { sky0: shade(sc.sky0, dh, 0, dl), sky1: shade(sc.sky1, dh, 0, dl), hi: sc.hi, n: parseInt(id, 10) || 0 };
   Object.assign(c, { accent: shade(c.sky1, 0, 10, 6), accent2: c.hi, glow: c.hi, light: shade(c.sky1, 0, 0, 30), dark: toL(c.sky0, 8), ink: VOID });
   const fin = finishFor(cost, { accent: '#4fbf98', accent2: '#b8f0d8' });
   const tier = fin.tier;
-  const stops = fin.key === 'satin' ? ['#2f8f70', '#b8f0d8', '#4fbf98', '#b8f0d8', '#2f8f70'] : fin.stops;
+  // $30 platinum is cool and teal-veined so it never reads as a second $10 silver
+  const stops = fin.key === 'satin' ? ['#2f8f70', '#b8f0d8', '#4fbf98', '#b8f0d8', '#2f8f70']
+    : fin.key === 'platinum' ? ['#3f7f82', '#eafcff', '#7fd0c4', '#ffffff', '#2f7a78'] : fin.stops;
   const frameStops = stops.map((col, i) => `<stop offset="${r1(i / (stops.length - 1))}" stop-color="${col}"/>`).join('');
   const frameW = [4, 4.5, 5, 6, 6, 7][tier], inner = innerPath(frameW), tx = r1(7 + frameW);
-  const gameArgs = { ...game, state: 'wa', sub };
+  const gameArgs = { ...game, id, state: 'wa' };
   const emblem = key => (EMBLEMS[key] || EMBLEMS.rosette)(c, R, gameArgs);
 
   // ---- scene planes: background, rays, midground props, haze, bloom, hero, foreground, glints
@@ -558,7 +613,7 @@ export function ticketSVG(game) {
   const pt = `class="n" font-size="${bigSize}"${digits ? '' : ' letter-spacing="1"'}`;
 
   const priceText = money(cost);
-  const pSize = priceText.length > 2 ? 17 : 21;
+  const pSize = priceText.length > 2 ? 14.5 : 19;
   const label = `Scratchtastic art for Washington game #${esc(id)}, ${esc(priceText)}`;
 
   // ---- price-tier finishes
@@ -567,31 +622,32 @@ export function ticketSVG(game) {
     const b = (x, y, sx, sy) => `M${x + sx * 10},${y}H${x}V${y + sy * 10}`;
     over += `<path d="${b(16, 258, 1, 1)}${b(284, 258, -1, 1)}${b(16, 364, 1, -1)}${b(284, 364, -1, -1)}" fill="none" stroke="url(#fr)" stroke-width="1.5"/>`;
   }
-  if (tier >= 2) under += `<rect x="16" y="16" width="268" height="368" rx="6" fill="none" stroke="#f2f5f9" stroke-width="1" opacity="${tier >= 3 ? .35 : .6}"/>`;
-  if (tier >= 4) under += `<rect x="15" y="15" width="270" height="370" rx="7" fill="none" stroke="url(#fr)" stroke-width=".8"/><rect x="18" y="18" width="264" height="364" rx="5" fill="none" stroke="url(#fr)" stroke-width=".8"/>`;
+  // inner hairlines stop above the footer, so nothing runs through the disclaimer
+  const hair = (k, r) => `M${k},368V${k + r}Q${k},${k} ${k + r},${k}H${300 - k - r}Q${300 - k},${k} ${300 - k},${k + r}V368`;
+  if (tier >= 2) under += `<path d="${hair(16, 6)}" fill="none" stroke="#f2f5f9" stroke-width="1" opacity="${tier >= 3 ? .35 : .6}"/>`;
+  if (tier >= 4) under += `<path d="${hair(15, 7)}${hair(18, 5)}" fill="none" stroke="url(#fr)" stroke-width=".8"/>`;
+  if (fin.key === 'platinum') under += `<path d="${hair(20, 4)}" fill="none" stroke="${TEAL}" stroke-width="1.2" opacity=".85"/>`;
   if (tier >= 2) { const r = tier >= 3 ? 8 : 6; over += `<path d="${star4(20, 262, r, .26)}${star4(280, 262, r, .26)}${star4(20, 360, r, .26)}${star4(280, 360, r, .26)}" fill="url(#fr)" stroke="${VOID}" stroke-width=".6"/>`; }
   const frieze = tier >= 3 ? `<path d="${steps(22, 278, 60)}" fill="url(#pz)" opacity=".55"/>` : '';
   const footFrieze = tier >= 3 ? `<path d="${steps(60, 240, 367, 1.4)}" fill="${GOLD}" opacity=".5"/>` : '';
-  const circuit = tier < 3 && R() < .6
-    ? `<path d="M138,378H112l-6,-5H84M162,378H188l6,5H216" fill="none" stroke="${GOLD}" stroke-width=".7" opacity=".5"/><path d="M84,373m-1.4,0a1.4,1.4 0 1 0 2.8,0a1.4,1.4 0 1 0 -2.8,0M216,383m-1.4,0a1.4,1.4 0 1 0 2.8,0a1.4,1.4 0 1 0 -2.8,0" fill="${GOLD}" opacity=".7"/>`
-    : '';
   const sweep = tier === 4 ? `<path d="M${R.int(110, 190)},54h40l-90,152h-40Z" fill="#fff" opacity=".3"/>` : '';
-  const holo = tier === 5 ? `<g clip-path="url(#card)"><rect width="300" height="400" fill="url(#hs)" opacity=".08"/></g>` : '';
+  const holo = tier === 5 ? `<g clip-path="url(#cd)"><rect width="300" height="400" fill="url(#hs)" opacity=".08"/></g>` : '';
   const tails = tier >= 4 ? lotus(19, 226) + lotus(281, 226) : '';
   const ribbonEdge = tier === 5 ? 'url(#fr)' : 'url(#mt)';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="${label}" data-theme="${theme}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="${label}">
 <title>${label}</title>
 <defs>
 <style>.n{font-family:${NUM};font-weight:900}.s,.sb{font-family:${SANS}}.sb,.v{font-weight:700}.g{font-family:${SERIF}}.v{font-family:${VERD}}</style>
 <path id="ol" d="${OUTLINE}"/>
-<clipPath id="card"><path d="${inner}"/></clipPath>
+<clipPath id="cd"><path d="${inner}"/></clipPath>
 <clipPath id="scene"><rect x="14" y="54" width="272" height="152" rx="8"/></clipPath>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky0}"/><stop offset="1" stop-color="${c.sky1}"/></linearGradient>
 <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1">${frameStops}</linearGradient>
 <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a87414"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e0aa2e"/><stop offset=".8" stop-color="#fff3c4"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
 <linearGradient id="pz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f2c14e"/><stop offset="1" stop-color="${GOLD}"/></linearGradient>
 <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.light}"/><stop offset=".55" stop-color="${c.accent}"/><stop offset="1" stop-color="${shade(c.accent, 0, 0, -26)}"/></linearGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".45" stop-color="#b5bdc5"/><stop offset=".7" stop-color="#e9edf1"/><stop offset="1" stop-color="#7f8994"/></linearGradient>
 <radialGradient id="coin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8862b"/></radialGradient>
 <radialGradient id="bl"><stop offset="0" stop-color="${c.hi}" stop-opacity=".55"/><stop offset=".5" stop-color="${c.hi}" stop-opacity=".16"/><stop offset="1" stop-color="${c.hi}" stop-opacity="0"/></radialGradient>
 <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
@@ -603,14 +659,13 @@ export function ticketSVG(game) {
 <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbf6e6"/><path d="M2.5,.8L4.2,2.5L2.5,4.2L.8,2.5Z" fill="#e9dfc3"/></pattern>
 ${tier === 5 ? `<pattern id="hs" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">${fin.stops.slice(0, 6).map((col, i) => `<rect x="${i * 6}" width="6" height="36" fill="${col}"/>`).join('')}</pattern>` : ''}
 <clipPath id="ph"><rect x="0" y="190" width="300" height="${r1(236 - bigSize * .36 - 190)}"/></clipPath>
-<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${R.int(1, 99)}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .47  0 0 0 0 .5  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
 <ellipse id="g0" cx="150" cy="310" rx="136" ry="44" transform="rotate(7.5 150 310)"/>
 ${art}
 </defs>
 <use href="#ol" fill="url(#fr)"/><path d="${inner}" fill="url(#body)"/><path d="${inner}" fill="none" stroke="${VOID}" stroke-width=".8" opacity=".6"/>
 ${holo}
-<g clip-path="url(#card)"><rect x="6" y="6" width="288" height="46" fill="url(#hd)"/><rect x="6" y="51.5" width="288" height="1" fill="${GOLD}"/>
+<g clip-path="url(#cd)"><rect x="6" y="6" width="288" height="46" fill="url(#hd)"/><rect x="6" y="51.5" width="288" height="1" fill="${GOLD}"/>
 <g stroke="#4fbf98" stroke-width=".5" fill="none" opacity="${tier >= 4 ? .18 : .14}"><g id="g3"><g id="g2"><g id="g1"><ellipse cx="150" cy="310" rx="136" ry="44"/><use href="#g0"/></g><use href="#g1" transform="rotate(15 150 310)"/></g><use href="#g2" transform="rotate(30 150 310)"/></g><use href="#g3" transform="rotate(60 150 310)"/><use href="#g3" transform="rotate(120 150 310)"/></g></g>
 ${under}
 <g clip-path="url(#scene)">
@@ -629,25 +684,23 @@ ${frieze}${over}
 <path d="M24,203H${tx}L${tx + 6.5},225.5L${tx},248H24ZM276,203H${300 - tx}L${293.5 - tx},225.5L${300 - tx},248H276Z" fill="${toL(ribbonDark, 4)}" stroke="${ribbonEdge}" stroke-width="1.2"/>
 <path d="M20,244L26,248L26,244ZM280,244L274,248L274,244Z" fill="${VOID}"/>${tails}
 <rect x="20" y="198" width="260" height="46" fill="url(#rb)"/><path d="M20,199H280M20,243H280" stroke="${ribbonEdge}" stroke-width="2"/>
-<rect x="112" y="192" width="76" height="14" rx="3" fill="${VOID}" stroke="${GOLD}" stroke-width="1"/>
-<text x="151.5" y="202" text-anchor="middle" class="sb" font-size="8.5" letter-spacing="3" fill="${CLOUD}">TOP PRIZE</text>
+<rect x="112" y="190" width="76" height="14" rx="3" fill="${VOID}" stroke="${GOLD}" stroke-width="1"/>
+<text x="151.5" y="200" text-anchor="middle" class="sb" font-size="8.5" letter-spacing="3" fill="${CLOUD}">TOP PRIZE</text>
 <g ${pt}><text x="150" y="238.5" text-anchor="middle" fill="${VOID}" opacity=".6">${esc(big)}</text>
 <text x="150" y="236" text-anchor="middle" fill="url(#pz)" stroke="${VOID}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(big)}</text>
 <text x="150" y="236" text-anchor="middle" fill="none" stroke="#fff8dc" stroke-width=".5" opacity=".45" clip-path="url(#ph)">${esc(big)}</text></g>
 <path d="M14,256H286" stroke="#b8f0d8" stroke-width=".5" stroke-dasharray="3 3" opacity=".5"/>
 ${scratchPanel(R, cost, fin, Number(game.top) || 0)}
 ${footFrieze}
-<image x="16" y="15" width="50" height="30" href="data:image/png;base64,${MARK}"/>
-<text x="71" y="35.5" class="g" font-weight="700" font-size="16.5" letter-spacing="1" textLength="156" lengthAdjust="spacingAndGlyphs" fill="${VOID}" opacity=".85">SCRATCHTASTIC</text>
-<text x="70" y="34" class="g" font-weight="700" font-size="16.5" letter-spacing="1" textLength="156" lengthAdjust="spacingAndGlyphs" fill="url(#pz)">SCRATCHTASTIC</text>
-<text x="71" y="46" class="g" font-style="italic" font-size="10" letter-spacing=".8" fill="${TEAL}">by Harpstar</text>
-<text x="20" y="372" class="s" font-size="7" letter-spacing="2" fill="#b8f0d8" opacity=".7">GAME</text>
-<text x="20" y="384.5" class="v" font-size="12" fill="${CLOUD}">#${esc(id)}</text>
-${circuit}<path d="${star4(150, 378, 5, .28)}" fill="url(#pz)"/>
-<text x="280" y="384" text-anchor="end" class="s" font-size="7.5" fill="#b8f0d8" opacity=".8">Scratchtastic art · not a ticket</text>
+<image x="15" y="15" width="47" height="28" href="data:image/png;base64,${MARK}"/>
+<text x="66" y="33.4" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="${VOID}" opacity=".85">SCRATCHTASTIC</text>
+<text x="65" y="32" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="url(#pz)">SCRATCHTASTIC</text>
+<text x="66" y="45.5" class="g" font-style="italic" font-size="11" letter-spacing=".6" fill="${TEAL}">by Harpstar</text>
+<text x="20" y="384" class="s" fill="#b8f0d8"><tspan font-size="7" letter-spacing="2" opacity=".75">GAME </tspan><tspan class="v" font-size="11" fill="${CLOUD}">#${esc(id)}</tspan></text>
+<text x="280" y="384" text-anchor="end" class="s" font-size="9" fill="${CLOUD}" opacity=".9">Scratchtastic art · not a ticket</text>
 <use href="#ol" fill="none" stroke="${VOID}" stroke-width=".6" opacity=".5"/>
-<g transform="translate(262 34)"><path d="${burstPath(0, 0, 27, 23, 16)}" fill="url(#fr)" stroke="${VOID}" stroke-width="1"/><circle r="19" fill="${VOID}"/><circle r="19" fill="none" stroke="${GOLD}" stroke-width="1" stroke-dasharray="1.5 2"/>
-<text y="${pSize === 21 ? 7 : 6}" text-anchor="middle" class="n" font-size="${pSize}" fill="#fff3c4">${esc(priceText)}</text></g>
+<g transform="translate(265 31)"><path d="${burstPath(0, 0, 25, 21.5, 16)}" fill="url(#fr)" stroke="${VOID}" stroke-width="1"/><circle r="17.5" fill="${VOID}"/><circle r="17.5" fill="none" stroke="${fin.key === 'platinum' ? TEAL : GOLD}" stroke-width="1" stroke-dasharray="1.5 2"/>
+<text y="${pSize === 19 ? 6.6 : 5.2}" text-anchor="middle" class="n" font-size="${pSize}" fill="#fff3c4">${esc(priceText)}</text></g>
 ${tier === 5 ? crest() : ''}
 </svg>
 `;

@@ -140,3 +140,6 @@ html[data-state="vt"] :focus-visible { outline-color:#f0844b; }
   .state-tab b { font-size:.92rem; }
 }
 @media (prefers-reduced-motion:reduce) { .state-glider, .state-track.ready .state-glider { animation:none; transition:none; } }
+
+/* Washington cards carry their own price badge, so the gallery price tag would only cover it. */
+html[data-state="wa"] .gallery-price { display:none; }
