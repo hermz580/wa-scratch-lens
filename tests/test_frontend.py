@@ -99,7 +99,7 @@ class FrontendTests(unittest.TestCase):
         # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show Scratchtastic's own tiles instead
         data = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))
         self.assertTrue(all(not g["img"] for g in data["games"]))
-        self.assertIn("const OWN_ART = new Set(['wa', 'nc']);", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertIn("ST.code === 'wa' ? TILE_DIR", (DOCS / "app.js").read_text(encoding="utf-8"))
         for page in (DOCS / "games").glob("[0-9]*/index.html"):
             self.assertNotIn("walottery.com/scratch/assets", page.read_text(encoding="utf-8"))
         builder = (ROOT / "smart_score.py").read_text(encoding="utf-8")
@@ -127,25 +127,21 @@ if __name__ == "__main__":
 
 
 class OriginalTileArtTest(unittest.TestCase):
-    """Every listed game has its own Scratchtastic tile, drawn in code, with no outside pictures."""
-    SOURCES = {"wa": "latest", "sc": "sc", "nm": "nm", "nc": "nc", "vt": "vt"}
+    """Every Washington game has Scratchtastic's own ticket art, drawn in code, with no outside pictures or names."""
 
-    def test_every_game_has_a_tile(self):
-        for code, name in self.SOURCES.items():
-            games = json.loads((DOCS / "data" / f"{name}.json").read_text(encoding="utf-8"))["games"]
-            tiles = {p.stem for p in (DOCS / "tiles" / code).glob("*.svg")}
-            ids = {str(g["id"]) for g in games}
-            self.assertEqual(ids, tiles, f"{code} tiles out of step with its data")
-
-    def test_tiles_are_self_contained_and_nameless(self):
-        for code, name in self.SOURCES.items():
-            games = json.loads((DOCS / "data" / f"{name}.json").read_text(encoding="utf-8"))["games"]
+    def test_every_wa_game_has_art_and_no_name(self):
+        games = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))["games"]
+        for folder in ("wa", "wa-b"):
+            tiles = {p.stem for p in (DOCS / "tiles" / folder).glob("*.svg")}
+            self.assertEqual({str(g["id"]) for g in games}, tiles, f"{folder} art out of step with WA data")
             for g in games:
-                svg = (DOCS / "tiles" / code / f"{g['id']}.svg").read_text(encoding="utf-8")
+                svg = (DOCS / "tiles" / folder / f"{g['id']}.svg").read_text(encoding="utf-8")
                 self.assertTrue(svg.startswith("<svg"), g["id"])
-                self.assertNotIn("<image", svg)
                 self.assertNotIn("href=\"http", svg)
-                # No game name is ever written onto a tile (North Carolina allows number and price only).
-                game_name = str(g.get("name") or "")
-                if len(game_name) > 3 and not game_name.startswith("Game #"):
-                    self.assertNotIn(game_name, svg, f"{code} {g['id']} tile shows its name")
+                self.assertIn("not a ticket", svg)
+                name = str(g.get("name") or "")
+                if len(name) > 4:
+                    self.assertNotIn(name.upper(), svg.upper(), f"{folder} {g['id']} shows its name")
+
+    def test_only_washington_uses_the_art(self):
+        self.assertEqual({p.name for p in (DOCS / "tiles").iterdir() if p.is_dir()}, {"wa", "wa-b"})

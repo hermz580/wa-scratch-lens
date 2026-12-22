@@ -7,8 +7,3 @@ html[data-state="vt"] .ny-top.live b { color:#ffe3d1; }
 html[data-state="vt"] .ny-bar i { background:linear-gradient(90deg,#d9542b,#f0844b 60%,#f2c14e); }
 html[data-state="vt"] .ny-more { border-color:#f0844b66; color:#ffb48a; }
 html[data-state="vt"] .ny-controls .ny-sort { flex:0 1 200px; }
-
-/* Scratchtastic's own tile for each game (tiles/vt/, drawn by tiles/build.mjs) beside its row. */
-html[data-state="vt"] .ny-game summary { grid-template-columns:54px minmax(0,1fr); column-gap:14px; }
-html[data-state="vt"] .ny-game summary > :not(.vt-tile) { grid-column:2; }
-.vt-tile { grid-column:1; grid-row:1 / span 6; width:54px; height:72px; align-self:start; border-radius:6px; box-shadow:0 4px 12px #0008; }

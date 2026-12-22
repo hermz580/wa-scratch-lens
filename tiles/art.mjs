@@ -96,7 +96,11 @@ function finishFor(cost, pal) {
 // ---------------------------------------------------------------- theme words
 // Generic everyday ideas only: coins, gems, flames, snowflakes. A name only ever picks a theme;
 // it is never drawn.
-const THEMES = [
+//
+// LEGACY_THEMES and LEGACY_EMBLEMS are what the small square tiles (tileSVG) are drawn from for
+// every state. They are frozen so South Carolina, New Mexico, North Carolina and Vermont keep their
+// pictures exactly as they are. THEMES and EMBLEMS below are the Washington ticket art.
+const LEGACY_THEMES = [
   ['holiday', /holiday|santa|christmas|xmas|merry|jingle|elf|noel|sleigh|reindeer|gift|present|stocking|ornament|season|festive|winter wonder|ho ho/],
   ['snow', /snow|ice|frozen|frost|chill|cool|blizzard|polar|winter|arctic/],
   ['fire', /fire|hot|blaze|sizzl|burn|flame|inferno|heat|scorch|red hot|spicy|chili/],
@@ -123,14 +127,53 @@ const THEMES = [
   ['cash', /cash|money|dollar|buck|payout|pay|rich|riches|\$|bill|stack|green|bank|wealth|profit|instant/],
   ['dice', /dice|roll|craps|casino|vegas/],
 ];
+// Washington ticket themes. Order matters: the first match wins. A few names are steered on
+// purpose so the picture stays generic (a team name becomes a constellation, a vehicle prize
+// becomes keys and cash, a cartoon name becomes plain letter tiles).
+const THEMES = [
+  ['constellation', /seahawk/],
+  ['treasury', /million fortune|treasury/],
+  ['summit', /millionaire|summit|peak|mountain|alpine/],
+  ['campfire', /s'?more|campfire|camp fire|bonfire|marshmallow/],
+  ['forest', /sasquatch|bigfoot|forest|timber|evergreen|woods/],
+  ['cloche', /chicken dinner|dinner|feast|banquet/],
+  ['keys', /\bkeys?\b/],
+  ['comet', /streak|comet/],
+  ['party', /^\s*20\d\d\s*$|celebrat|party|fiesta|confetti|birthday|anniversar|250th|cheers|new year/],
+  ['holiday', /holiday|santa|christmas|xmas|merry|jingle|elf|noel|sleigh|reindeer|gift|present|stocking|ornament|season|festive|winter wonder|ho ho|mistle|elephant|countdown|wishes|sweater/],
+  ['snow', /snow|ice|frozen|frost|chill|cool|blizzard|polar|winter|arctic/],
+  ['fire', /fire|hot|blaze|sizzl|burn|flame|inferno|heat|scorch|red hot|spicy|chili/],
+  ['bolt', /frenzy|blitz|bolt|electric|thunder|storm|power|blast|boom|dynamite|wild|rush|surge|zap|turbo/],
+  ['potion', /potion|magic|spell|wizard|witch|brew|elixir/],
+  ['gem', /diamond|gem|jewel|emerald|ruby|sapphire|crystal|platinum|dazzl|sparkl|bling|pearl/],
+  ['seven', /\b7s?\b|seven|777/],
+  ['word', /crossword|cashword|word|letter|scrabble|cube/],
+  ['bag', /moneybag|money bag|\bbags?\b|sack|stash|monster/],
+  ['multi', /multiplier|\bx\s?\d+|\d+\s?x\b|times|doubler|double|triple|tic tac|extra play|\bx\b/],
+  ['bingo', /bingo|slingo|keno|loteria|pixel/],
+  ['cards', /poker|card|blackjack|21\b|ace|deck|hand/],
+  ['clover', /lucky|luck|clover|shamrock|irish|fortune|charm|horseshoe|for the green|for life/],
+  ['vault', /heist|vault|safe|bank|robber|locker/],
+  ['chest', /treasure|chest|pirate|booty|loot|doubloon/],
+  ['crown', /king|queen|royal|crown|regal|supreme|majest|emperor|prince|throne/],
+  ['shield', /america|usa|liberty|freedom|eagle|patriot|red white|independence/],
+  ['star', /star|galaxy|cosmic|space|rocket|astro|lunar|moon|planet|orbit|meteor/],
+  ['wheel', /wheel|spin|show|game show|price is|carnival|arcade/],
+  ['heart', /heart|love|valentine|sweet|cupid|romance/],
+  ['fruit', /cherry|cherries|fruit|lemon|berry|peach|melon|grape/],
+  ['bars', /gold|golden|nugget|bullion|ingot/],
+  ['trophy', /million|jackpot|mega|max|extreme|xtreme|huge|giant|ultimate|grand|big|champion|winner/],
+  ['cash', /cash|money|dollar|buck|payout|pay|rich|riches|\$|bill|stack|green|bank|wealth|profit|instant/],
+  ['dice', /dice|roll|craps|casino|vegas/],
+];
 const GENERIC = ['coins', 'cash', 'gem', 'star', 'crown', 'trophy', 'clover', 'bars', 'rosette', 'compass', 'prism', 'constellation', 'bolt', 'vault', 'party'];
 const ABSTRACT = ['rosette', 'compass', 'prism', 'constellation'];
 
-export function themeFor({ state, name, cost, top }, rand) {
+function pickTheme(themes, { state, name, cost, top }, rand) {
   // North Carolina's games are listed by number and price only, so the name is never read there.
   if (state !== 'nc') {
     const text = String(name || '').toLowerCase();
-    for (const [key, pattern] of THEMES) if (pattern.test(text)) return key;
+    for (const [key, pattern] of themes) if (pattern.test(text)) return key;
   }
   // No theme word: pick from generic ideas, nudged by the price and the top prize.
   if ((top || 0) >= 1e6 && rand() < .45) return rand.pick(['trophy', 'crown', 'vault', 'bars']);
@@ -138,6 +181,10 @@ export function themeFor({ state, name, cost, top }, rand) {
   if (cost <= 2 && rand() < .35) return rand.pick(['clover', 'coins', 'star']);
   return rand() < .4 ? rand.pick(ABSTRACT) : rand.pick(GENERIC);
 }
+// Washington ticket art.
+export function themeFor(game, rand) { return pickTheme(THEMES, game, rand); }
+// The square tiles every state uses (kept as they were).
+function legacyThemeFor(game, rand) { return pickTheme(LEGACY_THEMES, game, rand); }
 
 // ---------------------------------------------------------------- shape helpers
 function starPath(cx, cy, outer, inner, points = 5, rot = -90) {
@@ -155,7 +202,7 @@ const SANS = "'Trebuchet MS',Verdana,Arial,sans-serif";
 
 // ---------------------------------------------------------------- emblems
 // Each draws around (0,0) inside roughly a 150px square. `c` holds the paint for this tile.
-const EMBLEMS = {
+const LEGACY_EMBLEMS = {
   coins(c, R) {
     const coin = (x, y, r, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">
 <ellipse cx="0" cy="${r1(r * .12)}" rx="${r}" ry="${r}" fill="${c.dark}"/>
@@ -356,6 +403,14 @@ ${[-30, 0, 30].map(x => `<path d="${starPath(x, 7, 6, 2.5)}" fill="#fff"/>`).joi
     const die = (x, y, rot, n) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-30" y="-30" width="60" height="60" rx="11" fill="#fbf7ec" stroke="${c.dark}" stroke-width="2"/>${pips[n].map(([px, py]) => `<circle cx="${px * 15}" cy="${py * 15}" r="5.5" fill="${c.dark}"/>`).join('')}</g>`;
     return die(-26, 12, -16, R.int(1, 6)) + die(30, -12, 14, R.int(1, 6));
   },
+  potion(c, R) {
+    const bubbles = Array.from({ length: 6 }, () => `<circle cx="${r1(R.range(-22, 22))}" cy="${r1(R.range(-4, 40))}" r="${r1(R.range(2, 6))}" fill="#fff" opacity=".55"/>`).join('');
+    return `<g filter="url(#glow)"><circle cy="22" r="46" fill="${c.glow}" opacity=".45"/></g>
+<path d="M-14,-58 L14,-58 L14,-24 C44,-12 56,16 48,40 C40,62 20,70 0,70 C-20,70 -40,62 -48,40 C-56,16 -44,-12 -14,-24 Z" fill="#ffffff" opacity=".18" stroke="url(#mt)" stroke-width="3"/>
+<path d="M-46,24 C-30,14 30,34 46,20 C48,44 32,66 0,66 C-32,66 -48,48 -46,24 Z" fill="url(#em)"/>${bubbles}
+<rect x="-18" y="-70" width="36" height="14" rx="4" fill="url(#mt)"/><path d="M-30,-4 C-40,10 -42,30 -34,44" fill="none" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+<path d="${starPath(36, -44, 9, 3, 4)}" fill="#fff"/><path d="${starPath(-40, -34, 6, 2, 4)}" fill="#fff" opacity=".8"/>`;
+  },
   rosette(c, R) {
     const petals = R.pick([8, 10, 12, 16]);
     let out = '';
@@ -385,6 +440,570 @@ ${tris}${spokes}<polygon points="${inner}" fill="url(#mt)" opacity=".9"/>`;
     return `<circle r="70" fill="${c.dark}" opacity=".5"/><circle r="70" fill="none" stroke="url(#mt)" stroke-width="2"/>${lines}${stars}`;
   },
 };
+
+// ---------------------------------------------------------------- Washington ticket emblems
+// Richer, layered heroes for the ticket art: each object gets a soft dark outline, a thin warm
+// rim light along its top-left edge and inner detail, so it still reads as a clear silhouette at
+// 150px. Symbols are drawn as shapes, never as font glyphs. Anything a game's name asks for
+// (a numeral on a gem, a multiplier badge) is drawn from the name's words; the name itself never is.
+const RIM = '#fff6d0', INK = '#040407';
+const kid = s => 'k' + hash(s).toString(36);
+const C = (x, y, r) => `M${r1(x - r)},${r1(y)}a${r1(r)},${r1(r)} 0 1 0 ${r1(2 * r)},0a${r1(r)},${r1(r)} 0 1 0 ${r1(-2 * r)},0Z`;
+const E = (x, y, rx, ry) => `M${r1(x - rx)},${r1(y)}a${r1(rx)},${r1(ry)} 0 1 0 ${r1(2 * rx)},0a${r1(rx)},${r1(ry)} 0 1 0 ${r1(-2 * rx)},0Z`;
+const RR = (x, y, w, h, r) => `M${r1(x + r)},${r1(y)}h${r1(w - 2 * r)}a${r},${r} 0 0 1 ${r},${r}v${r1(h - 2 * r)}a${r},${r} 0 0 1 ${-r},${r}h${r1(2 * r - w)}a${r},${r} 0 0 1 ${-r},${-r}v${r1(2 * r - h)}a${r},${r} 0 0 1 ${r},${-r}Z`;
+const P = pts => 'M' + pts.map(([x, y]) => `${r1(x)},${r1(y)}`).join('L') + 'Z';
+// soft dark outline, the fill, and the rim light on the top-left edge
+function lit(d, fill, o = 4, rim = 1.6) {
+  const id = kid(d);
+  return (o ? `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="${o}" stroke-linejoin="round"/>` : '') + `<path d="${d}" fill="${fill}"/>` +
+    (rim ? `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" transform="translate(${rim} ${rim})" fill="none" stroke="${RIM}" stroke-width="1.5" opacity=".9"/></g>` : '');
+}
+// a cheap rim light for a rounded rectangle: just its left and top edges
+const rimRect = (x, y, w, h, r) => `<path d="M${r1(x + 1)},${r1(y + h - r)} V${r1(y + r)} Q${r1(x + 1)},${r1(y + 1)} ${r1(x + r)},${r1(y + 1)} H${r1(x + w - r)}" fill="none" stroke="${RIM}" stroke-width="1.2" opacity=".85"/>`;
+// rim light along a circle's top-left quarter
+const rimArc = r => { const [x1, y1] = polar(r - 1, 165), [x2, y2] = polar(r - 1, 285); return `<path d="M${x1},${y1} A${r1(r - 1)},${r1(r - 1)} 0 0 1 ${x2},${y2}" fill="none" stroke="${RIM}" stroke-width="1.5" opacity=".9"/>`; };
+const glint = (x, y, s, o = 1) => `<path d="${starPath(r1(x), r1(y), s, r1(s * .24), 4)}" fill="#fff" opacity="${o}"/>`;
+// a soft light behind something: a radial fade, so it looks right even where blur filters are ignored
+const bloom = (x, y, r, col, o = .5) => { const id = 'bl' + kid(col + o); return `<radialGradient id="${id}"><stop offset="0" stop-color="${col}" stop-opacity="${o}"/><stop offset=".45" stop-color="${col}" stop-opacity="${r1(o * .55)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="${r1(r * 1.35)}" fill="url(#${id})"/>`; };
+function crossPts(s, t, rot) {
+  const p = [[t, -s], [t, -t], [s, -t], [s, t], [t, t], [t, s], [-t, s], [-t, t], [-s, t], [-s, -t], [-t, -t], [-t, -s]];
+  const a = rot * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  return p.map(([x, y]) => [x * ca - y * sa, x * sa + y * ca]);
+}
+const timesD = (x, y, s) => P(crossPts(s, s * .26, 45).map(([a, b]) => [a + x, b + y]));
+const plusD = (x, y, s) => P(crossPts(s, s * .3, 0).map(([a, b]) => [a + x, b + y]));
+// how many times a multiplier game multiplies, from its name's words
+function multOf(g) {
+  const name = String(g.name || '');
+  if (g.state === 'nc') return '';
+  const m = name.match(/(?:x\s?(\d+))|(?:(\d+)\s?(?:x|times)\b)/i);
+  return m ? (m[1] || m[2]) : /tripler|triple|trio/i.test(name) ? '3' : /doubler|double/i.test(name) ? '2' : '';
+}
+// a gold coin seen face on, with its edge showing
+function coin(x, y, r, mark = 'star') {
+  const t = r1(r * .15);
+  const face = mark === '$' ? `<text y="${r1(r * .36)}" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="${r1(r * 1.05)}" fill="#a8761c">$</text>`
+    : `<path d="${starPath(0, 0, r * .52, r * .16, 4)}" fill="#a8761c"/><path d="${starPath(-.6, -.6, r * .46, r * .13, 4)}" fill="#ffe9a0" opacity=".6"/>`;
+  return `<g transform="translate(${r1(x)} ${r1(y)})"><path d="${C(t, t * .5, r)}" fill="#8a5a12" stroke="${INK}" stroke-opacity=".55" stroke-width="3"/><circle r="${r}" fill="url(#coin)"/>${rimArc(r)}` +
+    `<circle r="${r1(r * .8)}" fill="none" stroke="#b07d1e" stroke-width="${r1(Math.max(.8, r * .07))}"/>${face}</g>`;
+}
+// a stack of coins seen from the side
+function stack(x, y, n, rx) {
+  const ry = r1(rx * .34), h = 5.5, top = r1(-(n - 1) * h);
+  let s = `<path d="M${-rx},${top} a${rx},${ry} 0 0 1 ${2 * rx},0 V${h} a${rx},${ry} 0 0 1 ${-2 * rx},0 Z" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="4"/>`;
+  for (let i = 0; i < n; i++) {
+    const yy = r1(-i * h);
+    s += `<path d="M${-rx},${yy} v${h} a${rx},${ry} 0 0 0 ${2 * rx},0 v${-h} Z" fill="${i % 2 ? '#c9952e' : '#b8862b'}"/><path d="M${-rx},${r1(yy + h * .55)} a${rx},${ry} 0 0 0 ${2 * rx},0" fill="none" stroke="#ffe08a" stroke-width=".7" opacity=".6"/>`;
+  }
+  return `<g transform="translate(${x} ${y})">${s}${lit(E(0, top, rx, ry), 'url(#coin)', 0, 1)}<ellipse cy="${top}" rx="${r1(rx * .62)}" ry="${r1(ry * .6)}" fill="none" stroke="#b07d1e" stroke-width=".9"/></g>`;
+}
+// a flat banknote (original design: guilloche ring, four-point star, no portrait, no country)
+function note(w, h, fill = '#3f9a6a', ink = '#d9f5e4') {
+  const x = -w / 2, y = -h / 2;
+  return `${lit(RR(x, y, w, h, 4), fill, 3, 0)}${rimRect(x, y, w, h, 4)}<rect x="${r1(x + 5)}" y="${r1(y + 5)}" width="${w - 10}" height="${h - 10}" rx="3" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="3 1.6" opacity=".7"/>` +
+    `<circle r="${r1(h * .3)}" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".85"/><circle r="${r1(h * .22)}" fill="${INK}" opacity=".18"/>` +
+    `<path d="${starPath(0, 0, h * .2, h * .07, 4)}" fill="${ink}"/><circle cx="${r1(x + h * .4)}" cy="0" r="${r1(h * .12)}" fill="none" stroke="${ink}" opacity=".6"/><circle cx="${r1(-x - h * .4)}" cy="0" r="${r1(h * .12)}" fill="none" stroke="${ink}" opacity=".6"/>`;
+}
+// card-suit shapes, drawn (never typed)
+const SUIT = {
+  heart: (x, y, s) => `M${r1(x)},${r1(y + s)} C${r1(x - s * 1.6)},${r1(y)} ${r1(x - s * .9)},${r1(y - s * 1.3)} ${r1(x)},${r1(y - s * .45)} C${r1(x + s * .9)},${r1(y - s * 1.3)} ${r1(x + s * 1.6)},${r1(y)} ${r1(x)},${r1(y + s)}Z`,
+  diamond: (x, y, s) => P([[x, y - s * 1.15], [x + s * .8, y], [x, y + s * 1.15], [x - s * .8, y]]),
+  spade: (x, y, s) => `M${r1(x)},${r1(y - s)} C${r1(x + s * 1.6)},${r1(y)} ${r1(x + s * .9)},${r1(y + s * 1.2)} ${r1(x + s * .1)},${r1(y + s * .5)} L${r1(x + s * .4)},${r1(y + s * 1.1)} L${r1(x - s * .4)},${r1(y + s * 1.1)} L${r1(x - s * .1)},${r1(y + s * .5)} C${r1(x - s * .9)},${r1(y + s * 1.2)} ${r1(x - s * 1.6)},${r1(y)} ${r1(x)},${r1(y - s)}Z`,
+  club: (x, y, s) => `${C(x, y - s * .5, s * .48)}${C(x - s * .55, y + s * .18, s * .48)}${C(x + s * .55, y + s * .18, s * .48)}M${r1(x - s * .14)},${r1(y)} L${r1(x - s * .4)},${r1(y + s * 1.1)} L${r1(x + s * .4)},${r1(y + s * 1.1)} L${r1(x + s * .14)},${r1(y)}Z`,
+};
+const flame = (k = 1, cols = ['#ff5a1f', '#ff9a2b', '#ffd24a', '#fff6c8']) => {
+  const layers = [
+    'M0,60 C-50,58 -58,10 -30,-20 C-30,2 -18,8 -12,4 C-26,-28 -6,-58 12,-72 C8,-40 42,-28 46,8 C52,42 30,60 0,60Z',
+    'M0,58 C-34,56 -38,22 -18,2 C-15,16 -6,20 0,16 C-8,-6 6,-30 18,-40 C18,-18 36,-4 34,22 C32,44 20,58 0,58Z',
+    'M2,57 C-18,54 -20,34 -8,22 C-4,32 4,34 9,28 C7,16 13,7 20,2 C25,18 28,30 24,42 C20,52 12,57 2,57Z',
+    'M3,56 C-6,54 -8,44 -2,38 C1,43 5,44 8,40 C9,46 12,50 9,53 C7,55 5,56 3,56Z',
+  ];
+  return `<g transform="scale(${k})">${lit(layers[0], cols[0], 4)}${layers.slice(1).map((d, i) => `<path d="${d}" fill="${cols[i + 1]}"/>`).join('')}</g>`;
+};
+// the Harpstar four-point star as a small gold shape
+const hstar = (x, y, s, fill = 'url(#mt)') => lit(starPath(x, y, s, s * .3, 4), fill, 2.5, s >= 10 ? 1 : 0);
+
+const WA_EMBLEMS = {
+  coins(c, R) {
+    return `${bloom(0, 4, 50, '#ffd34d', .35)}${stack(-46, 34, 7, 22)}${stack(48, 38, 4, 20)}${stack(-14, 46, 3, 18)}
+${coin(6, -4, 44)}<path d="M-22,-34 A40,40 0 0 1 20,-42" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+${glint(36, -42, 9)}${glint(-40, -30, 6, .8)}`;
+  },
+  cash(c, R, g) {
+    // a banded brick of bills, seen from above at an angle
+    const M = (x, y) => [r1(.74 * x + .62 * y), r1(-.26 * x + .42 * y - 14)];
+    const H = 26, mx = `matrix(.74 -.26 .62 .42 0 -14)`;
+    const p1 = M(-50, -24), p2 = M(50, -24), p3 = M(50, 24), p4 = M(-50, 24);
+    const dn = ([x, y]) => [x, y + H];
+    const left = P([p1, p4, dn(p4), dn(p1)]), right = P([p4, p3, dn(p3), dn(p4)]);
+    let edges = '';
+    for (let i = 3; i < H; i += 3) edges += `<path d="M${p1[0]},${p1[1] + i} L${p4[0]},${p4[1] + i} L${p3[0]},${p3[1] + i}" fill="none" stroke="#2f6e4c" stroke-width=".8" opacity=".55"/>`;
+    const b1 = M(-9, 24), b2 = M(9, 24);
+    const band = `<path d="${P([b1, b2, dn(b2), dn(b1)])}" fill="url(#mt)"/><g transform="${mx}"><rect x="-9" y="-24" width="18" height="48" fill="url(#mt)"/><rect x="-9" y="-24" width="18" height="48" fill="none" stroke="#7a5410" stroke-width="1"/></g>`;
+    const fan = [-26, -10, 8].map((rot, i) => `<g transform="translate(${-14 + i * 16} ${-34 + i * 3}) rotate(${rot + R.range(-3, 3)})">${note(84, 40, i === 1 ? '#4aab78' : '#3a8f62')}</g>`).join('');
+    return `${bloom(0, -6, 60, '#ffd34d', .3)}${fan}
+<path d="${P([p1, p2, p3, dn(p3), dn(p4), dn(p1)])}" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="4" stroke-linejoin="round"/>
+<path d="${left}" fill="#e3f1e2"/><path d="${right}" fill="#cfe6d2"/>${edges}
+${lit(P([p1, p2, p3, p4]), '#46a674', 0)}<g transform="${mx}"><rect x="-44" y="-19" width="88" height="38" rx="2" fill="none" stroke="#d9f5e4" stroke-width="1.2" stroke-dasharray="3 1.6" opacity=".75"/><circle r="11" fill="none" stroke="#d9f5e4" stroke-width="1.4"/><path d="${starPath(0, 0, 8, 2.6, 4)}" fill="#d9f5e4"/></g>
+${band}${coin(-54, 44, 13)}${coin(58, 40, 11)}${glint(50, -40, 8)}`;
+  },
+  bag(c, R, g) {
+    const name = String(g.name || '').toLowerCase();
+    const sack = 'M-20,-36 C-70,-8 -66,58 0,58 C66,58 70,-8 20,-36 Z';
+    const neck = 'M-20,-36 C-32,-52 -24,-62 -8,-54 C-2,-64 8,-64 12,-54 C26,-62 34,-50 20,-36 Z';
+    let face = `<g transform="translate(0 16)"><circle r="23" fill="#7a5410" opacity=".35"/><circle r="21" fill="none" stroke="url(#mt)" stroke-width="2.5"/><text y="12" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="34" fill="url(#mt)" stroke="${INK}" stroke-width="1" stroke-opacity=".6">$</text></g>`;
+    if (/monster/.test(name)) {
+      // friendly googly eyes and a grin, no creature
+      const eye = (x, y, r, px, py) => `<circle cx="${x}" cy="${y}" r="${r + 2}" fill="${INK}" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf4"/><circle cx="${x + px}" cy="${y + py}" r="${r1(r * .46)}" fill="#141418"/><circle cx="${x + px - 2}" cy="${y + py - 2}" r="${r1(r * .14)}" fill="#fff"/>`;
+      face = `${eye(-16, 0, 13, 3, 4)}${eye(17, -4, 11, -2, 5)}<path d="M-22,24 C-10,40 14,40 26,22" fill="#5a1a2a" stroke="${INK}" stroke-width="2" stroke-opacity=".6"/><path d="M-6,31 L-3,37 L1,32 M8,32 L11,37 L14,30" fill="#fff" opacity=".9"/>`;
+    }
+    const badge = /multipl/.test(name) ? `<g transform="translate(44 -30) rotate(12)">${lit(burstPath(0, 0, 25, 20, 14), 'url(#mt)', 3)}<circle r="16" fill="${INK}"/><path d="${timesD(0, 0, 11)}" fill="#fff3c4"/></g>` : '';
+    return `${bloom(0, 10, 56, '#ffd34d', .3)}${lit(sack, 'url(#em)', 4)}
+<path d="M-38,-6 C-50,14 -48,38 -34,50" fill="none" stroke="#fff" stroke-width="4" opacity=".3" stroke-linecap="round"/>
+<path d="M30,-14 C40,6 42,26 36,44 M-4,40 C6,46 18,46 28,40" fill="none" stroke="${INK}" stroke-width="2" opacity=".25" stroke-linecap="round"/>
+${lit(neck, 'url(#em)', 3)}${lit(RR(-25, -41, 50, 9, 4), 'url(#mt)', 3, 1)}<path d="M18,-38 C30,-34 34,-24 30,-16" fill="none" stroke="url(#mt)" stroke-width="3" stroke-linecap="round"/>
+${face}${badge}${coin(-50, 50, 12)}${coin(48, 54, 10)}${glint(-46, -40, 8)}`;
+  },
+  bars(c) {
+    const bar = (x, y) => `<g transform="translate(${x} ${y})">${lit('M-30,10 L-22,-10 L22,-10 L30,10 Z', 'url(#mt)', 3.5, 0)}<path d="M-29,9 L-21.5,-9 H21" fill="none" stroke="${RIM}" stroke-width="1.3"/><path d="M-22,-10 L22,-10 L18,-4 L-18,-4 Z" fill="#fff" opacity=".4"/><path d="M-30,10 L30,10 L27,4 L-27,4Z" fill="#7a5410" opacity=".35"/><path d="${starPath(0, 2, 4, 1.3, 4)}" fill="#7a5410" opacity=".6"/></g>`;
+    return bloom(0, 10, 56, '#ffd34d', .35) + bar(-31, 40) + bar(31, 40) + bar(0, 20) + bar(-31, 4) + bar(31, 4) + bar(0, -16) + bar(-15.5, -36) + bar(15.5, -36) + glint(40, -44, 10) + glint(-46, -24, 7);
+  },
+  gem(c, R, g) {
+    const name = String(g.name || '').toLowerCase();
+    const num = (name.match(/\b([0-9])s\b/) || [])[1] || '';
+    const pal = /emerald/.test(name) ? ['#c8ffe0', '#1fbf74', '#0b5a35'] : /ruby/.test(name) ? ['#ffd0d8', '#e0284a', '#6a0a1c'] : /diamond/.test(name) ? ['#ffffff', '#bfe8ff', '#5a8ab8'] : null;
+    const gid = pal ? `gem-${pal[1].slice(1)}` : '';
+    const fill = pal ? `url(#${gid})` : 'url(#em)';
+    const defs = pal ? `<linearGradient id="${gid}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset=".5" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient>` : '';
+    const out = 'M-64,-16 L-38,-46 L38,-46 L64,-16 L0,60 Z';
+    const facets = `<path d="M-38,-46 L-22,-16 L-64,-16Z M0,-46 L22,-16 L-22,-16Z M38,-46 L64,-16 L22,-16Z" fill="#fff" opacity=".28"/>
+<path d="M-22,-16 L0,-46 L22,-16Z" fill="#fff" opacity=".12"/><path d="M-64,-16 L-22,-16 L0,60Z" fill="#fff" opacity=".2"/><path d="M22,-16 L64,-16 L0,60Z" fill="${INK}" opacity=".32"/><path d="M-22,-16 L22,-16 L0,60Z" fill="${INK}" opacity=".1"/>
+<path d="M-64,-16 L64,-16 M-38,-46 L-22,-16 L0,-46 L22,-16 L38,-46 M-22,-16 L0,60 L22,-16 M-64,-16 L0,60 L64,-16" fill="none" stroke="#fff" stroke-width="1" opacity=".55"/>`;
+    const n = num ? `<text x="1.5" y="27" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="40" fill="${INK}" opacity=".45">${num}</text><text y="25" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="40" fill="url(#mt)" stroke="#fff6d0" stroke-width=".8">${num}</text>` : '';
+    return `${defs}${bloom(0, 0, 60, pal ? pal[1] : c.glow, .5)}${lit(out, fill, 4)}${facets}${n}
+${glint(50, -50, 13)}${glint(-56, 30, 8, .85)}${glint(-20, -36, 5, .9)}<path d="M-58,-18 L-38,-42" stroke="#fff" stroke-width="2.5" opacity=".7" stroke-linecap="round"/>`;
+  },
+  seven(c) {
+    const s7 = 'M-38,-52 L42,-52 L42,-34 L6,54 L-20,54 L16,-32 L-38,-32 Z';
+    return `${lit(burstPath(0, 0, 74, 56, 16), 'url(#em)', 3)}<path d="${burstPath(0, 0, 62, 52, 16)}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".45"/>
+<circle r="50" fill="${INK}" opacity=".35"/>
+<path d="${s7}" transform="translate(4 5)" fill="${INK}" opacity=".55"/>${lit(s7, 'url(#mt)', 4)}
+<path d="M-32,-46 L36,-46 L36,-38 L-32,-38 Z" fill="#fff" opacity=".35"/><path d="M36,-34 L2,48 L-14,48 L20,-34Z" fill="#7a5410" opacity=".25"/>
+${glint(-50, -46, 11)}${glint(52, 40, 8, .85)}${glint(30, -60, 6, .8)}`;
+  },
+  multi(c, R, g) {
+    const name = String(g.name || '').toLowerCase();
+    const n = multOf(g), plus = /extra play|plus/.test(name);
+    const disc = (k, x = 0, y = 0) => {
+      const mark = plus ? `<path d="${plusD(0, 0, 30)}" fill="#fff3c4" stroke="${INK}" stroke-width="1.5" stroke-opacity=".5"/>`
+        : n ? `<path d="${timesD(n.length > 1 ? -24 : -17, 0, 13)}" fill="#fff3c4"/><text x="${n.length > 1 ? 12 : 13}" y="${n.length > 1 ? 13 : 19}" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="${n.length > 1 ? 36 : 52}" fill="#fff3c4" stroke="${INK}" stroke-width="1" stroke-opacity=".5">${n}</text>`
+          : `<path d="${timesD(0, 0, 28)}" fill="#fff3c4"/>`;
+      return `<g transform="translate(${x} ${y}) scale(${k})">${lit(burstPath(0, 0, 70, 54, 16), 'url(#mt)', 4)}<path d="${burstPath(0, 0, 60, 52, 16)}" fill="url(#em)"/>
+${lit(C(0, 0, 44), INK, 0)}<circle r="44" fill="none" stroke="url(#mt)" stroke-width="4"/><circle r="37" fill="none" stroke="#fff6d0" stroke-width="1" stroke-dasharray="1.5 3.5" opacity=".7"/>${mark}</g>`;
+    };
+    if (/tic tac/.test(name)) {
+      // a 3x3 board of drawn X and O marks with the multiplier disc over its corner
+      let marks = '';
+      const seq = 'XOXOXXOXO';
+      for (let i = 0; i < 9; i++) {
+        const x = -40 + (i % 3) * 30, y = -34 + Math.floor(i / 3) * 30;
+        marks += seq[i] === 'X' ? `<path d="${timesD(x, y, 10)}" fill="#fff3c4"/>` : `<circle cx="${x}" cy="${y}" r="8.5" fill="none" stroke="url(#mt)" stroke-width="4"/>`;
+      }
+      return `<g transform="rotate(-8)">${lit(RR(-62, -56, 104, 104, 8), c.dark, 4)}<path d="M-25,-50 V42 M5,-50 V42 M-56,-19 H36 M-56,11 H36" stroke="url(#em)" stroke-width="3" stroke-linecap="round"/>${marks}
+<path d="M-50,-34 L30,26" stroke="#ffd34d" stroke-width="3" opacity=".8" stroke-linecap="round"/></g>${disc(.56, 42, 30)}${glint(-56, -52, 8)}`;
+    }
+    const clover = /lucky/.test(name) ? `<g transform="translate(-50 40) rotate(-20) scale(.42)">${WA_EMBLEMS.clover(c, R, { name: '' })}</g>` : '';
+    return disc(1) + clover + glint(-52, -48, 10) + glint(56, 44, 7, .85);
+  },
+  word(c, R, g) {
+    const name = String(g.name || '').toLowerCase();
+    const letters = 'SCRATCHTASTICWINLUCKYGOLDSTAR';
+    const rainbow = ['#ff5a5a', '#ffa64d', '#ffd84d', '#5fd07a', '#4fb4ff', '#9a7aff', '#1AB8A0'];
+    const tile = (x, y, w, col, ch) => `<g transform="translate(${r1(x)} ${r1(y)})"><rect x="0" y="2.5" width="${w}" height="${w}" rx="3" fill="${INK}" opacity=".45"/><rect width="${w}" height="${w}" rx="3" fill="${col}"/>${rimRect(0, 0, w, w, 3)}<rect x="1.5" y="${r1(w - 3)}" width="${w - 3}" height="2" rx="1" fill="${INK}" opacity=".18"/>` +
+      `<text x="${r1(w / 2)}" y="${r1(w * .72)}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${r1(w * .58)}" fill="${INK}">${ch}</text></g>`;
+    if (/cube/.test(name)) {
+      // an isometric cube whose three faces are letter tiles
+      const face = (m, tint) => { let t = ''; for (let i = 0; i < 9; i++) t += tile((i % 3) * 22, Math.floor(i / 3) * 22, 20, i % 4 === 0 ? 'url(#mt)' : tint, letters[R.int(0, letters.length - 1)]); return `<g transform="${m}">${t}</g>`; };
+      return `${bloom(0, 0, 60, c.glow, .4)}<path d="M0,-66 L57,-33 L57,33 L0,66 L-57,33 L-57,-33Z" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="5" stroke-linejoin="round"/>
+${face('matrix(.866 .5 -.866 .5 0 -66)', '#f3ead2')}${face('matrix(.866 .5 0 1 -57 -33)', '#d9ccaa')}${face('matrix(.866 -.5 0 1 0 0)', '#bfae86')}${glint(52, -54, 10)}`;
+    }
+    let cells = '';
+    const crab = /crab/.test(name), stellar = /stellar|star/.test(name), block = /color|colour|block/.test(name);
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) {
+      if (R() < .18) continue;
+      const hit = R() < .28;
+      const fill = block ? rainbow[(row * 4 + col + R.int(0, 6)) % rainbow.length] : hit ? 'url(#mt)' : (stellar ? '#e9e4ff' : '#f3ead2');
+      cells += tile(-58 + col * 29.5, -60 + row * 29.5, 26, fill, letters[R.int(0, letters.length - 1)]);
+    }
+    let back = '';
+    if (stellar) for (let i = 0; i < 9; i++) back += glint(R.range(-74, 74), R.range(-66, 66), R.range(3, 8), R.range(.5, 1));
+    let front = '';
+    if (crab) {
+      // an original little crab peeking over the bottom edge
+      const claw = s => `<g transform="scale(${s} 1)"><path d="M30,44 C44,30 48,16 42,6" fill="none" stroke="#c2401f" stroke-width="6" stroke-linecap="round"/>${lit('M36,8 C30,-6 44,-18 56,-10 C50,-6 48,0 52,4 C58,2 62,-2 62,-8 C70,4 60,18 46,16 C40,16 36,12 36,8Z', '#ff6a3a', 3, 1)}</g>`;
+      front = `<g transform="translate(0 52)">${claw(1)}${claw(-1)}${lit('M-34,30 C-34,6 34,6 34,30 Z', '#ff6a3a', 4)}<path d="M-26,26 C-16,18 16,18 26,26" fill="none" stroke="#c2401f" stroke-width="2"/>
+<path d="M-10,12 L-12,-2 M10,12 L12,-2" stroke="#c2401f" stroke-width="3"/><circle cx="-12" cy="-4" r="6" fill="#fff"/><circle cx="12" cy="-4" r="6" fill="#fff"/><circle cx="-11" cy="-3" r="3" fill="#141418"/><circle cx="13" cy="-3" r="3" fill="#141418"/><path d="M-6,20 C-2,24 2,24 6,20" fill="none" stroke="#7a1a0a" stroke-width="1.6" stroke-linecap="round"/></g>`;
+    }
+    return `${back}<g transform="rotate(${r1(R.range(-6, 6))})">${lit(RR(-66, -68, 132, 132, 9), c.dark, 4)}<rect x="-61" y="-63" width="122" height="122" rx="6" fill="none" stroke="url(#mt)" stroke-width="1.5" opacity=".8"/>${cells}</g>${front}${glint(60, -62, 9)}`;
+  },
+  cards(c, R) {
+    const kinds = ['spade', 'heart', 'diamond', 'club'];
+    const card = (rot, k, v) => {
+      const red = k === 'heart' || k === 'diamond', col = red ? '#c8263a' : '#18181f';
+      return `<g transform="rotate(${rot}) translate(0 -8)">${lit(RR(-34, -50, 68, 96, 7), '#fbf7ec', 4)}<rect x="-29" y="-45" width="58" height="86" rx="4" fill="none" stroke="url(#mt)" stroke-width="1.3"/>
+<text x="-22" y="-26" font-family="${SERIF}" font-weight="700" font-size="17" fill="${col}">${v}</text><path d="${SUIT[k](-17, -14, 5)}" fill="${col}"/>
+${lit(SUIT[k](0, 6, 17), col, 0, 1)}</g>`;
+    };
+    const vals = ['A', 'K', 'Q', 'J', '10'];
+    const s0 = R.int(0, 3);
+    const chips = [[-50, 50, '#c8263a'], [-30, 56, '#1AB8A0'], [52, 52, '#18181f']].map(([x, y, col]) => `<g transform="translate(${x} ${y})">${lit(E(0, 0, 15, 6), col, 3, 1)}<ellipse rx="10" ry="3.8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/></g>`).join('');
+    return `${bloom(0, 0, 56, '#ffffff', .2)}${[-26, 0, 26].map((rot, i) => `<g transform="translate(${i * 6 - 6} 8)">${card(rot, kinds[(s0 + i) % 4], i === 2 ? 'A' : vals[R.int(1, 4)])}</g>`).join('')}${chips}${glint(56, -54, 9)}`;
+  },
+  clover(c, R, g) {
+    const leaf = deg => { const [x, y] = polar(24, deg); return `<g transform="translate(${x} ${y}) rotate(${deg + 90})">${lit('M0,24 C-34,2 -30,-34 0,-16 C30,-34 34,2 0,24 Z', g.leaf || 'url(#clover-leaf)', 4)}<path d="M0,20 L0,-10 M0,6 L-10,-6 M0,6 L10,-6" stroke="#fff" stroke-width="1.2" opacity=".45" fill="none"/></g>`; };
+    const bolt = /struck|bolt|storm/.test(String(g.name || '').toLowerCase())
+      ? `<g transform="translate(46 -40) rotate(14) scale(.5)">${lit('M14,-76 L-40,8 L-6,8 L-20,76 L42,-12 L6,-12 Z', 'url(#mt)', 5)}</g>` : '';
+    return `<linearGradient id="clover-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0a0"/><stop offset=".55" stop-color="#2fb456"/><stop offset="1" stop-color="#14703a"/></linearGradient>${bloom(0, 0, 56, c.glow, .4)}${bolt}<path d="M4,18 C14,42 10,58 26,70" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+<path d="M4,18 C14,42 10,58 26,70" fill="none" stroke="#2fb456" stroke-width="6" stroke-linecap="round"/>
+${[-135, -45, 45, 135].map(leaf).join('')}${lit(C(0, 0, 8), 'url(#mt)', 3, 1)}${glint(-50, -50, 9)}${glint(56, 30, 6, .85)}`;
+  },
+  vault(c) {
+    // a round vault door swung ajar, gold light spilling from the gap
+    const spokes = [0, 120, 240].map(d => { const [x, y] = polar(26, d); return `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="url(#mt)" stroke-width="6" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="url(#mt)" stroke="${INK}" stroke-opacity=".5"/>`; }).join('');
+    const bolts = Array.from({ length: 10 }, (_, i) => { const [x, y] = polar(50, i * 36); return `<circle cx="${r1(x * .8)}" cy="${y}" r="3" fill="#dfe4e8" stroke="${INK}" stroke-opacity=".5" stroke-width=".8"/>`; }).join('');
+    return `${lit(C(-18, 0, 62), '#1a1a22', 4)}<circle cx="-18" r="54" fill="#ffd34d" opacity=".9"/>${bloom(-18, 0, 54, '#ffe9a6', .9)}
+${[0, 1, 2].map(i => `<path d="M${-58 + i * 14},${-34 + i * 6} L${-46 + i * 14},${-28 + i * 6} L${-46 + i * 14},${-8 + i * 6} L${-58 + i * 14},${-14 + i * 6}Z" fill="url(#mt)" stroke="#7a5410" stroke-width=".8"/>`).join('')}
+${coin(-44, 30, 11)}${coin(-22, 38, 9)}
+<g transform="translate(26 0)"><path d="${E(4, 0, 46, 62)}" fill="#3a3f4a" stroke="${INK}" stroke-opacity=".55" stroke-width="4"/>${lit(E(0, 0, 46, 62), 'url(#silver)', 0)}<ellipse rx="38" ry="52" fill="none" stroke="#6f7782" stroke-width="2"/>${bolts}
+<g transform="scale(.8 1)">${spokes}<circle r="10" fill="url(#mt)" stroke="${INK}" stroke-opacity=".6" stroke-width="2"/></g></g>
+<rect x="-84" y="-12" width="10" height="26" rx="3" fill="#6f7782" stroke="${INK}" stroke-opacity=".5"/>${glint(-40, -52, 10)}${glint(-62, 18, 6, .8)}`;
+  },
+  chest(c) {
+    return `${bloom(0, -20, 54, '#ffe9a6', .8)}<path d="M-52,-14 L-30,-80 L30,-80 L52,-14Z" fill="#fff2b0" opacity=".28"/>
+${lit('M-62,-28 C-62,-66 62,-66 62,-28 L56,-20 L-56,-20 Z', '#6a3a1a', 4)}<path d="M-50,-30 C-50,-56 50,-56 50,-30" fill="none" stroke="url(#mt)" stroke-width="4"/>
+<ellipse cy="-14" rx="56" ry="10" fill="#ffd34d"/>${coin(-24, -18, 10)}${coin(4, -22, 11)}${coin(28, -16, 9)}
+${lit(RR(-64, -10, 128, 66, 5), '#7a4422', 4)}${[-8, 8, 24, 40].map(y => `<path d="M-60,${y} H60" stroke="#4a2410" stroke-width="1.2" opacity=".6"/>`).join('')}
+${lit(RR(-70, -14, 140, 10, 3), 'url(#mt)', 3, 1)}${lit(RR(-54, -12, 10, 68, 2), 'url(#mt)', 0, 1)}${lit(RR(44, -12, 10, 68, 2), 'url(#mt)', 0, 1)}
+${lit(RR(-12, -4, 24, 28, 4), 'url(#mt)', 3, 1)}<path d="M0,6 m-4,0 a4,4 0 1 1 8,0 l-2,10 h-4 Z" fill="${INK}"/>${glint(-34, -50, 10)}${glint(36, -58, 7)}`;
+  },
+  crown(c) {
+    const body = 'M-66,30 L-74,-30 L-38,4 L0,-52 L38,4 L74,-30 L66,30 Z';
+    const jewel = (x, y, r, col) => `${lit(C(x, y, r), col, 2.5, 1)}<circle cx="${r1(x - r * .35)}" cy="${r1(y - r * .35)}" r="${r1(r * .3)}" fill="#fff" opacity=".7"/>`;
+    return `${bloom(0, 0, 60, '#ffd34d', .35)}${lit(body, 'url(#mt)', 4)}<path d="M-60,26 L-64,-14 L-38,12 L0,-36 L38,12 L64,-14 L60,26 Z" fill="none" stroke="#fff" stroke-width="1.2" opacity=".45"/>
+<path d="M0,-52 L38,4 L66,30 L0,30Z" fill="#7a5410" opacity=".2"/>${lit(RR(-72, 28, 144, 22, 5), 'url(#mt)', 4)}<path d="M-66,39 H66" stroke="#7a5410" stroke-width="1" opacity=".5" stroke-dasharray="2 3"/>
+${jewel(-42, 39, 6, '#1AB8A0')}${jewel(0, 39, 8, '#c8263a')}${jewel(42, 39, 6, '#1AB8A0')}${jewel(0, -8, 7, '#1AB8A0')}
+${lit(C(-74, -34, 7), 'url(#mt)', 3, 1)}${lit(C(74, -34, 7), 'url(#mt)', 3, 1)}${hstar(0, -62, 12)}${glint(-50, -50, 8)}`;
+  },
+  trophy(c) {
+    const cup = 'M-46,-56 L46,-56 C46,-10 30,14 0,20 C-30,14 -46,-10 -46,-56 Z';
+    return `${bloom(0, -10, 56, '#ffd34d', .35)}<path d="M-46,-46 C-78,-46 -76,-4 -36,0 M46,-46 C78,-46 76,-4 36,0" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="11"/><path d="M-46,-46 C-78,-46 -76,-4 -36,0 M46,-46 C78,-46 76,-4 36,0" fill="none" stroke="url(#mt)" stroke-width="7"/>
+${lit(cup, 'url(#mt)', 4)}<path d="M0,-56 L46,-56 C46,-10 30,14 0,20Z" fill="#7a5410" opacity=".2"/>${lit(RR(-8, 18, 16, 22, 2), 'url(#mt)', 3, 1)}${lit(RR(-36, 38, 72, 18, 3), 'url(#mt)', 4)}
+<rect x="-26" y="43" width="52" height="8" rx="2" fill="${INK}" opacity=".35"/>${hstar(0, -24, 18)}<path d="M-34,-50 C-34,-20 -24,-4 -12,4" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>${glint(48, -60, 9)}`;
+  },
+  fire(c, R, g) {
+    const money = /cash|money|rich|dollar/.test(String(g.name || '').toLowerCase());
+    let sparks = '';
+    for (let i = 0; i < 7; i++) sparks += `<circle cx="${r1(R.range(-60, 60))}" cy="${r1(R.range(-70, 10))}" r="${r1(R.range(1.2, 2.8))}" fill="${R.pick(['#ffd24a', '#fff6c8', '#ff9a2b'])}"/>`;
+    return `${bloom(0, 10, 58, '#ff7a2f', .55)}${flame(1.05)}${money ? coin(0, 40, 18, '$') : ''}${sparks}`;
+  },
+  bolt(c, R, g) {
+    // the big bolt splits into coins. Price sets how wild it gets: one clean bolt at $5, a side fork
+    // at $10, two forks and more coins at $20, a trio of bolts in a ring of sparks at $30+
+    const tier = g.cost >= 30 ? 3 : g.cost >= 20 ? 2 : g.cost >= 10 ? 1 : 0;
+    const main = 'M14,-74 L-38,6 L-6,6 L-18,62 L40,-14 L6,-14 Z';
+    const fork = (x, y, rot, k) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})">${lit('M0,0 L-14,26 L-4,26 L-16,54 L12,16 L2,16 L9,0Z', 'url(#mt)', 3.5, 1.2)}</g>`;
+    const forks = tier === 1 ? fork(-36, 4, 24, 1.1) : tier === 2 ? fork(-36, 4, 24, 1.05) + fork(38, -14, -34, .95) : '';
+    const twin = tier === 3 ? `<g transform="translate(40 4) scale(-.6 .6) rotate(-12)">${lit(main, 'url(#mt)', 6)}</g><g transform="translate(-44 8) scale(.5) rotate(-20)">${lit(main, 'url(#mt)', 7)}</g>` : '';
+    const coins = [[-24, 66, 11], [6, 70, 9], [-48, 58, 8], [26, 60, 7], [-64, 40, 6]].slice(0, 1 + tier + (tier > 1 ? 1 : 0)).map(([x, y, r]) => coin(x, y, r)).join('');
+    let ring = '';
+    if (tier === 3) for (let i = 0; i < 10; i++) { const [x, y] = polar(72, i * 36 + 8); ring += glint(x, y, 4, .85); }
+    const sparks = Array.from({ length: 2 + tier * 2 }, () => { const [x, y] = polar(R.range(44, 70), R.range(0, 360)); return `<path d="M${x},${y} l${r1(R.range(-6, 6))},${r1(R.range(4, 9))} l${r1(R.range(2, 5))},0 l${r1(R.range(-4, 4))},${r1(R.range(5, 9))}" fill="none" stroke="#fff6c8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`; }).join('');
+    return `${bloom(0, 0, 52 + tier * 7, c.glow, .5 + tier * .06)}${ring}${sparks}${twin}${forks}${lit(main, 'url(#mt)', 5)}<path d="M8,-56 L-26,2" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+<path d="M6,-14 L40,-14 L-18,62 Z" fill="#7a5410" opacity=".18"/>${coins}${glint(-44, -48, 9)}${glint(48, 30, 7, .8)}`;
+  },
+  party(c, R, g) {
+    const year = /^\s*20\d\d\s*$/.test(String(g.name || ''));
+    const fw = (x, y, r, col, n) => `<g transform="translate(${x} ${y})"><path d="${Array.from({ length: n }, (_, i) => { const a = i * 360 / n; const [ex, ey] = polar(r, a), [mx, my] = polar(r * .35, a); return `M${mx},${my}L${ex},${ey}`; }).join('')}" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${r1(r * .4)} 3 2 3"/>${Array.from({ length: n }, (_, i) => { const [ex, ey] = polar(r * 1.08, i * 360 / n); return `<circle cx="${ex}" cy="${ey}" r="2.2" fill="${col}"/>`; }).join('')}${glint(0, 0, 7)}</g>`;
+    if (year) {
+      // fireworks over a clock at midnight
+      const ticks = Array.from({ length: 12 }, (_, i) => { const [x1, y1] = polar(34, i * 30), [x2, y2] = polar(i % 3 ? 30 : 27, i * 30); return `<path d="M${x1},${y1} L${x2},${y2}" stroke="${INK}" stroke-width="${i % 3 ? 1.5 : 3}"/>`; }).join('');
+      return `${fw(-44, -40, 30, '#ffd34d', 12)}${fw(46, -46, 26, '#5ff0ff', 11)}${fw(56, 6, 16, '#ff7ad0', 9)}${bloom(0, 18, 46, '#ffe9a6', .4)}
+<g transform="translate(0 20)">${lit(C(0, 0, 46), 'url(#mt)', 4)}${lit(C(0, 0, 38), '#fff8e6', 0)}${ticks}<path d="M0,0 L0,-26" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M0,0 L2,-33" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle r="3.5" fill="url(#mt)" stroke="${INK}"/>
+${hstar(0, -54, 9)}</g>`;
+    }
+    return `${fw(-26, -18, 46, c.light, 14)}${fw(36, 16, 34, '#ffd34d', 12)}${fw(-34, 42, 22, '#5ff0ff', 10)}${fw(48, -48, 16, '#ff7ad0', 8)}`;
+  },
+  star(c, R) {
+    const d = starPath(0, 0, 64, 20, 4);
+    return `${bloom(0, 0, 60, c.glow, .55)}<ellipse rx="80" ry="22" fill="none" stroke="${INK}" stroke-opacity=".4" stroke-width="5" transform="rotate(-18)"/><ellipse rx="80" ry="22" fill="none" stroke="url(#mt)" stroke-width="2.5" transform="rotate(-18)"/>
+${lit(d, 'url(#mt)', 4)}<path d="M0,-64 L6,-6 L64,0 L0,0Z M0,64 L-6,6 L-64,0 L0,0Z" fill="#7a5410" opacity=".28"/><path d="M0,-64 L-6,-6 L-64,0" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+<path d="M-76,6 A80,22 0 0 0 76,-6" transform="rotate(-18)" fill="none" stroke="url(#mt)" stroke-width="2.5"/>${lit(C(62, -34, 7), c.accent2, 2.5, 1)}${glint(-56, -48, 8)}${glint(48, 50, 6, .8)}`;
+  },
+  constellation(c, R) {
+    // gold tomb-ceiling stars and a constellation that traces the Harpstar four-point star
+    const pts = [[0, -66], [16, -16], [66, 0], [16, 16], [0, 66], [-16, 16], [-66, 0], [-16, -16]].map(([x, y]) => [r1(x + R.range(-4, 4)), r1(y + R.range(-4, 4))]);
+    const path = 'M' + pts.map(p => p.join(',')).join('L') + 'Z';
+    let field = '';
+    for (let i = 0; i < 14; i++) { const a = R.range(0, 360), r = R.range(30, 80); const [x, y] = polar(r, a); field += `<path d="${starPath(x, y, 2.6, 1.1, 5)}" fill="#e6c879" opacity="${r1(R.range(.35, .8))}"/>`; }
+    return `${field}${bloom(0, 0, 40, c.glow, .45)}<path d="${path}" fill="${c.glow}" opacity=".08"/><path d="${path}" fill="none" stroke="#fff6d0" stroke-width="1.6" opacity=".75" stroke-dasharray="5 3"/>
+<path d="M${pts[0]} L${pts[4]} M${pts[2]} L${pts[6]}" stroke="#fff6d0" stroke-width=".8" opacity=".35"/>
+${pts.map(([x, y], i) => i % 2 ? glint(x, y, 6, .9) : hstar(x, y, 11)).join('')}${bloom(0, 0, 14, '#fff', .8)}${hstar(0, 0, 16)}`;
+  },
+  wheel(c, R) {
+    const n = R.pick([10, 12]);
+    const cols = ['#c8263a', '#ffd34d', '#1AB8A0', '#fff3c4', '#7a3ce0', '#ff7a2f'];
+    let seg = '';
+    for (let i = 0; i < n; i++) {
+      const [x1, y1] = polar(56, i * 360 / n), [x2, y2] = polar(56, (i + 1) * 360 / n);
+      seg += `<path d="M0,0 L${x1},${y1} A56,56 0 0 1 ${x2},${y2} Z" fill="${cols[i % cols.length]}" stroke="${INK}" stroke-opacity=".3"/>`;
+    }
+    const bulbs = Array.from({ length: 16 }, (_, i) => { const [x, y] = polar(64, i * 22.5); return `<circle cx="${x}" cy="${y}" r="3.2" fill="${i % 2 ? '#fff6d0' : '#ffd34d'}"/>`; }).join('');
+    return `${bloom(0, -6, 60, '#ffd34d', .35)}${lit('M-30,58 L30,58 L14,30 L-14,30Z', 'url(#mt)', 4)}${lit(C(0, -6, 70), 'url(#mt)', 4)}
+<g transform="translate(0 -6) rotate(${r1(R.range(0, 360))})">${seg}</g><g transform="translate(0 -6)">${bulbs}<circle r="56" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="2"/>${lit(C(0, 0, 13), 'url(#mt)', 3)}${hstar(0, 0, 7, '#fff3c4')}</g>
+${lit('M0,-62 L-12,-84 L12,-84 Z', 'url(#mt)', 3, 1)}${glint(-62, -60, 8)}`;
+  },
+  heart(c) {
+    const d = 'M0,56 C-70,6 -64,-58 0,-28 C64,-58 70,6 0,56 Z';
+    return `${bloom(0, 0, 56, c.glow, .5)}${lit(d, 'url(#em)', 4)}<path d="M0,56 C70,6 64,-58 0,-28 Z" fill="${INK}" opacity=".18"/><path d="M0,42 C-48,6 -46,-40 0,-16 C46,-40 48,6 0,42Z" fill="none" stroke="url(#mt)" stroke-width="2.5"/>
+<path d="M-32,-32 C-46,-26 -48,-6 -38,6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>${glint(48, -44, 9)}`;
+  },
+  snow(c) {
+    const arm = deg => `<g transform="rotate(${deg})"><path d="M0,0 L0,-64 M0,-24 L-14,-36 M0,-24 L14,-36 M0,-42 L-11,-52 M0,-42 L11,-52" stroke="${INK}" stroke-opacity=".5" stroke-width="8" stroke-linecap="round" fill="none"/></g>`;
+    const arm2 = deg => `<g transform="rotate(${deg})"><path d="M0,0 L0,-64 M0,-24 L-14,-36 M0,-24 L14,-36 M0,-42 L-11,-52 M0,-42 L11,-52" stroke="#f4fbff" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M-1.2,-4 L-1.2,-60" stroke="${RIM}" stroke-width="1" opacity=".8"/>${lit(C(0, -64, 4), '#fff', 0)}</g>`;
+    const a = [0, 60, 120, 180, 240, 300];
+    return `${bloom(0, 0, 46, c.glow, .45)}${a.map(arm).join('')}${a.map(arm2).join('')}${lit(starPath(0, 0, 18, 8, 6), 'url(#mt)', 3)}`;
+  },
+  holiday(c, R, g) {
+    const name = String(g.name || '').toLowerCase();
+    const mult = multOf(g);
+    const badge = mult ? `<g transform="translate(48 -44) rotate(10)">${lit(burstPath(0, 0, 24, 19, 14), 'url(#mt)', 3)}<circle r="15" fill="${INK}"/><path d="${timesD(-6, 0, 6)}" fill="#fff3c4"/><text x="6" y="7" text-anchor="middle" font-family="${SERIF}" font-weight="900" font-size="20" fill="#fff3c4">${mult}</text></g>` : '';
+    if (/sweater/.test(name)) {
+      // a steaming mug wearing a knit zig-zag band
+      let zig = 'M-38,8';
+      for (let x = -38; x < 38; x += 8) zig += ` L${x + 4},${-2} L${x + 8},8`;
+      let zig2 = 'M-38,26';
+      for (let x = -38; x < 38; x += 8) zig2 += ` L${x + 4},${16} L${x + 8},26`;
+      const steam = [-16, 0, 16].map((x, i) => `<path d="M${x},-44 C${x - 10},-56 ${x + 10},-62 ${x},-76" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${.5 - i * .08}"/>`).join('');
+      return `${bloom(0, 0, 54, '#ffcf8a', .4)}${steam}<path d="M38,-20 C70,-20 70,30 38,30" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="14"/><path d="M38,-20 C70,-20 70,30 38,30" fill="none" stroke="url(#em)" stroke-width="9"/>
+${lit('M-42,-36 L42,-36 L36,48 C34,56 -34,56 -36,48 Z', 'url(#em)', 4)}<ellipse cy="-36" rx="42" ry="7" fill="#5a2a14"/><ellipse cy="-36" rx="36" ry="4.5" fill="#8a4a24"/>
+<rect x="-40" y="-6" width="80" height="36" fill="#c8263a"/><path d="${zig}" fill="none" stroke="#fff6d0" stroke-width="3"/><path d="${zig2}" fill="none" stroke="#fff6d0" stroke-width="3"/>
+${[-28, -12, 4, 20].map(x => `<path d="${starPath(x + 4, 12, 3, 1, 4)}" fill="#ffd34d"/>`).join('')}${glint(-50, -50, 8)}${badge}`;
+    }
+    const gift = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${lit(RR(-52, -18, 104, 72, 5), 'url(#em)', 4)}${lit(RR(-58, -34, 116, 20, 4), 'url(#em)', 4)}
+<rect x="-52" y="-14" width="104" height="6" fill="${INK}" opacity=".2"/>${lit(RR(-9, -34, 18, 88, 1), 'url(#mt)', 0, 1)}
+<path d="M0,-34 C-38,-72 -54,-38 0,-34 C54,-38 38,-72 0,-34 Z" fill="url(#mt)" stroke="${INK}" stroke-opacity=".55" stroke-width="2.5"/><path d="M0,-34 C-30,-60 -40,-40 -6,-35" fill="none" stroke="#fff6d0" stroke-width="1.2"/>
+<path d="M0,-34 L-14,-12 M0,-34 L14,-10" stroke="url(#mt)" stroke-width="6" stroke-linecap="round"/>${lit(C(0, -34, 6), 'url(#mt)', 2, 1)}
+${[-34, 28].map(px => `<path d="${starPath(px, 16, 6, 2, 4)}" fill="#fff6d0" opacity=".8"/>`).join('')}</g>`;
+    if (/treasure/.test(name)) return `${bloom(0, 0, 58, '#ffd34d', .4)}${gift(-14, -6, .86)}<g transform="translate(46 38) scale(.42)">${WA_EMBLEMS.chest(c, R, g)}</g>${glint(52, -50, 9)}${badge}`;
+    if (/countdown|mistle/.test(name) || R() < .45) {
+      // a glass ornament, with a little evergreen sprig and berries
+      const sprig = /mistle/.test(name) ? `<g transform="translate(0 -62)">${[-1, 1].map(s => `<path d="M0,0 C${s * 14},-14 ${s * 32},-10 ${s * 40},2 C${s * 26},6 ${s * 12},6 0,0Z" fill="#2f8f50" stroke="${INK}" stroke-opacity=".5"/>`).join('')}${[-5, 4, 0].map((x, i) => `<circle cx="${x}" cy="${-4 + i * 3}" r="4" fill="#f4f6f8" stroke="${INK}" stroke-opacity=".4"/>`).join('')}</g>` : '';
+      return `${bloom(0, 6, 56, c.glow, .45)}<path d="M0,-74 C12,-74 12,-58 0,-58" fill="none" stroke="url(#mt)" stroke-width="3"/>${lit(RR(-13, -62, 26, 15, 2), 'url(#mt)', 3, 1)}
+${lit(C(0, 6, 56), 'url(#em)', 4)}<path d="M-54,-6 C-20,8 20,8 54,-6 M-52,22 C-18,36 18,36 52,22" fill="none" stroke="url(#mt)" stroke-width="6"/>
+${[-30, 0, 30].map(x => `<path d="${starPath(x, 8, 7, 2.2, 4)}" fill="#fff6d0"/>`).join('')}<path d="M28,40 C40,30 48,14 48,0" fill="none" stroke="${INK}" stroke-width="5" opacity=".18"/>
+<ellipse cx="-24" cy="-22" rx="15" ry="7" fill="#fff" opacity=".45" transform="rotate(-35 -24 -22)"/>${sprig}${glint(50, -50, 8)}${badge}`;
+    }
+    return `${bloom(0, 4, 58, c.glow, .45)}${gift(0, 4, 1)}${glint(54, -50, 8)}${badge}`;
+  },
+  potion(c, R) {
+    const flask = 'M-14,-56 L14,-56 L14,-22 C44,-10 56,18 48,40 C40,62 20,70 0,70 C-20,70 -40,62 -48,40 C-56,18 -44,-10 -14,-22 Z';
+    const bubbles = Array.from({ length: 7 }, () => `<circle cx="${r1(R.range(-26, 26))}" cy="${r1(R.range(10, 56))}" r="${r1(R.range(2, 6))}" fill="#fff" opacity=".6"/>`).join('');
+    const rise = Array.from({ length: 4 }, (_, i) => `<circle cx="${r1(R.range(-10, 10))}" cy="${-66 - i * 9}" r="${r1(4 - i * .7)}" fill="${c.glow}" opacity=".7"/>`).join('');
+    return `${bloom(0, 24, 54, c.glow, .6)}${lit(flask, 'rgba(255,255,255,.16)', 4)}
+<path d="M-47,26 C-30,16 30,34 47,20 C50,44 32,66 0,66 C-32,66 -50,48 -47,26 Z" fill="url(#em)"/><path d="M-47,26 C-30,16 30,34 47,20" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>${bubbles}
+${lit(RR(-18, -70, 36, 16, 4), '#8a5a2a', 3)}<rect x="-20" y="-58" width="40" height="5" rx="2" fill="url(#mt)"/>
+<path d="M-32,-2 C-42,12 -44,32 -36,46" fill="none" stroke="#fff" stroke-width="4.5" opacity=".5" stroke-linecap="round"/>${rise}${glint(38, -40, 9)}${glint(-42, -30, 6, .8)}`;
+  },
+  dice(c, R) {
+    const pips = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+    const die = (x, y, rot, n) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-27" y="-24" width="60" height="60" rx="11" fill="#c9c2ae"/>${lit(RR(-30, -30, 60, 60, 11), '#fbf7ec', 4)}${pips[n].map(([px, py]) => `<circle cx="${px * 15}" cy="${py * 15}" r="5.5" fill="${INK}"/>`).join('')}</g>`;
+    const lines = [-1, 0, 1].map(i => `<path d="M${-74 + i * 4},${-30 + i * 14} H${-50 + i * 6}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`).join('');
+    return `${bloom(0, 0, 56, '#ffffff', .2)}${lines}${die(-26, 14, -16, R.int(1, 6))}${die(32, -12, 14, R.int(1, 6))}${glint(50, -54, 8)}`;
+  },
+  fruit(c) {
+    const cherry = (x, y) => `${lit(C(x, y, 26), '#c5283d', 4)}<path d="M${x + 4},${y + 22} A24,24 0 0 0 ${x + 24},${y + 2}" fill="none" stroke="#5c0f1a" stroke-width="4" opacity=".4"/><ellipse cx="${x - 9}" cy="${y - 9}" rx="7" ry="4" fill="#fff" opacity=".6" transform="rotate(-35 ${x - 9} ${y - 9})"/>`;
+    return `<path d="M-26,30 C-20,-10 0,-40 10,-56 M28,34 C24,-4 16,-36 10,-56" fill="none" stroke="#2c5a20" stroke-width="7" stroke-linecap="round"/><path d="M-26,30 C-20,-10 0,-40 10,-56 M28,34 C24,-4 16,-36 10,-56" fill="none" stroke="#4d8a32" stroke-width="4" stroke-linecap="round"/>
+${lit('M10,-56 C30,-74 58,-62 60,-48 C40,-40 22,-44 10,-56 Z', '#4d9a3a', 3)}${cherry(-26, 30)}${cherry(28, 34)}${glint(-54, -40, 8)}`;
+  },
+  shield(c) {
+    const outer = 'M-58,-56 L58,-56 L58,4 C58,40 26,60 0,70 C-26,60 -58,40 -58,4 Z';
+    const stars = [-30, -10, 10, 30].map(x => `<path d="${starPath(x, -34, 7, 2.2, 4)}" fill="#fff6d0"/>`).join('');
+    return `${lit(outer, 'url(#mt)', 4)}<path d="M-50,-48 L50,-48 L50,4 C50,34 22,52 0,61 C-22,52 -50,34 -50,4 Z" fill="url(#em)"/><path d="M-50,-48 L50,-48 L50,-20 L-50,-20Z" fill="${INK}" opacity=".45"/>
+<path d="M-50,-8 H50 M-49,8 H49 M-44,24 H44 M-32,40 H32" stroke="#fff6d0" stroke-width="5" opacity=".6"/>${stars}<path d="M0,-56 L58,-56 L58,4 C58,40 26,60 0,70Z" fill="${INK}" opacity=".15"/>
+${[-70, 70].map(x => `<path d="M${x * .82},64 C${x},30 ${x},-10 ${x * .9},-46" fill="none" stroke="url(#mt)" stroke-width="3"/>`).join('')}${glint(-58, -60, 8)}`;
+  },
+  rosette(c, R) {
+    const petals = R.pick([8, 10, 12]);
+    let out = '';
+    for (let i = 0; i < petals; i++) out += `<ellipse rx="15" ry="62" fill="url(#em)" opacity=".6" stroke="#fff6d0" stroke-width=".8" transform="rotate(${r1(i * 180 / petals)})"/>`;
+    for (let i = 0; i < petals; i++) out += `<ellipse rx="8" ry="40" fill="url(#mt)" opacity=".75" transform="rotate(${r1(i * 180 / petals + 90 / petals)})"/>`;
+    return `${bloom(0, 0, 60, c.glow, .4)}${out}${lit(C(0, 0, 22), INK, 4)}<circle r="22" fill="none" stroke="url(#mt)" stroke-width="3"/>${hstar(0, 0, 15)}`;
+  },
+  compass(c) {
+    const big = starPath(0, 0, 74, 14, 4, -90), small = starPath(0, 0, 52, 10, 4, -45);
+    return `${bloom(0, 0, 56, c.glow, .4)}<circle r="62" fill="none" stroke="${INK}" stroke-opacity=".5" stroke-width="6"/><circle r="62" fill="none" stroke="url(#mt)" stroke-width="3"/><circle r="54" fill="none" stroke="#fff6d0" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/>
+${lit(small, 'url(#em)', 3)}${lit(big, 'url(#mt)', 4)}<path d="M0,-74 L14,0 L0,0 Z M74,0 L0,14 L0,0 Z M0,74 L-14,0 L0,0 Z M-74,0 L0,-14 L0,0 Z" fill="#7a5410" opacity=".3"/><circle r="7" fill="${INK}"/>`;
+  },
+  prism(c) {
+    const pt = (r, i) => polar(r, i * 60 - 90);
+    const hex = P(Array.from({ length: 6 }, (_, i) => pt(68, i)));
+    const tris = Array.from({ length: 6 }, (_, i) => `<path d="${P([pt(68, i), pt(68, i + 1), pt(30, i + 1), pt(30, i)])}" fill="${i % 2 ? '#fff' : INK}" opacity="${i % 2 ? .18 : .25}"/>`).join('');
+    return `${bloom(0, 0, 60, c.glow, .45)}${lit(hex, 'url(#em)', 4)}${tris}<path d="${hex}" fill="none" stroke="url(#mt)" stroke-width="3"/>${lit(P(Array.from({ length: 6 }, (_, i) => pt(30, i))), 'url(#mt)', 3)}${hstar(0, 0, 12, '#fff6d0')}${glint(56, -56, 8)}`;
+  },
+  // ---- new themes
+  campfire(c, R) {
+    // crossed logs, a layered flame and two toasting sticks with marshmallows
+    const log = (rot, y) => `<g transform="translate(0 ${y}) rotate(${rot})">${lit(RR(-58, -9, 116, 18, 9), '#7a4422', 4)}<path d="M-50,-3 H40 M-40,4 H30" stroke="#4a2410" stroke-width="1.5" opacity=".6"/>${lit(E(56, 0, 6, 9), '#e8b47a', 0, 1)}<ellipse cx="56" rx="3" ry="5" fill="none" stroke="#a86a3a" stroke-width="1"/></g>`;
+    const stick = s => `<g transform="scale(${s} 1)"><path d="M78,-64 L22,-16" stroke="${INK}" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M78,-64 L22,-16" stroke="#b8864a" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(26 -20) rotate(-40)">${lit(RR(-9, -7, 18, 14, 5), '#fff8ea', 3, 1)}<path d="M-9,-1 C-4,-8 4,-8 9,-1 L9,-4 C4,-9 -4,-9 -9,-4Z" fill="#c8823a"/></g></g>`;
+    const stones = [-60, -40, 40, 60].map((x, i) => lit(E(x, 54 - (i % 3) * 2, 12, 7), '#5a5e66', 3, 1)).join('');
+    let sparks = '';
+    for (let i = 0; i < 6; i++) sparks += `<circle cx="${r1(R.range(-40, 40))}" cy="${r1(R.range(-80, -46))}" r="${r1(R.range(1.2, 2.4))}" fill="#ffd24a"/>`;
+    return `${bloom(0, 10, 58, '#ff9a2b', .5)}${stones}<g transform="translate(0 -8) scale(.82)">${flame(1)}</g>${log(18, 40)}${log(-18, 40)}${stick(1)}${stick(-1)}${sparks}`;
+  },
+  forest(c, R) {
+    // an evergreen ridge, a trail of oversized footprints in snow, and cash at the end of it. No creature.
+    const pine = (x, y, h, col) => { const w = h * .42; return lit(P([[x, y - h], [x + w * .55, y - h * .55], [x + w * .32, y - h * .55], [x + w * .8, y - h * .2], [x + w * .5, y - h * .2], [x + w, y], [x - w, y], [x - w * .5, y - h * .2], [x - w * .8, y - h * .2], [x - w * .32, y - h * .55], [x - w * .55, y - h * .55]]), col, 3, 1.2); };
+    const print = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k} ${r1(k * .72)})" fill="#5a4628"><path d="M0,-10 C9,-10 11,4 8,14 C6,22 -6,22 -8,14 C-11,4 -9,-10 0,-10Z"/>${[[-8, -15, 3.4], [-2.5, -18, 3], [3, -18, 2.8], [7.5, -15.5, 2.5], [10.5, -11, 2.2]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('')}</g>`;
+    return `${bloom(0, -10, 56, '#ffe9a6', .3)}${pine(-54, 16, 74, '#1f5a3e')}${pine(-22, 6, 96, '#2a7550')}${pine(40, 10, 86, '#22603f')}${pine(68, 20, 58, '#174a32')}
+${lit('M-88,64 C-80,22 -40,10 0,10 C40,10 80,22 88,64Z', '#1c4a35', 4)}${lit('M-26,66 C-10,50 24,46 28,30 C30,22 20,16 12,12 L30,12 C46,18 56,28 54,36 C48,56 26,58 40,66Z', '#dcc89c', 0, 1.2)}
+${print(30, 19, .62, 30)}${print(14, 36, .88, 12)}${print(32, 56, 1.2, 22)}
+<g transform="translate(-48 44) rotate(-12) scale(.5)">${note(84, 40)}</g><g transform="translate(-42 38) rotate(4) scale(.5)">${note(84, 40, '#4aab78')}</g>${coin(58, 50, 10)}${glint(-62, -50, 8)}${glint(30, -66, 6, .8)}`;
+  },
+  cloche(c) {
+    // a silver dome lifted off a platter, gold light pouring out from under it
+    return `${bloom(0, 20, 58, '#ffe9a6', .8)}<path d="M-56,36 L-30,-30 L52,-10 L56,36Z" fill="#fff2b0" opacity=".35"/>
+${lit(E(0, 40, 74, 16), 'url(#silver)', 4)}<ellipse cy="38" rx="62" ry="11" fill="#9aa3ad"/><ellipse cy="38" rx="50" ry="8" fill="#ffd34d"/>${bloom(0, 32, 24, '#fff6c8', .9)}
+<g transform="translate(6 -6) rotate(-22)">${lit('M-60,10 C-60,-52 60,-52 60,10 Z', 'url(#silver)', 4)}${lit(RR(-64, 6, 128, 9, 4), '#c9d0d8', 3, 1)}
+<path d="M-44,-4 C-42,-30 -22,-40 -4,-42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M30,-30 C44,-20 50,-8 50,4" fill="none" stroke="#6f7782" stroke-width="3" opacity=".5"/>
+${lit(E(0, -38, 10, 7), 'url(#mt)', 3, 1)}</g>${glint(-50, 18, 9)}${glint(52, -50, 10)}${glint(10, 22, 6, .9)}`;
+  },
+  keys(c, R) {
+    // a gold key ring with ornate keys, beside a stack of cash. Never a vehicle.
+    const key = (rot, len, bit) => `<g transform="rotate(${rot})"><path d="M0,30 L0,${30 + len}" stroke="${INK}" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/><path d="M0,30 L0,${30 + len}" stroke="url(#mt)" stroke-width="6" stroke-linecap="round"/>
+${lit(`M2,${14 + len} H${bit} V${30 + len} L${bit - 3},${27 + len} L${bit - 6},${31 + len} L${bit - 9},${26 + len} L2,${28 + len}Z`, 'url(#mt)', 3, 0)}<path d="M-3,${34 + len * .5} H3" stroke="#7a5410" stroke-width="1.5"/>
+<g transform="translate(0 18)">${lit(C(0, 0, 15), 'url(#mt)', 3.5)}<path d="${starPath(0, 0, 9, 3, 4)}" fill="#7a5410"/><circle r="11.5" fill="none" stroke="#fff6d0" stroke-width=".8" opacity=".7"/></g></g>`;
+    return `${bloom(0, 0, 56, '#ffd34d', .35)}<g transform="translate(34 30) rotate(-8)">${[0, 1, 2].map(i => `<g transform="translate(0 ${-i * 6})">${note(80, 38, i === 2 ? '#4aab78' : '#3a8f62')}</g>`).join('')}${lit(RR(-8, -32, 16, 32, 1), 'url(#mt)', 0, 1)}</g>
+<g transform="translate(-22 -28)"><circle r="20" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="8"/><circle r="20" fill="none" stroke="url(#mt)" stroke-width="4.5"/><path d="M-14,-14 A20,20 0 0 1 8,-19" fill="none" stroke="#fff6d0" stroke-width="1.4"/>
+${key(-30, 46, 13)}${key(6, 56, 15)}${key(36, 40, 12)}</g>${glint(-60, -52, 9)}${glint(62, -20, 7, .85)}`;
+  },
+  summit(c) {
+    // a generic jagged peak at gold sunrise, a small crown above it. Not a real mountain.
+    let rays = '';
+    for (let i = 0; i < 9; i++) { const a = 200 + i * 17.5, [x1, y1] = polar(44, a), [x2, y2] = polar(84, a - 3), [x3, y3] = polar(84, a + 3); rays += `M${x1},${y1 - 6}L${x2},${y2 - 6}L${x3},${y3 - 6}Z`; }
+    const ridge = 'M-82,58 L-46,4 L-34,14 L-6,-44 L8,-28 L18,-52 L44,-2 L56,-10 L84,58Z';
+    const snow = 'M-6,-44 L8,-28 L18,-52 L30,-28 L22,-22 L14,-30 L6,-18 L-2,-28 L-14,-16 L-18,-20Z';
+    return `<path d="${rays}" fill="#ffd34d" opacity=".55"/>${bloom(0, -6, 50, '#ffcf6a', .7)}${lit(C(0, -6, 38), 'url(#coin)', 0)}
+${lit(ridge, '#3a5a72', 4)}<path d="M18,-52 L44,-2 L56,-10 L84,58 L20,58 L10,10Z" fill="${INK}" opacity=".25"/><path d="M-46,4 L-34,14 L-56,58 L-82,58Z" fill="#fff" opacity=".06"/>
+${lit(snow, '#f4f8fb', 0, 1)}<path d="M-82,58 L-60,30 L-40,40 L-20,20 L0,34 L24,16 L46,36 L64,26 L84,58Z" fill="#26404f" stroke="${INK}" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(18 -66) scale(.32)">${lit('M-66,30 L-74,-30 L-38,4 L0,-52 L38,4 L74,-30 L66,30 Z', 'url(#mt)', 8, 3)}<rect x="-70" y="26" width="140" height="18" rx="4" fill="url(#mt)" stroke="${INK}" stroke-opacity=".55" stroke-width="6"/><circle cy="35" r="7" fill="#c8263a"/><circle cx="-40" cy="35" r="6" fill="#1AB8A0"/><circle cx="40" cy="35" r="6" fill="#1AB8A0"/></g>${glint(-56, -40, 7)}${glint(56, -50, 8)}`;
+  },
+  treasury(c) {
+    // flagship: gold obelisks either side of an open vault, a gem floating in its light
+    const obelisk = x => `<g transform="translate(${x} 0)">${lit('M-11,64 L-8,-46 L0,-62 L8,-46 L11,64Z', 'url(#mt)', 4)}<path d="M0,-62 L8,-46 L11,64 L0,64Z" fill="#7a5410" opacity=".3"/><path d="M-8,-46 H8" stroke="#fff6d0" stroke-width="1"/>
+<path d="${starPath(0, -24, 5, 1.5, 4)}" fill="#7a5410"/><path d="M-6,0 H6 M-6,14 H6 M-6,28 H6" stroke="#7a5410" stroke-width="1.2" opacity=".6"/><rect x="-16" y="60" width="32" height="8" rx="2" fill="url(#mt)" stroke="${INK}" stroke-opacity=".55" stroke-width="2"/></g>`;
+    const bolts = Array.from({ length: 12 }, (_, i) => { const [x, y] = polar(39, i * 30); return `<circle cx="${x}" cy="${y}" r="2.4" fill="#fff3c4"/>`; }).join('');
+    return `${bloom(0, 4, 62, '#ffe9a6', .7)}<path d="M-40,60 L-24,-10 L24,-10 L40,60Z" fill="#fff2b0" opacity=".25"/>
+${lit(C(0, 8, 48), '#1a1a22', 4)}<circle cy="8" r="40" fill="#ffd34d"/>${bloom(0, 8, 36, '#fff6c8', .9)}
+<g transform="translate(46 8)">${lit(E(0, 0, 13, 48), 'url(#mt)', 4)}<g transform="scale(.27 1)">${bolts}</g></g>
+<g transform="translate(-2 4) scale(.42)">${WA_EMBLEMS.gem(c, rng(7), { name: 'diamond' })}</g>
+${obelisk(-66)}${obelisk(66)}${glint(-40, -50, 9)}${glint(38, -56, 7)}${glint(-24, 50, 5, .8)}`;
+  },
+  comet(c, R) {
+    // a silver comet with a long tail
+    const tail = `<linearGradient id="comet-tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".7" stop-color="#dfe8f4" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".95"/></linearGradient>`;
+    const streak = (w, dx, dy, o) => `<path d="M${-16 + dx},${14 + dy - w} L${80 + dx},${-76 + dy} L${86 + dx},${-68 + dy} L${-16 + dx},${14 + dy + w}Z" fill="url(#comet-tail)" opacity="${o}"/>`;
+    let dust = '';
+    for (let i = 0; i < 9; i++) { const t = R.range(.25, 1); dust += glint(-16 + t * 96 + R.range(-12, 12), 14 - t * 88 + R.range(-12, 12), r1(R.range(2, 5)), r1(R.range(.5, 1))); }
+    return `<defs>${tail}</defs>${streak(26, 0, 0, .85)}${streak(10, -12, -22, .7)}${streak(9, 16, 16, .6)}${streak(4, -2, -40, .5)}${dust}${bloom(-20, 18, 44, '#e8f0ff', .8)}
+<g transform="translate(-20 18)">${lit(C(0, 0, 34), 'url(#silver)', 4)}<circle cx="8" cy="8" r="24" fill="#6f7782" opacity=".22"/><circle cx="-11" cy="-12" r="9" fill="#fff" opacity=".85"/><circle cx="10" cy="5" r="5" fill="#9aa3ad" opacity=".6"/><circle cx="-8" cy="14" r="4" fill="#9aa3ad" opacity=".6"/><circle cx="16" cy="-12" r="3" fill="#9aa3ad" opacity=".5"/></g>
+${glint(-62, -18, 11)}${glint(36, 44, 7, .85)}`;
+  },
+  // ---- Loteria, bingo and slingo: four sub-layouts, chosen by game number
+  bingo(c, R, g) {
+    const lay = bingoLayout(g.id);
+    const ball = (x, y, r, n, col) => `<g transform="translate(${r1(x)} ${r1(y)})">${lit(C(0, 0, r), col, 3, 0)}<circle r="${r1(r * .56)}" fill="#fffdf4"/><path d="M${r1(-r * .9)},${r1(r * .2)} A${r},${r} 0 0 1 ${r1(-r * .2)},${r1(-r * .9)}" fill="none" stroke="${RIM}" stroke-width="1.2"/><text y="${r1(r * .22)}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${r1(r * .62)}" fill="#141418">${n}</text><ellipse cx="${r1(-r * .42)}" cy="${r1(-r * .46)}" rx="${r1(r * .26)}" ry="${r1(r * .12)}" fill="#fff" opacity=".6" transform="rotate(-35 ${r1(-r * .42)} ${r1(-r * .46)})"/></g>`;
+    const P4 = BINGO_LAYOUTS[lay].colors;
+    if (lay === 'a') {
+      // brass ball cage on a stand, with a crank, balls inside and two rolled out
+      let wires = '';
+      for (let i = 0; i < 5; i++) wires += `<ellipse cx="0" cy="-12" rx="${r1(52 * Math.cos(i * Math.PI / 10))}" ry="52" fill="none" stroke="url(#mt)" stroke-width="2"/>`;
+      let inside = '';
+      for (let i = 0; i < 7; i++) inside += `<g transform="translate(${r1(R.range(-30, 30))} ${r1(R.range(-30, 18))})"><circle r="9" fill="${P4[i % 4]}" stroke="${INK}" stroke-opacity=".4"/><circle r="5" fill="#fffdf4"/><circle cx="-3.5" cy="-4" r="2" fill="#fff" opacity=".7"/></g>`;
+      return `${bloom(0, -10, 58, '#ffd34d', .35)}${lit('M-40,62 L40,62 L28,36 L-28,36Z', '#6a3a1a', 4)}<path d="M-44,40 L-44,-12 M44,40 L44,-12" stroke="url(#mt)" stroke-width="5"/>
+<circle cy="-12" r="52" fill="#000" opacity=".2"/>${inside}${wires}<path d="M-52,-12 H52 M0,-64 V40" stroke="url(#mt)" stroke-width="1.6"/><circle cy="-12" r="52" fill="none" stroke="${INK}" stroke-opacity=".55" stroke-width="4"/><circle cy="-12" r="52" fill="none" stroke="url(#mt)" stroke-width="3"/>
+<path d="M-40,-48 A52,52 0 0 1 -6,-64" fill="none" stroke="${RIM}" stroke-width="1.5"/>${lit(C(56, -12, 7), 'url(#mt)', 3, 1)}<path d="M56,-12 L70,-34" stroke="url(#mt)" stroke-width="4" stroke-linecap="round"/>${lit(RR(64, -46, 10, 14, 4), '#6a3a1a', 2, 1)}
+${ball(-56, 50, 14, R.int(1, 75), P4[0])}${ball(60, 54, 12, R.int(1, 75), P4[2])}${glint(-56, -56, 8)}`;
+    }
+    if (lay === 'b') {
+      // a fan of original picture cards: flat gold icons on deep cards. No captions, numbers or figures.
+      const icons = {
+        sun: `${C(0, 0, 11)}${Array.from({ length: 8 }, (_, i) => { const [a, b] = polar(15, i * 45), [x1, y1] = polar(22, i * 45 - 8), [x2, y2] = polar(22, i * 45 + 8); return `M${a},${b}L${x1},${y1}L${x2},${y2}Z`; }).join('')}`,
+        moon: 'M6,-20 A20,20 0 1 0 6,20 A15,15 0 1 1 6,-20Z',
+        heart: SUIT.heart(0, 2, 15),
+        star: starPath(0, 0, 22, 7, 4),
+        rose: `${C(0, -4, 12)}M-2,8 L2,8 L2,24 L-2,24Z M2,16 C10,10 16,14 16,18 C10,20 6,18 2,16Z`,
+        cactus: 'M-5,24 V-14 C-5,-22 5,-22 5,-14 V24Z M-5,6 H-12 C-16,6 -16,-6 -16,-8 C-16,-12 -11,-12 -11,-8 V0 H-5Z M5,-2 H12 V-12 C12,-16 17,-16 17,-12 C17,-8 17,4 12,4 H5Z',
+      };
+      const order = ['sun', 'moon', 'heart', 'star', 'rose', 'cactus'];
+      const start = R.int(0, 5);
+      const cards = [-38, -13, 13, 38].map((rot, i) => {
+        const k = order[(start + i) % 6];
+        return `<g transform="translate(0 64) rotate(${rot})"><g transform="translate(0 -74)">${lit(RR(-28, -40, 56, 80, 6), P4[i % 4], 4)}<rect x="-23" y="-35" width="46" height="70" rx="4" fill="none" stroke="url(#mt)" stroke-width=".8" opacity=".5"/><g transform="translate(0 -12) scale(.78)">${lit(icons[k], 'url(#mt)', 2, 1)}</g></g></g>`;
+      }).join('');
+      return `${bloom(0, -6, 56, '#ffd34d', .3)}${cards}${glint(56, -56, 9)}${glint(-60, 20, 6, .8)}`;
+    }
+    if (lay === 'c') {
+      // a daubed bingo card in perspective (stars stand in for a header, no words)
+      let grid = '';
+      for (let r = 0; r < 5; r++) for (let q = 0; q < 5; q++) {
+        const x = -50 + q * 20, y = -36 + r * 16, free = r === 2 && q === 2;
+        const n = free ? '' : String(q * 15 + R.int(1, 15));
+        grid += `<rect x="${x}" y="${y}" width="19" height="15" fill="#fffdf4"/>` + (free ? `<path d="${starPath(x + 9.5, y + 7.5, 6, 2, 4)}" fill="url(#mt)"/>` : `<text x="${x + 9.5}" y="${y + 11}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="9" fill="#2a1a40">${n}</text>`);
+        if (!free && R() < .32) grid += `<circle cx="${x + 9.5}" cy="${y + 7.5}" r="7.5" fill="${P4[1]}" opacity=".6"/>`;
+      }
+      const head = [0, 1, 2, 3, 4].map(q => `<path d="${starPath(-40.5 + q * 20, -46, 5, 1.6, 4)}" fill="#fff3c4"/>`).join('');
+      return `${bloom(0, 0, 56, P4[2], .4)}<g transform="matrix(1 0 -.18 .86 0 4)">${lit(RR(-58, -58, 116, 124, 7), P4[0], 4)}${head}<rect x="-51" y="-37" width="102" height="82" fill="${P4[3]}"/>${grid}</g>
+<g transform="translate(52 40) rotate(-30)">${lit(RR(-10, -30, 20, 44, 6), P4[1], 3)}${lit(RR(-7, 12, 14, 10, 3), '#141418', 0, 1)}</g>${glint(-56, -56, 9)}`;
+    }
+    // d: cut-paper bunting over a rack of balls
+    let flags = '';
+    for (let i = 0; i < 7; i++) {
+      const x = -72 + i * 24, y = -56 + Math.sin(i / 6 * Math.PI) * 14;
+      flags += `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1((i - 3) * -4)})">${lit('M-10,0 L10,0 L0,26Z', P4[i % 4], 3, 0)}<path d="M-9,1 L0,22" stroke="${RIM}" stroke-width="1" opacity=".7"/><path d="${starPath(0, 8, 3.5, 1.2, 4)}" fill="#fff8e6" opacity=".85"/><path d="M-5,2 L5,2" stroke="#fff8e6" stroke-width="1" stroke-dasharray="1.5 1.5" opacity=".8"/></g>`;
+    }
+    let rack = '';
+    for (let i = 0; i < 5; i++) rack += ball(-48 + i * 24, 22, 11, R.int(1, 75), P4[i % 4]);
+    return `${bloom(0, 10, 56, '#ffd34d', .3)}<path d="M-82,-56 Q0,-28 82,-56" fill="none" stroke="#f4e7c8" stroke-width="1.5"/>${flags}
+${lit(RR(-66, 32, 132, 16, 4), 'url(#mt)', 4)}<path d="M-60,40 H60" stroke="#7a5410" stroke-width="1" stroke-dasharray="2 3"/>${lit(RR(-66, 46, 10, 18, 2), 'url(#mt)', 3, 1)}${lit(RR(56, 46, 10, 18, 2), 'url(#mt)', 3, 1)}${rack}
+${ball(0, -12, 18, R.int(1, 75), P4[0])}${glint(30, -26, 8)}`;
+  },
+};
+
+// Loteria and bingo games get one of four layouts by game number, each with its own colours
+// (card / daub / glow / panel). ticket.mjs can read the palette to colour the scene behind it.
+const BINGO_LAYOUTS = {
+  a: { name: 'ball cage', colors: ['#ff7a2f', '#ffd34d', '#ffb238', '#c8263a'], sky: ['#3a1406', '#e0601c', '#ffe14d'] },
+  b: { name: 'picture cards', colors: ['#0f5a52', '#13706a', '#0c4a52', '#1a6a7a'], sky: ['#04201e', '#13807a', '#ffe14d'] },
+  c: { name: 'daubed card', colors: ['#5a2aa0', '#ff4ab0', '#c08aff', '#3a1a6a'], sky: ['#1a0a3a', '#6a3ad0', '#ffd0f0'] },
+  d: { name: 'bunting and rack', colors: ['#c8263a', '#ffd34d', '#1AB8A0', '#f4e7c8'], sky: ['#3a0610', '#c02a3a', '#ffe14d'] },
+};
+function bingoLayout(id) { return 'abcd'[hash(`bingo:${id}`) % 4]; }
+
+// Midground props for each theme (drawn small either side of the hero), so a scene is more
+// than a hero with coins beside it. Keys are EMBLEMS names.
+const PROPS = {
+  cash: ['coins', 'bag'], bag: ['coins', 'coins'], coins: ['coins', 'bars'], bars: ['bars', 'coins'], vault: ['bars', 'coins'],
+  chest: ['coins', 'gem'], fire: ['fire', 'coins'], seven: ['seven', 'star'], multi: ['multi', 'coins'], gem: ['gem', 'gem'],
+  bolt: ['bolt', 'coins'], clover: ['clover', 'clover'], crown: ['gem', 'gem'], trophy: ['star', 'crown'], star: ['star', 'constellation'],
+  constellation: ['star', 'star'], party: ['party', 'party'], wheel: ['coins', 'star'], word: ['star', 'star'], bingo: ['coins', 'star'],
+  cards: ['coins', 'cards'], dice: ['cards', 'coins'], potion: ['potion', 'star'], heart: ['heart', 'heart'], fruit: ['fruit', 'fruit'],
+  holiday: ['snow', 'holiday'], snow: ['snow', 'snow'], shield: ['star', 'star'],
+  campfire: ['forest', 'star'], forest: ['coins', 'cash'], cloche: ['star', 'coins'], keys: ['coins', 'cash'],
+  summit: ['star', 'coins'], treasury: ['gem', 'bars'], comet: ['star', 'constellation'],
+};
+
+const EMBLEMS = { ...LEGACY_EMBLEMS, ...WA_EMBLEMS };
 
 // ---------------------------------------------------------------- background patterns
 const PATTERNS = {
@@ -461,7 +1080,7 @@ export function tileSVG(game) {
     accent: shade(base.accent, dh * .6), accent2: base.accent2, glow: base.glow,
   };
   const fin = finishFor(cost, pal);
-  const theme = game.theme || themeFor({ state, name: game.name, cost, top: Number(game.top) || 0 }, R);
+  const theme = game.theme || legacyThemeFor({ state, name: game.name, cost, top: Number(game.top) || 0 }, R);
   const c = {
     accent: pal.accent, accent2: pal.accent2, glow: pal.glow,
     light: shade(pal.accent, 0, -6, 22), dark: shade(pal.bg0, 0, 0, 2),
@@ -492,7 +1111,7 @@ export function tileSVG(game) {
   const medal = edgeD
     ? `<path d="${edgeD}" fill="url(#md)" stroke="url(#fr)" stroke-width="${r1(3 + fin.tier * .6)}" stroke-linejoin="round"/>`
     : `<circle cx="150" cy="180" r="92" fill="url(#md)"/><circle cx="150" cy="180" r="92" fill="none" stroke="url(#fr)" stroke-width="${r1(3 + fin.tier * .6)}"/>`;
-  const emblem = (EMBLEMS[theme] || EMBLEMS.rosette)(c, R, { ...game, state });
+  const emblem = (LEGACY_EMBLEMS[theme] || LEGACY_EMBLEMS.rosette)(c, R, { ...game, state });
   const frameStops = fin.stops.map((col, i) => `<stop offset="${r1(i / (fin.stops.length - 1) * 100)}%" stop-color="${col}"/>`).join('');
   const sheen = fin.tier >= 2
     ? `<path d="M${r1(R.range(-80, 40))},400 L${r1(R.range(140, 200))},0 L${r1(R.range(220, 260))},0 L${r1(R.range(40, 110))},400 Z" fill="url(#sh2)" opacity="${fin.tier >= 4 ? .55 : .38}"/>`
@@ -543,3 +1162,5 @@ ${innerFrame}${ornaments}
 }
 
 export function tilePath(state, id) { return `tiles/${state}/${String(id).replace(/[^0-9A-Za-z-]/g, '')}.svg`; }
+
+export { hash, rng, r1, shade, starPath, burstPath, polar, money, esc, finishFor, EMBLEMS, SERIF, SANS, PROPS, BINGO_LAYOUTS, bingoLayout, lit, glint, coin };

@@ -56,7 +56,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
         name = escape(str(game["name"]))
         price = float(game["cost"])
         canonical = BASE + "games/" + number + "/"
-        # Washington ticket art is not shown (WA Lottery asked, Dec 2026): Scratchtastic's own tile (tiles/build.mjs) instead.
+        # Washington ticket art is not shown (WA Lottery asked, Dec 2026): Scratchtastic's own original ticket art (tiles/build.mjs) instead.
         image = BASE + "assets/gold-ticket-scene.png"
         rows = []
         for tier in game.get("tiers") or []:
@@ -83,7 +83,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 </head><body><header class="top"><div class="brand"><img src="../../icons/icon-32.png" width="32" height="32" alt=""><span class="brand-mini">Scratchtastic</span></div><a href="../../#all-games">All games ↗</a></header>
 <main><article class="card probability-lab"><p class="eyebrow">WASHINGTON GAME #{number} / DATED REPORT</p>
 <h1>{name}</h1><p>Ticket price: <b>${price:,.2f}</b>. Published overall prize odds: <b>about 1 in {escape(str(game.get("odds", "unknown")))}</b>. Published odds may be rounded.</p>
-<p><img src="../../tiles/wa/{number}.svg" alt="Scratchtastic art for game #{number}" width="150" height="200" loading="lazy"></p>
+<p><img src="../../tiles/wa/{number}.svg" alt="Scratchtastic art for game #{number}" width="165" height="220" loading="lazy"></p>
 <div class="truth" role="group" aria-label="Four separate questions about this game">
 <div class="truth-cell" style="--i:0"><span class="truth-icon" aria-hidden="true">🎟️</span><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
 <div class="truth-cell" style="--i:1"><span class="truth-icon" aria-hidden="true">💵</span><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>
@@ -219,11 +219,6 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
         extra = game.get("extra") or {}
         canonical = base + number + "/"
         image = escape(str(game.get("img") or ""), quote=True)
-        # The state's own picture when it has one, otherwise Scratchtastic's own tile for this game.
-        if image and image != "None":
-            art = f'<img src="{image}" alt="{name} scratch ticket art" width="220" loading="lazy">'
-        else:
-            art = f'<img src="../../../tiles/{code}/{number}.svg" alt="Scratchtastic art for game #{number}" width="165" height="220" loading="lazy">'
         tier_odds = extra.get("tier_odds") or []
         rows = []
         for i, tier in enumerate(game.get("tiers") or []):
@@ -264,7 +259,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 <main><article class="card probability-lab"><p class="eyebrow">{cfg["upper"]} GAME #{number} / DATED REPORT</p>
 <h1>{name}</h1><p>Ticket price: <b>${price:,.2f}</b>. Published overall prize odds: <b>about 1 in {escape(str(game.get("odds", "unknown")))}</b>. Published odds may be rounded.</p>
 <p>{" ".join(dates)}</p>
-<p>{art}</p>
+<p><img src="{image}" alt="{name} scratch ticket art" width="220" loading="lazy"></p>
 <div class="truth" role="group" aria-label="Four separate questions about this game">
 <div class="truth-cell" style="--i:0"><span class="truth-icon" aria-hidden="true">🎟️</span><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
 <div class="truth-cell" style="--i:1"><span class="truth-icon" aria-hidden="true">💵</span><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>
