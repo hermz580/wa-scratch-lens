@@ -585,6 +585,8 @@ export function ticketSVG(game) {
     for (let i = 0; i < n; i++) { const a = t + i * 360 / n, w = 180 / n * .5, [x1, y1] = polar(260, a - w), [x2, y2] = polar(260, a + w); d += `M150,124L${r1(150 + x1)},${r1(124 + y1)}L${r1(150 + x2)},${r1(124 + y2)}Z`; }
     rays = `<path d="${d}" fill="${c.hi}" opacity=".1"/>`;
   }
+  // neutral ids, so no theme word (which can echo a game name) sits in the file
+  const eidMap = new Map(), eid = k => (eidMap.has(k) || eidMap.set(k, 'e' + eidMap.size), eidMap.get(k));
   let props = COMPANIONS[theme] || [];
   for (const [re, list] of NAME_PROPS) if (re.test(name)) { props = list; break; }
   props = props.filter(k => EMBLEMS[k]).slice(0, 2);
@@ -593,12 +595,12 @@ export function ticketSVG(game) {
     : [[R.pick([60, 240]), 150, .52]];
   const mid = props.map((k, i) => {
     const [px, py, s] = lay[i];   // never mirrored: props can carry numerals and letters
-    return `<use href="#E${k}" transform="translate(${px} ${py}) scale(${s}) rotate(${R.int(-14, 14)})"/>`;
+    return `<use href="#${eid(k)}" transform="translate(${px} ${py}) scale(${s}) rotate(${R.int(-14, 14)})"/>`;
   }).join('');
   const heroX = 150 + (props.length === 1 ? (lay[0][0] < 150 ? 8 : -8) : 0);
-  const hero = `<use href="#E${theme}" transform="translate(${heroX} 124) rotate(${r1(R.range(-4, 4))}) scale(.64)"/>`;
+  const hero = `<use href="#${eid(theme)}" transform="translate(${heroX} 124) rotate(${r1(R.range(-4, 4))}) scale(.64)"/>`;
   // each picture is drawn once and reused, so a prop that matches the hero costs nothing extra
-  const art = [...new Set([theme, ...props])].map(k => `<g id="E${k}">${emblem(k)}</g>`).join('\n');
+  const art = [...new Set([theme, ...props])].map(k => `<g id="${eid(k)}">${emblem(k)}</g>`).join('\n');
   let glints = '';
   for (let i = 0, n = R.int(3, 6); i < n; i++) glints += `<use href="#es" transform="translate(${rd(R.range(26, 274))} ${rd(R.range(62, 186))}) scale(${r1(R.range(3, 7))})"/>`;
   const pile = sc.pile ? coinPile(R, theme === 'treasury' ? 7 : 9) : '';
@@ -614,7 +616,7 @@ export function ticketSVG(game) {
 
   const priceText = money(cost);
   const pSize = priceText.length > 2 ? 14.5 : 19;
-  const label = `Scratchtastic art for Washington game #${esc(id)}, ${esc(priceText)}`;
+  const label = `Scratchtastic art for game #${esc(id)}, ${esc(priceText)}`;
 
   // ---- price-tier finishes
   let under = '', over = '';

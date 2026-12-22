@@ -142,9 +142,10 @@ const EM = {
     let s = E(d, 'j') + E('M-15-29Q0-22 15-29L14-21Q0-14-14-21Z', 'n') + P('M-15-29Q0-22 15-29L14-21Q0-14-14-21Z', 'url(#fo)', ' opacity=".9"');
     s += K('M-38 4C-42 16-38 30-28 38');
     if (v.eyes) {
-      s += `<circle cx="-12" cy="4" r="10" fill="#F0EEE9" stroke="#040407"/><circle cx="13" cy="2" r="12" fill="#F0EEE9" stroke="#040407"/>` +
-        `<circle cx="-9" cy="7" r="4.5" fill="#040407"/><circle cx="16" cy="6" r="5.2" fill="#040407"/>` +
-        S('M-14 26Q0 34 14 26') + P('M-8 27.6l2 4 2-3.2 2 3.4 2-3.6', 'none', ' stroke="#F0EEE9" stroke-width="1.2"');
+      // friendly but premium: gold-stitched smiling eyes and grin, no teeth
+      s += `<path d="M-20 6Q-12 -3-4 6M6 4Q14-5 22 4" fill="none" stroke="url(#fo)" stroke-width="3.2" stroke-linecap="round"/>` +
+        `<path d="M-14 22Q0 33 14 22" fill="none" stroke="url(#fo)" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 2.2"/>` +
+        `<circle cx="-22" cy="16" r="3.4" fill="#C9920F" opacity=".55"/><circle cx="24" cy="14" r="3.4" fill="#C9920F" opacity=".55"/>`;
     } else {
       s += `<circle cx="0" cy="16" r="17" class="l"/>` + txt(0, 28, 32, '$', 'g', ' stroke="#040407" stroke-width="1"');
     }
@@ -635,7 +636,7 @@ function themeFor(name, id, cost = 1) {
       ['#3a1c08', '#06302a', '#22123a', '#3a0a10', '#0c2440', '#2c1c08', '#0a2c22'][(num + sub) % 7]);
   }
   if (/S'?MORE/.test(n)) return T('campfire', {}, ['stars', 'hills'], null, '#2a1406');
-  if (/CROSSWORD/.test(n)) return T('word', { cube: /CUBE/.test(n), crab: /CRAB/.test(n), color: /COLOR/.test(n) }, /STELLAR/.test(n) ? ['stars', 'guil'] : /CRAB/.test(n) ? ['waves'] : ['hh', 'rays'], null, /STELLAR/.test(n) ? '#141c44' : /CRAB/.test(n) ? '#06303a' : '#123a30');
+  if (/CROSSWORD/.test(n)) return T('word', { cube: false, crab: /CRAB/.test(n), color: /COLOR/.test(n) }, /STELLAR/.test(n) ? ['stars', 'guil'] : /CRAB/.test(n) ? ['waves'] : ['hh', 'rays'], null, /STELLAR/.test(n) ? '#141c44' : /CRAB/.test(n) ? '#06303a' : '#123a30');
   if (/SLINGO|BINGO/.test(n)) {
     const ed = parseInt((n.match(/ (\d+)(ST|ND|RD|TH) /) || [])[1] || num, 10);
     const kind = /TIME/.test(n) ? 'clock' : /PIXEL/.test(n) ? 'pixel' : /JACKPOT/.test(n) ? 'balls' : ed % 2 ? 'trio' : 'grid';
@@ -950,7 +951,7 @@ export function ticketSVG_B(game = {}) {
     const d = isHalf ? swipe(x - w * .2, y - .5, w * .56, hh * .9, ang) : swipe(xc, y, w, hh, ang);
     const cid = 'rv' + j;
     DEFS.push(`<clipPath id="${cid}"><path d="${d}"/></clipPath>`);
-    panel += `<g clip-path="url(#cz)"><g clip-path="url(#${cid})"><rect x="${F(x - sx / 2)}" y="${F(y - sy / 2)}" width="${F(sx)}" height="${F(sy)}" fill="url(#cr)"/>` +
+    panel += `<g clip-path="url(#cz)"><g clip-path="url(#${cid})"><rect x="${F((isHalf ? x : xc) - w / 2 - 3)}" y="${F(y - sy / 2)}" width="${F(w + 6)}" height="${F(sy)}" fill="url(#cr)"/>` +
       `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2.4" transform="translate(.6 .9)"/>${symbolAt(isHalf ? x : xc, y, isHalf ? pick$() : vals[j])}</g>` +
       `<path d="${d}" fill="none" stroke="#9aa2ad" stroke-width="1.1"/></g>`;
     for (let k = 0; k < 4; k++) {
