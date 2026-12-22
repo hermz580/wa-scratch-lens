@@ -133,6 +133,6 @@ def analyze_game(game: dict, budget: float) -> dict:
         "return_rate": return_rate, "ev_complete": ev_complete,
         "unknown_prize_labels": unknown_labels,
         "prize_tiers": prize_tiers,
-        "grid_image_url": game.get("GridImageUrl", ""),
+        "grid_image_url": "",  # Washington ticket art is not used
         "last_updated": game.get("LastUpdated", ""),
     }

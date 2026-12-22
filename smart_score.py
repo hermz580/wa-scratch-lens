@@ -123,7 +123,7 @@ def game_metrics(game: dict) -> dict:
         t.pop("is_small", None)
     return {
         "id": game["Id"], "name": html.unescape(str(game["GameName"])), "cost": cost,
-        "img": game.get("GridImageUrl", ""), "odds": odds,
+        "img": "", "odds": odds,  # Washington ticket art is not shown or saved (WA Lottery asked, Dec 2026)
         "printed": est_printed, "sold_pct": 1 - share_left,
         "est_remaining": round(est_remaining),
         "est_remaining_low": round(min(est_pair)), "est_remaining_high": round(max(est_pair)),
