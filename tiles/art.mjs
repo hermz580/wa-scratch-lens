@@ -507,7 +507,7 @@ export function tileSVG(game) {
   const priceText = money(cost);
   const priceSize = priceText.length > 5 ? 30 : 36;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="${label}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" role="img" aria-label="${label}" data-theme="${theme}">
 <title>${label}</title>
 <defs>
 <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="${pal.bg1}"/><stop offset="1" stop-color="${pal.bg0}"/></radialGradient>
