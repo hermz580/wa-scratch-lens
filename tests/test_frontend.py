@@ -131,17 +131,28 @@ class OriginalTileArtTest(unittest.TestCase):
 
     def test_every_wa_game_has_art_and_no_name(self):
         games = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))["games"]
-        for folder in ("wa", "wa-b"):
-            tiles = {p.stem for p in (DOCS / "tiles" / folder).glob("*.svg")}
-            self.assertEqual({str(g["id"]) for g in games}, tiles, f"{folder} art out of step with WA data")
-            for g in games:
-                svg = (DOCS / "tiles" / folder / f"{g['id']}.svg").read_text(encoding="utf-8")
-                self.assertTrue(svg.startswith("<svg"), g["id"])
+        tiles = {p.stem for p in (DOCS / "tiles" / "wa").glob("*.svg")}
+        want = {str(g["id"]) for g in games} | {f"{g['id']}-art" for g in games}
+        self.assertEqual(want, tiles, "art out of step with WA data")
+        for g in games:
+            for stem in (str(g["id"]), f"{g['id']}-art"):
+                svg = (DOCS / "tiles" / "wa" / f"{stem}.svg").read_text(encoding="utf-8")
+                self.assertTrue(svg.startswith("<svg"), stem)
                 self.assertNotIn("href=\"http", svg)
-                self.assertIn("not a ticket", svg)
                 name = str(g.get("name") or "")
                 if len(name) > 4:
-                    self.assertNotIn(name.upper(), svg.upper(), f"{folder} {g['id']} shows its name")
+                    self.assertNotIn(name.upper(), svg.upper(), f"{stem} shows its name")
+            self.assertIn("not a ticket", (DOCS / "tiles" / "wa" / f"{g['id']}.svg").read_text(encoding="utf-8"))
+            # the word-free art leaves its words to the live text on the page
+            self.assertNotIn("SCRATCHTASTIC", (DOCS / "tiles" / "wa" / f"{g['id']}-art.svg").read_text(encoding="utf-8"))
+
+    def test_cards_lay_live_words_over_the_art(self):
+        card = (DOCS / "tiles" / "card.js").read_text(encoding="utf-8")
+        for words in ("SCRATCHTASTIC", "by Harpstar", "TOP PRIZE", "not a ticket", "data-cs-patch", "-art.svg"):
+            self.assertIn(words, card)
+        self.assertIn('<script src="tiles/card.js"></script>', (DOCS / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("window.ScratchCard.card(g, TILE_DIR)", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertIn("'tiles/card.js'", (DOCS / "sw.js").read_text(encoding="utf-8"))
 
     def test_only_washington_uses_the_art(self):
-        self.assertEqual({p.name for p in (DOCS / "tiles").iterdir() if p.is_dir()}, {"wa", "wa-b"})
+        self.assertEqual({p.name for p in (DOCS / "tiles").iterdir() if p.is_dir()}, {"wa"})

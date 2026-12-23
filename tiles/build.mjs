@@ -10,13 +10,14 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ticketSVG } from './ticket.mjs';
-import { ticketSVG_B } from './ticket_b.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const games = JSON.parse(readFileSync(join(root, 'data', 'latest.json'), 'utf8')).games || [];
-// 'wa' is the art the site shows; 'wa-b' is a second direction kept only while Harp compares the two.
-const SETS = { wa: ticketSVG, 'wa-b': ticketSVG_B };
-for (const [dirName, draw] of Object.entries(SETS)) {
+// Two pictures per game: <id>.svg has the words drawn in (small thumbnails, dated pages), and
+// <id>-art.svg leaves them out, for cards that lay the words over the art as live text that
+// Chromo Shift can recolour (docs/tiles/card.js).
+const SETS = { wa: [['', g => ticketSVG(g)], ['-art', g => ticketSVG(g, { words: false })]] };
+for (const [dirName, kinds] of Object.entries(SETS)) {
   const dir = join(root, 'tiles', dirName);
   mkdirSync(dir, { recursive: true });
   const keep = new Set();
@@ -24,12 +25,14 @@ for (const [dirName, draw] of Object.entries(SETS)) {
   for (const g of games) {
     const id = String(g.id ?? '').replace(/[^0-9A-Za-z-]/g, '');
     if (!id) continue;
-    keep.add(id + '.svg');
-    const svg = draw({ id, cost: g.cost, top: g.top_value, topLabel: g.top_label, name: g.name });
-    const out = join(dir, id + '.svg');
-    let old = null;
-    try { old = readFileSync(out, 'utf8'); } catch { /* new game */ }
-    if (old !== svg) { writeFileSync(out, svg); written++; }
+    for (const [suffix, draw] of kinds) {
+      keep.add(id + suffix + '.svg');
+      const svg = draw({ id, cost: g.cost, top: g.top_value, topLabel: g.top_label, name: g.name });
+      const out = join(dir, id + suffix + '.svg');
+      let old = null;
+      try { old = readFileSync(out, 'utf8'); } catch { /* new game */ }
+      if (old !== svg) { writeFileSync(out, svg); written++; }
+    }
   }
   let removed = 0;
   for (const f of readdirSync(dir)) if (f.endsWith('.svg') && !keep.has(f)) { unlinkSync(join(dir, f)); removed++; }

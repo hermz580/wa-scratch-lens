@@ -19,4 +19,4 @@ jobs:
       - run: node --check docs/app.js && node --check docs/sw.js && node --check docs/slots.js
       - run: node --check docs/session.js && node --test tests/test_probability.js tests/test_session.js
       - run: node --check docs/state.js && node loaders/sc/test/parse.mjs && node loaders/nm/test/parse.mjs && node loaders/nc/test/parse.mjs && node loaders/ny/test/parse.mjs && node --check docs/ny/ny.js && node loaders/vt/test/parse.mjs && node --check docs/vt/vt.js
-      - run: node --check tiles/art.mjs && node --check tiles/build.mjs && node --check tiles/ticket.mjs && node --check tiles/ticket_b.mjs && node tiles/build.mjs && git diff --exit-code -- docs/tiles
+      - run: node --check tiles/art.mjs && node --check tiles/build.mjs && node --check tiles/ticket.mjs && node --check docs/tiles/card.js && node tiles/build.mjs && node tiles/check-card.mjs && git diff --exit-code -- docs/tiles

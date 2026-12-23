@@ -416,7 +416,7 @@ function ragged(cx, cy, L, T, ang, R) {
   return 'M' + pts.join('L') + 'Z';
 }
 
-function scratchPanel(R, cost, fin, topValue) {
+function scratchPanel(R, cost, fin, topValue, words = true) {
   const x = 26, y = 278, w = 248, h = 76;
   const cols = cost >= 20 ? 5 : cost >= 5 ? 4 : 3, rows = cost >= 10 ? 3 : 2;
   const pad = 6, gx = 5, gy = 5;
@@ -497,7 +497,7 @@ function scratchPanel(R, cost, fin, topValue) {
   for (let s = 0, n = R.int(2, 3); s < n; s++) { const ax = R.range(x + 10, x + w * .5), ay = R.range(y + 8, y + h - 8); scuff += `M${r1(ax)},${r1(ay)}q${r1(R.range(20, 40))},${r1(R.range(-8, 8))} ${r1(R.range(50, 90))},${r1(R.range(-14, 14))}`; }
   return `<defs>${defs}</defs>
 <rect x="20" y="262" width="260" height="98" rx="8" fill="${VOID}" stroke="url(#fr)" stroke-width="2"/><rect x="22.5" y="264.5" width="255" height="93" rx="6" fill="none" stroke="${TEAL}" stroke-width="1" opacity=".6"/>
-<text x="151.2" y="273.4" text-anchor="middle" class="sb" font-size="7.5" letter-spacing="2.5" fill="#f2c14e">SCRATCH TO REVEAL</text>
+${words ? '<text x="151.2" y="273.4" text-anchor="middle" class="sb" font-size="7.5" letter-spacing="2.5" fill="#f2c14e">SCRATCH TO REVEAL</text>' : ''}
 <path d="${star4(78, 270.6, 3.4)}${star4(222, 270.6, 3.4)}" fill="#f2c14e"/>
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#sv)" filter="url(#grain)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#cp)"/>
 <path d="${spots}" fill="none" stroke="#6f7782" stroke-width=".6" stroke-dasharray="2 1.5"/>
@@ -545,6 +545,17 @@ function crest() {
 }
 const lotus = (x, y) => `<path transform="translate(${x} ${y})" d="M0,-5C2,-2 2,1 0,3C-2,1 -2,-2 0,-5ZM0,3C-3,1 -5,-1 -5,-3C-3,-2 -1,0 0,3ZM0,3C3,1 5,-1 5,-3C3,-2 1,0 0,3Z" fill="${GOLD}" opacity=".8"/>`;
 
+// ---------------------------------------------------------------- the words
+// What the card says, for a page that lays the words over the art as live text (so Chromo Shift can
+// recolour them). Same rules as the drawn card: docs/tiles/card.js must agree with this.
+export function cardWords(game) {
+  const id = String(game.id).replace(/[^0-9A-Za-z-]/g, '');
+  const price = money(Number(game.cost) || 0), prize = prizeText(game);
+  const digits = /^\$[\d,]+$/.test(prize);
+  const em = digits ? [...prize].reduce((n, ch) => n + (ch === ',' ? .35 : .7), 0) : prize.length * .74;
+  return { id, price, priceSize: price.length > 2 ? 14.5 : 19, prize, prizeSize: Math.min(44, Math.floor(242 / em)) };
+}
+
 // ---------------------------------------------------------------- the ticket
 function prizeText(game) {
   const label = String(game.topLabel || '').trim();
@@ -553,7 +564,8 @@ function prizeText(game) {
   return 'BIG PRIZE';   // any other label (a yearly prize, a vehicle brand) is never printed
 }
 
-export function ticketSVG(game) {
+export function ticketSVG(game, { words = true } = {}) {
+  const W = t => (words ? t : '');   // the words, left out when the page lays them over the art as live text
   const id = String(game.id).replace(/[^0-9A-Za-z-]/g, '');
   const cost = Number(game.cost) || 0;
   const R = rng(hash(`ticket:wa:${id}:v${TICKET_VERSION}`));
@@ -687,22 +699,22 @@ ${frieze}${over}
 <path d="M20,244L26,248L26,244ZM280,244L274,248L274,244Z" fill="${VOID}"/>${tails}
 <rect x="20" y="198" width="260" height="46" fill="url(#rb)"/><path d="M20,199H280M20,243H280" stroke="${ribbonEdge}" stroke-width="2"/>
 <rect x="112" y="190" width="76" height="14" rx="3" fill="${VOID}" stroke="${GOLD}" stroke-width="1"/>
-<text x="151.5" y="200" text-anchor="middle" class="sb" font-size="8.5" letter-spacing="3" fill="${CLOUD}">TOP PRIZE</text>
-<g ${pt}><text x="150" y="238.5" text-anchor="middle" fill="${VOID}" opacity=".6">${esc(big)}</text>
+${W(`<text x="151.5" y="200" text-anchor="middle" class="sb" font-size="8.5" letter-spacing="3" fill="${CLOUD}">TOP PRIZE</text>`)}
+${W(`<g ${pt}><text x="150" y="238.5" text-anchor="middle" fill="${VOID}" opacity=".6">${esc(big)}</text>
 <text x="150" y="236" text-anchor="middle" fill="url(#pz)" stroke="${VOID}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(big)}</text>
-<text x="150" y="236" text-anchor="middle" fill="none" stroke="#fff8dc" stroke-width=".5" opacity=".45" clip-path="url(#ph)">${esc(big)}</text></g>
+<text x="150" y="236" text-anchor="middle" fill="none" stroke="#fff8dc" stroke-width=".5" opacity=".45" clip-path="url(#ph)">${esc(big)}</text></g>`)}
 <path d="M14,256H286" stroke="#b8f0d8" stroke-width=".5" stroke-dasharray="3 3" opacity=".5"/>
-${scratchPanel(R, cost, fin, Number(game.top) || 0)}
+${scratchPanel(R, cost, fin, Number(game.top) || 0, words)}
 ${footFrieze}
 <image x="15" y="15" width="47" height="28" href="data:image/png;base64,${MARK}"/>
-<text x="66" y="33.4" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="${VOID}" opacity=".85">SCRATCHTASTIC</text>
+${W(`<text x="66" y="33.4" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="${VOID}" opacity=".85">SCRATCHTASTIC</text>
 <text x="65" y="32" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="url(#pz)">SCRATCHTASTIC</text>
 <text x="66" y="45.5" class="g" font-style="italic" font-size="11" letter-spacing=".6" fill="${TEAL}">by Harpstar</text>
 <text x="20" y="384" class="s" fill="#b8f0d8"><tspan font-size="7" letter-spacing="2" opacity=".75">GAME </tspan><tspan class="v" font-size="11" fill="${CLOUD}">#${esc(id)}</tspan></text>
-<text x="280" y="384" text-anchor="end" class="s" font-size="9" fill="${CLOUD}" opacity=".9">Scratchtastic art · not a ticket</text>
+<text x="280" y="384" text-anchor="end" class="s" font-size="9" fill="${CLOUD}" opacity=".9">Scratchtastic art · not a ticket</text>`)}
 <use href="#ol" fill="none" stroke="${VOID}" stroke-width=".6" opacity=".5"/>
 <g transform="translate(265 31)"><path d="${burstPath(0, 0, 25, 21.5, 16)}" fill="url(#fr)" stroke="${VOID}" stroke-width="1"/><circle r="17.5" fill="${VOID}"/><circle r="17.5" fill="none" stroke="${fin.key === 'platinum' ? TEAL : GOLD}" stroke-width="1" stroke-dasharray="1.5 2"/>
-<text y="${pSize === 19 ? 6.6 : 5.2}" text-anchor="middle" class="n" font-size="${pSize}" fill="#fff3c4">${esc(priceText)}</text></g>
+${W(`<text y="${pSize === 19 ? 6.6 : 5.2}" text-anchor="middle" class="n" font-size="${pSize}" fill="#fff3c4">${esc(priceText)}</text>`)}</g>
 ${tier === 5 ? crest() : ''}
 </svg>
 `;
