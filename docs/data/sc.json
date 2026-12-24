@@ -1,13 +1,15 @@
 {
- "generated_at": "2026-12-24T07:42:57+00:00",
+ "generated_at": "2026-12-24T14:59:58+00:00",
  "state": "SC",
  "source_url": "https://www.sceducationlottery.com/Games/PrizesRemaining",
- "source_updated": "12/23/2026 11:00 AM",
+ "source_updated": "12/24/2026 11:00 AM",
  "check_minutes": [
   30
  ],
- "game_count": 37,
- "errors": [],
+ "game_count": 36,
+ "errors": [
+  "game 1712: no prize tiers"
+ ],
  "games": [
   {
    "id": 1714,
@@ -304,139 +306,139 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1679.jpg",
    "odds": 3.95,
    "printed": 3405790,
-   "sold_pct": 0.940037,
-   "est_remaining": 204223,
-   "est_remaining_low": 204223,
-   "est_remaining_high": 233403,
+   "sold_pct": 0.940774,
+   "est_remaining": 201711,
+   "est_remaining_low": 201711,
+   "est_remaining_high": 230946,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    102112,
-    408446
+    100856,
+    403422
    ],
-   "rtp": 0.755796,
+   "rtp": 0.757435,
    "launch_rtp": 0.708781,
-   "drift": 0.0470154,
+   "drift": 0.0486542,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.705365,
+   "richness": 0.71415,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.253164,
-   "p_profit": 0.129422,
-   "p_top": 0.00000489661,
-   "top_one_in": 204223,
+   "p_profit": 0.1292,
+   "p_top": 0.00000495759,
+   "top_one_in": 201711,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 1,
-     "p": 0.00000489661
+     "p": 0.00000495759
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 140,
      "rem": 3,
-     "p": 0.0000146898
+     "p": 0.0000148728
     },
     {
      "label": "$500",
      "value": 500,
      "total": 849,
      "rem": 38,
-     "p": 0.000186071
+     "p": 0.000188388
     },
     {
      "label": "$200",
      "value": 200,
      "total": 1124,
      "rem": 38,
-     "p": 0.000186071
+     "p": 0.000188388
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2969,
-     "rem": 92,
-     "p": 0.000450488
+     "rem": 90,
+     "p": 0.000446183
     },
     {
      "label": "$75",
      "value": 75,
      "total": 10528,
-     "rem": 407,
-     "p": 0.00199292
+     "rem": 399,
+     "p": 0.00197808
     },
     {
      "label": "$50",
      "value": 50,
      "total": 25097,
-     "rem": 943,
-     "p": 0.0046175
+     "rem": 923,
+     "p": 0.00457585
     },
     {
      "label": "$30",
      "value": 30,
      "total": 16012,
-     "rem": 591,
-     "p": 0.0028939
+     "rem": 580,
+     "p": 0.0028754
     },
     {
      "label": "$25",
      "value": 25,
      "total": 11371,
-     "rem": 540,
-     "p": 0.00264417
+     "rem": 534,
+     "p": 0.00264735
     },
     {
      "label": "$20",
      "value": 20,
      "total": 70968,
-     "rem": 3456,
-     "p": 0.0169227
+     "rem": 3402,
+     "p": 0.0168657
     },
     {
      "label": "$15",
      "value": 15,
      "total": 113454,
-     "rem": 5071,
-     "p": 0.0248307
+     "rem": 4979,
+     "p": 0.0246838
     },
     {
      "label": "$10",
      "value": 10,
      "total": 240958,
-     "rem": 15251,
-     "p": 0.0746782
+     "rem": 15074,
+     "p": 0.0747307
     },
     {
      "label": "$5",
      "value": 5,
      "total": 368752,
-     "rem": 25271,
-     "p": 0.123742
+     "rem": 25005,
+     "p": 0.123964
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 64,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 65,
    "verdict": "good",
    "reasons": [
     "Modeled cash return: about 76¢ per $1 (long-run average)",
-    "Remaining pool is richer than at launch (+4.7 pts)",
+    "Remaining pool is richer than at launch (+4.9 pts)",
     "Big prizes under-represented: 0.71× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold",
     "94% of winning prizes reported claimed; ticket sales are unknown"
    ],
    "parts": {
-    "value": 0.686,
+    "value": 0.691,
     "drift": 1,
-    "richness": 0.132
+    "richness": 0.143
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -464,109 +466,109 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1683.jpg",
    "odds": 3.09,
    "printed": 12272180,
-   "sold_pct": 0.163173,
-   "est_remaining": 10269690,
-   "est_remaining_low": 10269690,
-   "est_remaining_high": 10276778,
+   "sold_pct": 0.164734,
+   "est_remaining": 10250532,
+   "est_remaining_low": 10250532,
+   "est_remaining_high": 10257700,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.778478,
+   "rtp": 0.778575,
    "launch_rtp": 0.776826,
-   "drift": 0.00165263,
+   "drift": 0.0017497,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.987166,
+   "richness": 0.989011,
    "top_label": "$2,500,000",
    "top_value": 2500000,
    "top_rem": 6,
    "top_total": 7,
    "p_any": 0.323625,
-   "p_profit": 0.173658,
-   "p_top": 5.84244e-7,
-   "top_one_in": 1711620,
+   "p_profit": 0.173657,
+   "p_top": 5.85335e-7,
+   "top_one_in": 1708420,
    "tiers": [
     {
      "label": "$2,500,000",
      "value": 2500000,
      "total": 7,
      "rem": 6,
-     "p": 5.84244e-7
+     "p": 5.85335e-7
     },
     {
      "label": "$100,000",
      "value": 100000,
      "total": 12,
      "rem": 10,
-     "p": 9.73739e-7
+     "p": 9.75559e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 142,
      "rem": 117,
-     "p": 0.0000113927
+     "p": 0.000011414
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 9199,
-     "rem": 7836,
-     "p": 0.000763022
+     "rem": 7813,
+     "p": 0.000762204
     },
     {
      "label": "$400",
      "value": 400,
      "total": 31122,
-     "rem": 25957,
-     "p": 0.00252753
+     "rem": 25906,
+     "p": 0.00252728
     },
     {
      "label": "$200",
      "value": 200,
      "total": 153223,
-     "rem": 127907,
-     "p": 0.0124548
+     "rem": 127656,
+     "p": 0.0124536
     },
     {
      "label": "$100",
      "value": 100,
      "total": 181158,
-     "rem": 151288,
-     "p": 0.0147315
+     "rem": 151003,
+     "p": 0.0147312
     },
     {
      "label": "$50",
      "value": 50,
      "total": 327069,
-     "rem": 273404,
-     "p": 0.0266224
+     "rem": 272860,
+     "p": 0.0266191
     },
     {
      "label": "$40",
      "value": 40,
      "total": 408724,
-     "rem": 341649,
-     "p": 0.0332677
+     "rem": 341020,
+     "p": 0.0332685
     },
     {
      "label": "$30",
      "value": 30,
      "total": 1021778,
-     "rem": 855242,
-     "p": 0.0832783
+     "rem": 853684,
+     "p": 0.0832819
     },
     {
      "label": "$20",
      "value": 20,
      "total": 1839146,
-     "rem": 1540109,
-     "p": 0.149966
+     "rem": 1537250,
+     "p": 0.149968
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 62,
    "verdict": "good",
    "reasons": [
@@ -574,8 +576,8 @@
    ],
    "parts": {
     "value": 0.762,
-    "drift": 0.521,
-    "richness": 0.484
+    "drift": 0.522,
+    "richness": 0.486
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -603,105 +605,105 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1669.jpg",
    "odds": 3.46,
    "printed": 6081790,
-   "sold_pct": 0.865886,
-   "est_remaining": 815653,
-   "est_remaining_low": 815653,
-   "est_remaining_high": 851917,
+   "sold_pct": 0.867328,
+   "est_remaining": 806886,
+   "est_remaining_low": 806886,
+   "est_remaining_high": 842893,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    407827,
-    1631306
+    403443,
+    1613772
    ],
-   "rtp": 0.754691,
+   "rtp": 0.754891,
    "launch_rtp": 0.75506,
-   "drift": -0.000369079,
+   "drift": -0.00016908,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.07309,
+   "richness": 1.06147,
    "top_label": "$500,000",
    "top_value": 500000,
    "top_rem": 1,
    "top_total": 5,
-   "p_any": 0.289018,
-   "p_profit": 0.167028,
-   "p_top": 0.00000122601,
-   "top_one_in": 815653,
+   "p_any": 0.289017,
+   "p_profit": 0.167009,
+   "p_top": 0.00000123933,
+   "top_one_in": 806886,
    "tiers": [
     {
      "label": "$500,000",
      "value": 500000,
      "total": 5,
      "rem": 1,
-     "p": 0.00000122601
+     "p": 0.00000123933
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 73,
      "rem": 7,
-     "p": 0.00000858208
+     "p": 0.00000867533
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 1541,
-     "rem": 225,
-     "p": 0.000275853
+     "rem": 220,
+     "p": 0.000272653
     },
     {
      "label": "$500",
      "value": 500,
      "total": 6812,
-     "rem": 843,
-     "p": 0.00103353
+     "rem": 831,
+     "p": 0.00102989
     },
     {
      "label": "$200",
      "value": 200,
      "total": 7628,
-     "rem": 974,
-     "p": 0.00119414
+     "rem": 962,
+     "p": 0.00119224
     },
     {
      "label": "$100",
      "value": 100,
      "total": 71052,
-     "rem": 8886,
-     "p": 0.0108943
+     "rem": 8795,
+     "p": 0.0108999
     },
     {
      "label": "$50",
      "value": 50,
      "total": 72349,
-     "rem": 9088,
-     "p": 0.011142
+     "rem": 8974,
+     "p": 0.0111218
     },
     {
      "label": "$25",
      "value": 25,
      "total": 126716,
-     "rem": 16418,
-     "p": 0.0201287
+     "rem": 16240,
+     "p": 0.0201268
     },
     {
      "label": "$20",
      "value": 20,
      "total": 761235,
-     "rem": 99795,
-     "p": 0.12235
+     "rem": 98727,
+     "p": 0.122356
     },
     {
      "label": "$10",
      "value": 10,
      "total": 710332,
-     "rem": 99501,
-     "p": 0.121989
+     "rem": 98447,
+     "p": 0.122009
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 60,
    "verdict": "good",
    "reasons": [
@@ -709,9 +711,9 @@
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.682,
-    "drift": 0.495,
-    "richness": 0.591
+    "value": 0.683,
+    "drift": 0.498,
+    "richness": 0.577
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -733,115 +735,258 @@
    }
   },
   {
+   "id": 1707,
+   "name": "Merry Multiplier",
+   "cost": 10,
+   "img": "https://www.sceducationlottery.com/images/games/instantgames/1707.jpg",
+   "odds": 3.57,
+   "printed": 5120980,
+   "sold_pct": 0.474108,
+   "est_remaining": 2693083,
+   "est_remaining_low": 2693083,
+   "est_remaining_high": 2709717,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    897694,
+    2693083
+   ],
+   "rtp": 0.747766,
+   "launch_rtp": 0.753003,
+   "drift": -0.00523673,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 1.12861,
+   "top_label": "$500,000",
+   "top_value": 500000,
+   "top_rem": 2,
+   "top_total": 4,
+   "p_any": 0.280112,
+   "p_profit": 0.162822,
+   "p_top": 7.42643e-7,
+   "top_one_in": 1346540,
+   "tiers": [
+    {
+     "label": "$500,000",
+     "value": 500000,
+     "total": 4,
+     "rem": 2,
+     "p": 7.42643e-7
+    },
+    {
+     "label": "$10,000",
+     "value": 10000,
+     "total": 25,
+     "rem": 16,
+     "p": 0.00000594115
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 249,
+     "rem": 147,
+     "p": 0.0000545843
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 6369,
+     "rem": 3282,
+     "p": 0.00121868
+    },
+    {
+     "label": "$200",
+     "value": 200,
+     "total": 8526,
+     "rem": 4372,
+     "p": 0.00162342
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 65364,
+     "rem": 33943,
+     "p": 0.0126038
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 117579,
+     "rem": 61093,
+     "p": 0.0226852
+    },
+    {
+     "label": "$25",
+     "value": 25,
+     "total": 170519,
+     "rem": 89030,
+     "p": 0.0330588
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 298339,
+     "rem": 156607,
+     "p": 0.0581516
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 170519,
+     "rem": 90000,
+     "p": 0.0334189
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 596955,
+     "rem": 315873,
+     "p": 0.11729
+    }
+   ],
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 59,
+   "verdict": "good",
+   "reasons": [
+    "Modeled cash return: about 75¢ per $1 (long-run average)",
+    "Big prizes over-represented: 1.13× their fair share"
+   ],
+   "parts": {
+    "value": 0.659,
+    "drift": 0.435,
+    "richness": 0.661
+   },
+   "tickets_per_day": 0,
+   "days_left": null,
+   "first_seen": "2026-11-03T05:00:00+00:00",
+   "is_new": false,
+   "rank": 6,
+   "extra": {
+    "state": "SC",
+    "start_date": "2026-11-03",
+    "start_date_iso": "2026-11-03T05:00:00+00:00",
+    "last_sell": null,
+    "last_claim": null,
+    "available": true,
+    "upcoming": false,
+    "top_prize_odds": 1260000,
+    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
+    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1707",
+    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1707.jpg"
+   }
+  },
+  {
    "id": 1703,
    "name": "Mighty Jumbo Bucks",
    "cost": 10,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1703.jpg",
    "odds": 3.43,
    "printed": 10497410,
-   "sold_pct": 0.116224,
-   "est_remaining": 9277356,
-   "est_remaining_low": 9277356,
-   "est_remaining_high": 9283804,
+   "sold_pct": 0.118791,
+   "est_remaining": 9250413,
+   "est_remaining_low": 9250413,
+   "est_remaining_high": 9257045,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.758552,
+   "rtp": 0.758649,
    "launch_rtp": 0.759571,
-   "drift": -0.00101831,
+   "drift": -0.000921702,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.02543,
+   "richness": 1.02379,
    "top_label": "$750,000",
    "top_value": 750000,
    "top_rem": 7,
    "top_total": 8,
    "p_any": 0.291545,
-   "p_profit": 0.164698,
-   "p_top": 7.54525e-7,
-   "top_one_in": 1325340,
+   "p_profit": 0.164695,
+   "p_top": 7.56723e-7,
+   "top_one_in": 1321490,
    "tiers": [
     {
      "label": "$750,000",
      "value": 750000,
      "total": 8,
      "rem": 7,
-     "p": 7.54525e-7
+     "p": 7.56723e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 26,
      "rem": 24,
-     "p": 0.00000258694
+     "p": 0.00000259448
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 702,
-     "rem": 636,
-     "p": 0.000068554
+     "rem": 633,
+     "p": 0.0000684294
     },
     {
      "label": "$500",
      "value": 500,
      "total": 5066,
-     "rem": 4474,
-     "p": 0.000482249
+     "rem": 4459,
+     "p": 0.000482033
     },
     {
      "label": "$200",
      "value": 200,
      "total": 34319,
-     "rem": 30264,
-     "p": 0.00326214
+     "rem": 30162,
+     "p": 0.00326061
     },
     {
      "label": "$150",
      "value": 150,
      "total": 26259,
-     "rem": 23135,
-     "p": 0.00249371
+     "rem": 23054,
+     "p": 0.00249221
     },
     {
      "label": "$100",
      "value": 100,
      "total": 155474,
-     "rem": 137104,
-     "p": 0.0147783
+     "rem": 136706,
+     "p": 0.0147784
     },
     {
      "label": "$50",
      "value": 50,
      "total": 177518,
-     "rem": 156538,
-     "p": 0.0168731
+     "rem": 156077,
+     "p": 0.0168724
     },
     {
      "label": "$20",
      "value": 20,
      "total": 350212,
-     "rem": 309100,
-     "p": 0.0333177
+     "rem": 308185,
+     "p": 0.0333158
     },
     {
      "label": "$15",
      "value": 15,
      "total": 980240,
-     "rem": 866677,
-     "p": 0.0934185
+     "rem": 864189,
+     "p": 0.0934217
     },
     {
      "label": "$10",
      "value": 10,
      "total": 1330646,
-     "rem": 1176810,
-     "p": 0.126848
+     "rem": 1173418,
+     "p": 0.12685
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 59,
    "verdict": "good",
    "reasons": [
@@ -849,14 +994,14 @@
    ],
    "parts": {
     "value": 0.695,
-    "drift": 0.487,
-    "richness": 0.532
+    "drift": 0.488,
+    "richness": 0.53
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-10-22T04:00:00+00:00",
    "is_new": false,
-   "rank": 6,
+   "rank": 7,
    "extra": {
     "state": "SC",
     "start_date": "2026-10-22",
@@ -878,119 +1023,119 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1691.jpg",
    "odds": 3.23,
    "printed": 6395580,
-   "sold_pct": 0.524029,
-   "est_remaining": 3044111,
-   "est_remaining_low": 3044111,
-   "est_remaining_high": 3068727,
+   "sold_pct": 0.525927,
+   "est_remaining": 3031970,
+   "est_remaining_low": 3031970,
+   "est_remaining_high": 3056619,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    1014704,
-    3044111
+    1010657,
+    3031970
    ],
-   "rtp": 0.75028,
+   "rtp": 0.750449,
    "launch_rtp": 0.751901,
-   "drift": -0.00162134,
+   "drift": -0.00145242,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.02917,
+   "richness": 1.02703,
    "top_label": "$1,000,000",
    "top_value": 1000000,
    "top_rem": 2,
    "top_total": 4,
    "p_any": 0.309597,
-   "p_profit": 0.191955,
-   "p_top": 6.57006e-7,
-   "top_one_in": 1522060,
+   "p_profit": 0.19195,
+   "p_top": 6.59637e-7,
+   "top_one_in": 1515990,
    "tiers": [
     {
      "label": "$1,000,000",
      "value": 1000000,
      "total": 4,
      "rem": 2,
-     "p": 6.57006e-7
+     "p": 6.59637e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 52,
      "rem": 26,
-     "p": 0.00000854108
+     "p": 0.00000857528
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 1965,
-     "rem": 962,
-     "p": 0.00031602
+     "rem": 956,
+     "p": 0.000315307
     },
     {
      "label": "$500",
      "value": 500,
      "total": 2744,
-     "rem": 1285,
-     "p": 0.000422127
+     "rem": 1279,
+     "p": 0.000421838
     },
     {
      "label": "$300",
      "value": 300,
      "total": 3625,
-     "rem": 1685,
-     "p": 0.000553528
+     "rem": 1681,
+     "p": 0.000554425
     },
     {
      "label": "$200",
      "value": 200,
      "total": 10050,
-     "rem": 4674,
-     "p": 0.00153542
+     "rem": 4653,
+     "p": 0.00153465
     },
     {
      "label": "$100",
      "value": 100,
      "total": 66642,
-     "rem": 30850,
-     "p": 0.0101343
+     "rem": 30716,
+     "p": 0.0101307
     },
     {
      "label": "$50",
      "value": 50,
      "total": 91521,
-     "rem": 42615,
-     "p": 0.0139992
+     "rem": 42429,
+     "p": 0.0139939
     },
     {
      "label": "$25",
      "value": 25,
      "total": 97444,
-     "rem": 45550,
-     "p": 0.0149633
+     "rem": 45361,
+     "p": 0.0149609
     },
     {
      "label": "$20",
      "value": 20,
      "total": 319855,
-     "rem": 149729,
-     "p": 0.0491864
+     "rem": 149126,
+     "p": 0.0491845
     },
     {
      "label": "$15",
      "value": 15,
      "total": 639796,
-     "rem": 306954,
-     "p": 0.100835
+     "rem": 305757,
+     "p": 0.100844
     },
     {
      "label": "$10",
      "value": 10,
      "total": 746357,
-     "rem": 358117,
-     "p": 0.117643
+     "rem": 356704,
+     "p": 0.117648
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 58,
    "verdict": "good",
    "reasons": [
@@ -998,14 +1143,14 @@
    ],
    "parts": {
     "value": 0.668,
-    "drift": 0.48,
-    "richness": 0.536
+    "drift": 0.482,
+    "richness": 0.534
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-08-04T04:00:00+00:00",
    "is_new": false,
-   "rank": 7,
+   "rank": 8,
    "extra": {
     "state": "SC",
     "start_date": "2026-08-04",
@@ -1027,81 +1172,81 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1700.jpg",
    "odds": 4.45,
    "printed": 10135250,
-   "sold_pct": 0.0190816,
-   "est_remaining": 9941853,
-   "est_remaining_low": 9941853,
-   "est_remaining_high": 9943423,
+   "sold_pct": 0.0227926,
+   "est_remaining": 9904242,
+   "est_remaining_low": 9904242,
+   "est_remaining_high": 9905396,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.755175,
+   "rtp": 0.755139,
    "launch_rtp": 0.754989,
-   "drift": 0.000186642,
+   "drift": 0.000150435,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.00055,
+   "richness": 1.00063,
    "top_label": "$500",
    "top_value": 500,
-   "top_rem": 68802,
+   "top_rem": 68529,
    "top_total": 70102,
    "p_any": 0.224719,
-   "p_profit": 0.149681,
-   "p_top": 0.00692044,
-   "top_one_in": 144.499,
+   "p_profit": 0.149685,
+   "p_top": 0.00691916,
+   "top_one_in": 144.526,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 70102,
-     "rem": 68802,
-     "p": 0.00692044
+     "rem": 68529,
+     "p": 0.00691916
     },
     {
      "label": "$200",
      "value": 200,
      "total": 6749,
-     "rem": 6640,
-     "p": 0.000667884
+     "rem": 6615,
+     "p": 0.000667896
     },
     {
      "label": "$100",
      "value": 100,
      "total": 37926,
-     "rem": 37207,
-     "p": 0.00374246
+     "rem": 37088,
+     "p": 0.00374466
     },
     {
      "label": "$50",
      "value": 50,
      "total": 50662,
-     "rem": 49664,
-     "p": 0.00499545
+     "rem": 49499,
+     "p": 0.00499776
     },
     {
      "label": "$25",
      "value": 25,
      "total": 591335,
-     "rem": 579843,
-     "p": 0.0583234
+     "rem": 577625,
+     "p": 0.058321
     },
     {
      "label": "$15",
      "value": 15,
      "total": 760405,
-     "rem": 745955,
-     "p": 0.0750318
+     "rem": 743156,
+     "p": 0.0750341
     },
     {
      "label": "$10",
      "value": 10,
      "total": 760405,
-     "rem": 746013,
-     "p": 0.0750376
+     "rem": 743160,
+     "p": 0.0750345
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 58,
    "verdict": "good",
    "reasons": [
@@ -1116,7 +1261,7 @@
    "days_left": null,
    "first_seen": "2026-12-07T05:00:00+00:00",
    "is_new": true,
-   "rank": 8,
+   "rank": 9,
    "extra": {
     "state": "SC",
     "start_date": "2026-12-07",
@@ -1132,277 +1277,134 @@
    }
   },
   {
-   "id": 1707,
-   "name": "Merry Multiplier",
-   "cost": 10,
-   "img": "https://www.sceducationlottery.com/images/games/instantgames/1707.jpg",
-   "odds": 3.57,
-   "printed": 5120980,
-   "sold_pct": 0.466382,
-   "est_remaining": 2732646,
-   "est_remaining_low": 2732646,
-   "est_remaining_high": 2749247,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    910882,
-    2732646
-   ],
-   "rtp": 0.746883,
-   "launch_rtp": 0.753003,
-   "drift": -0.00612044,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 1.11901,
-   "top_label": "$500,000",
-   "top_value": 500000,
-   "top_rem": 2,
-   "top_total": 4,
-   "p_any": 0.280112,
-   "p_profit": 0.162833,
-   "p_top": 7.31891e-7,
-   "top_one_in": 1366320,
-   "tiers": [
-    {
-     "label": "$500,000",
-     "value": 500000,
-     "total": 4,
-     "rem": 2,
-     "p": 7.31891e-7
-    },
-    {
-     "label": "$10,000",
-     "value": 10000,
-     "total": 25,
-     "rem": 16,
-     "p": 0.00000585513
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 249,
-     "rem": 148,
-     "p": 0.00005416
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 6369,
-     "rem": 3317,
-     "p": 0.00121384
-    },
-    {
-     "label": "$200",
-     "value": 200,
-     "total": 8526,
-     "rem": 4422,
-     "p": 0.00161821
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 65364,
-     "rem": 34468,
-     "p": 0.0126134
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 117579,
-     "rem": 62006,
-     "p": 0.0226908
-    },
-    {
-     "label": "$25",
-     "value": 25,
-     "total": 170519,
-     "rem": 90357,
-     "p": 0.0330658
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 298339,
-     "rem": 158895,
-     "p": 0.0581469
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 170519,
-     "rem": 91335,
-     "p": 0.0334236
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 596955,
-     "rem": 320481,
-     "p": 0.117279
-    }
-   ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 58,
-   "verdict": "good",
-   "reasons": [
-    "Modeled cash return: about 75¢ per $1 (long-run average)",
-    "Big prizes over-represented: 1.12× their fair share"
-   ],
-   "parts": {
-    "value": 0.656,
-    "drift": 0.423,
-    "richness": 0.649
-   },
-   "tickets_per_day": 0,
-   "days_left": null,
-   "first_seen": "2026-11-03T05:00:00+00:00",
-   "is_new": false,
-   "rank": 9,
-   "extra": {
-    "state": "SC",
-    "start_date": "2026-11-03",
-    "start_date_iso": "2026-11-03T05:00:00+00:00",
-    "last_sell": null,
-    "last_claim": null,
-    "available": true,
-    "upcoming": false,
-    "top_prize_odds": 1260000,
-    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
-    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1707",
-    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1707.jpg"
-   }
-  },
-  {
    "id": 1706,
    "name": "Holiday Surprise!",
    "cost": 5,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1706.jpg",
    "odds": 3.96,
    "printed": 2758820,
-   "sold_pct": 0.461761,
-   "est_remaining": 1484904,
-   "est_remaining_low": 1484904,
-   "est_remaining_high": 1503258,
+   "sold_pct": 0.469382,
+   "est_remaining": 1463881,
+   "est_remaining_low": 1463881,
+   "est_remaining_high": 1482416,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    371226,
-    742452
+    365970,
+    731941
    ],
-   "rtp": 0.720134,
+   "rtp": 0.721026,
    "launch_rtp": 0.706802,
-   "drift": 0.0133323,
+   "drift": 0.014224,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.945949,
+   "richness": 0.939424,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 3,
    "top_total": 4,
    "p_any": 0.252525,
-   "p_profit": 0.142794,
-   "p_top": 0.00000202033,
-   "top_one_in": 494968,
+   "p_profit": 0.142762,
+   "p_top": 0.00000204935,
+   "top_one_in": 487960,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 3,
-     "p": 0.00000202033
+     "p": 0.00000204935
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 111,
-     "rem": 63,
-     "p": 0.000042427
+     "rem": 61,
+     "p": 0.0000416701
     },
     {
      "label": "$500",
      "value": 500,
      "total": 541,
-     "rem": 268,
-     "p": 0.000180483
+     "rem": 263,
+     "p": 0.000179659
     },
     {
      "label": "$200",
      "value": 200,
      "total": 373,
-     "rem": 185,
-     "p": 0.000124587
+     "rem": 184,
+     "p": 0.000125693
     },
     {
      "label": "$100",
      "value": 100,
      "total": 8602,
-     "rem": 4365,
-     "p": 0.00293958
+     "rem": 4305,
+     "p": 0.00294081
     },
     {
      "label": "$50",
      "value": 50,
      "total": 12031,
-     "rem": 6276,
-     "p": 0.00422654
+     "rem": 6178,
+     "p": 0.00422029
     },
     {
      "label": "$40",
      "value": 40,
      "total": 18471,
-     "rem": 9650,
-     "p": 0.00649874
+     "rem": 9514,
+     "p": 0.00649916
     },
     {
      "label": "$25",
      "value": 25,
      "total": 12541,
-     "rem": 6622,
-     "p": 0.00445955
+     "rem": 6519,
+     "p": 0.00445323
     },
     {
      "label": "$20",
      "value": 20,
      "total": 57470,
-     "rem": 30422,
-     "p": 0.0204875
+     "rem": 29991,
+     "p": 0.0204873
     },
     {
      "label": "$15",
      "value": 15,
      "total": 91992,
-     "rem": 49168,
-     "p": 0.0331119
+     "rem": 48468,
+     "p": 0.0331092
     },
     {
      "label": "$10",
      "value": 10,
      "total": 195504,
-     "rem": 105014,
-     "p": 0.0707211
+     "rem": 103500,
+     "p": 0.0707025
     },
     {
      "label": "$5",
      "value": 5,
      "total": 299032,
-     "rem": 162940,
-     "p": 0.109731
+     "rem": 160681,
+     "p": 0.109764
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 56,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 57,
    "verdict": "good",
    "reasons": [
     "Modeled cash return: about 72¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.567,
-    "drift": 0.667,
-    "richness": 0.432
+    "value": 0.57,
+    "drift": 0.678,
+    "richness": 0.424
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -1430,105 +1432,105 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1648.jpg",
    "odds": 3.46,
    "printed": 6156800,
-   "sold_pct": 0.490248,
-   "est_remaining": 3138441,
-   "est_remaining_low": 3138441,
-   "est_remaining_high": 3160069,
+   "sold_pct": 0.492515,
+   "est_remaining": 3124484,
+   "est_remaining_low": 3124484,
+   "est_remaining_high": 3146518,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    1046147,
-    3138441
+    1041495,
+    3124484
    ],
-   "rtp": 0.743663,
+   "rtp": 0.743813,
    "launch_rtp": 0.754341,
-   "drift": -0.0106778,
+   "drift": -0.0105278,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.03089,
+   "richness": 1.03059,
    "top_label": "$500,000",
    "top_value": 500000,
    "top_rem": 2,
    "top_total": 5,
    "p_any": 0.289017,
-   "p_profit": 0.1714,
-   "p_top": 6.37259e-7,
-   "top_one_in": 1569220,
+   "p_profit": 0.171381,
+   "p_top": 6.40106e-7,
+   "top_one_in": 1562240,
    "tiers": [
     {
      "label": "$500,000",
      "value": 500000,
      "total": 5,
      "rem": 2,
-     "p": 6.37259e-7
+     "p": 6.40106e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 76,
      "rem": 41,
-     "p": 0.0000130638
+     "p": 0.0000131222
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 1527,
-     "rem": 802,
-     "p": 0.000255541
+     "rem": 798,
+     "p": 0.000255402
     },
     {
      "label": "$500",
      "value": 500,
      "total": 6936,
-     "rem": 3499,
-     "p": 0.00111488
+     "rem": 3485,
+     "p": 0.00111538
     },
     {
      "label": "$200",
      "value": 200,
      "total": 7613,
-     "rem": 3821,
-     "p": 0.00121748
+     "rem": 3807,
+     "p": 0.00121844
     },
     {
      "label": "$100",
      "value": 100,
      "total": 71916,
-     "rem": 36165,
-     "p": 0.0115232
+     "rem": 35987,
+     "p": 0.0115177
     },
     {
      "label": "$50",
      "value": 50,
      "total": 73226,
-     "rem": 36926,
-     "p": 0.0117657
+     "rem": 36748,
+     "p": 0.0117613
     },
     {
      "label": "$25",
      "value": 25,
      "total": 128443,
-     "rem": 65225,
-     "p": 0.0207826
+     "rem": 64922,
+     "p": 0.0207785
     },
     {
      "label": "$20",
      "value": 20,
      "total": 770490,
-     "rem": 391448,
-     "p": 0.124727
+     "rem": 389688,
+     "p": 0.124721
     },
     {
      "label": "$10",
      "value": 10,
      "total": 719190,
-     "rem": 369135,
-     "p": 0.117617
+     "rem": 367552,
+     "p": 0.117636
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 54,
    "verdict": "fair",
    "reasons": [
@@ -1536,8 +1538,8 @@
    ],
    "parts": {
     "value": 0.646,
-    "drift": 0.367,
-    "richness": 0.539
+    "drift": 0.368,
+    "richness": 0.538
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -1565,106 +1567,106 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1689.jpg",
    "odds": 4.22,
    "printed": 6389430,
-   "sold_pct": 0.65116,
-   "est_remaining": 2228886,
-   "est_remaining_low": 2228886,
-   "est_remaining_high": 2228886,
+   "sold_pct": 0.653278,
+   "est_remaining": 2215356,
+   "est_remaining_low": 2215356,
+   "est_remaining_high": 2215356,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    1114443,
-    4457772
+    1107678,
+    4430712
    ],
-   "rtp": 0.741543,
+   "rtp": 0.741273,
    "launch_rtp": 0.754257,
-   "drift": -0.012714,
+   "drift": -0.0129844,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.04588,
+   "richness": 1.03695,
    "top_label": "$500,000",
    "top_value": 500000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.236967,
    "p_profit": 0.236967,
-   "p_top": 4.48655e-7,
-   "top_one_in": 2228890,
+   "p_top": 4.51395e-7,
+   "top_one_in": 2215360,
    "tiers": [
     {
      "label": "$500,000",
      "value": 500000,
      "total": 4,
      "rem": 1,
-     "p": 4.48655e-7
+     "p": 4.51395e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 65,
      "rem": 22,
-     "p": 0.0000098704
+     "p": 0.00000993068
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 1814,
-     "rem": 664,
-     "p": 0.000297907
+     "rem": 654,
+     "p": 0.000295212
     },
     {
      "label": "$500",
      "value": 500,
      "total": 6320,
-     "rem": 2139,
-     "p": 0.000959672
+     "rem": 2121,
+     "p": 0.000957408
     },
     {
      "label": "$200",
      "value": 200,
      "total": 8942,
-     "rem": 3019,
-     "p": 0.00135449
+     "rem": 2993,
+     "p": 0.00135102
     },
     {
      "label": "$150",
      "value": 150,
      "total": 8160,
-     "rem": 2750,
-     "p": 0.0012338
+     "rem": 2730,
+     "p": 0.00123231
     },
     {
      "label": "$100",
      "value": 100,
      "total": 50675,
-     "rem": 17218,
-     "p": 0.00772494
+     "rem": 17109,
+     "p": 0.00772291
     },
     {
      "label": "$50",
      "value": 50,
      "total": 53259,
-     "rem": 18353,
-     "p": 0.00823416
+     "rem": 18240,
+     "p": 0.00823344
     },
     {
      "label": "$30",
      "value": 30,
      "total": 212900,
-     "rem": 73878,
-     "p": 0.0331457
+     "rem": 73441,
+     "p": 0.0331509
     },
     {
      "label": "$20",
      "value": 20,
      "total": 1171944,
-     "rem": 410128,
-     "p": 0.184006
+     "rem": 407655,
+     "p": 0.184013
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 53,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 52,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 74¢ per $1 (long-run average)",
@@ -1672,8 +1674,8 @@
    ],
    "parts": {
     "value": 0.638,
-    "drift": 0.341,
-    "richness": 0.557
+    "drift": 0.338,
+    "richness": 0.546
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -1701,121 +1703,121 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1694.jpg",
    "odds": 3.87,
    "printed": 3039920,
-   "sold_pct": 0.574098,
-   "est_remaining": 1294709,
-   "est_remaining_low": 1294709,
-   "est_remaining_high": 1323151,
+   "sold_pct": 0.576598,
+   "est_remaining": 1287108,
+   "est_remaining_low": 1287108,
+   "est_remaining_high": 1315456,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    431570,
-    1294709
+    429036,
+    1287108
    ],
-   "rtp": 0.710579,
+   "rtp": 0.710752,
    "launch_rtp": 0.70882,
-   "drift": 0.00175868,
+   "drift": 0.00193202,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.00349,
+   "richness": 0.998565,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 2,
    "top_total": 4,
    "p_any": 0.258398,
-   "p_profit": 0.147768,
-   "p_top": 0.00000154475,
-   "top_one_in": 647355,
+   "p_profit": 0.147761,
+   "p_top": 0.00000155387,
+   "top_one_in": 643554,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 2,
-     "p": 0.00000154475
+     "p": 0.00000155387
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 231,
-     "rem": 113,
-     "p": 0.0000872783
+     "rem": 111,
+     "p": 0.0000862398
     },
     {
      "label": "$500",
      "value": 500,
      "total": 853,
-     "rem": 350,
-     "p": 0.000270331
+     "rem": 347,
+     "p": 0.000269597
     },
     {
      "label": "$200",
      "value": 200,
      "total": 840,
      "rem": 339,
-     "p": 0.000261835
+     "p": 0.000263381
     },
     {
      "label": "$100",
      "value": 100,
      "total": 9339,
-     "rem": 3841,
-     "p": 0.00296669
+     "rem": 3823,
+     "p": 0.00297022
     },
     {
      "label": "$50",
      "value": 50,
      "total": 14958,
-     "rem": 6253,
-     "p": 0.00482966
+     "rem": 6216,
+     "p": 0.00482943
     },
     {
      "label": "$30",
      "value": 30,
      "total": 25535,
-     "rem": 10543,
-     "p": 0.00814314
+     "rem": 10485,
+     "p": 0.00814617
     },
     {
      "label": "$25",
      "value": 25,
      "total": 25027,
-     "rem": 10339,
-     "p": 0.00798558
+     "rem": 10274,
+     "p": 0.00798224
     },
     {
      "label": "$20",
      "value": 20,
      "total": 63293,
-     "rem": 26112,
-     "p": 0.0201682
+     "rem": 25939,
+     "p": 0.0201529
     },
     {
      "label": "$10",
      "value": 10,
      "total": 316351,
-     "rem": 133424,
-     "p": 0.103053
+     "rem": 132649,
+     "p": 0.10306
     },
     {
      "label": "$5",
      "value": 5,
      "total": 329078,
-     "rem": 143234,
-     "p": 0.11063
+     "rem": 142401,
+     "p": 0.110636
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 52,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 71¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.535,
-    "drift": 0.522,
-    "richness": 0.504
+    "value": 0.536,
+    "drift": 0.524,
+    "richness": 0.498
    },
    "tickets_per_day": 0,
    "days_left": null,
@@ -1837,125 +1839,285 @@
    }
   },
   {
+   "id": 1716,
+   "name": "Power Spot Bingo",
+   "cost": 3,
+   "img": "https://www.sceducationlottery.com/images/games/instantgames/1716.jpg",
+   "odds": 3.9,
+   "printed": 2734330,
+   "sold_pct": 0.174795,
+   "est_remaining": 2256382,
+   "est_remaining_low": 2256382,
+   "est_remaining_high": 2263624,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": null,
+   "rtp": 0.690519,
+   "launch_rtp": 0.682765,
+   "drift": 0.00775475,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 1.01207,
+   "top_label": "$75,000",
+   "top_value": 75000,
+   "top_rem": 5,
+   "top_total": 5,
+   "p_any": 0.25641,
+   "p_profit": 0.141067,
+   "p_top": 0.00000221594,
+   "top_one_in": 451276,
+   "tiers": [
+    {
+     "label": "$75,000",
+     "value": 75000,
+     "total": 5,
+     "rem": 5,
+     "p": 0.00000221594
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 70,
+     "rem": 61,
+     "p": 0.0000270344
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 107,
+     "rem": 86,
+     "p": 0.0000381141
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 1919,
+     "rem": 1576,
+     "p": 0.000698463
+    },
+    {
+     "label": "$60",
+     "value": 60,
+     "total": 366,
+     "rem": 301,
+     "p": 0.000133399
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 7579,
+     "rem": 6167,
+     "p": 0.00273314
+    },
+    {
+     "label": "$30",
+     "value": 30,
+     "total": 7595,
+     "rem": 6204,
+     "p": 0.00274953
+    },
+    {
+     "label": "$25",
+     "value": 25,
+     "total": 13824,
+     "rem": 11340,
+     "p": 0.00502574
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 27333,
+     "rem": 22385,
+     "p": 0.00992075
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 41047,
+     "rem": 33590,
+     "p": 0.0148867
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 68250,
+     "rem": 56238,
+     "p": 0.024924
+    },
+    {
+     "label": "$6",
+     "value": 6,
+     "total": 54761,
+     "rem": 45148,
+     "p": 0.020009
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 163878,
+     "rem": 135201,
+     "p": 0.0599194
+    },
+    {
+     "label": "$3",
+     "value": 3,
+     "total": 314377,
+     "rem": 260258,
+     "p": 0.115343
+    }
+   ],
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 52,
+   "verdict": "fair",
+   "reasons": [
+    "Modeled cash return: about 69¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.468,
+    "drift": 0.597,
+    "richness": 0.515
+   },
+   "tickets_per_day": 0,
+   "days_left": null,
+   "first_seen": "2026-12-01T05:00:00+00:00",
+   "is_new": true,
+   "rank": 14,
+   "extra": {
+    "state": "SC",
+    "start_date": "2026-12-01",
+    "start_date_iso": "2026-12-01T05:00:00+00:00",
+    "last_sell": null,
+    "last_claim": null,
+    "available": true,
+    "upcoming": false,
+    "top_prize_odds": 528000,
+    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
+    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1716",
+    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1716.jpg"
+   }
+  },
+  {
    "id": 1698,
    "name": "Triple Red 777 ($10)",
    "cost": 10,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1698.jpg",
    "odds": 3.46,
    "printed": 6636560,
-   "sold_pct": 0.445408,
-   "est_remaining": 3680585,
-   "est_remaining_low": 3680585,
-   "est_remaining_high": 3711169,
+   "sold_pct": 0.448595,
+   "est_remaining": 3659434,
+   "est_remaining_low": 3659434,
+   "est_remaining_high": 3690290,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    1226862,
-    3680585
+    1219811,
+    3659434
    ],
-   "rtp": 0.739459,
+   "rtp": 0.739546,
    "launch_rtp": 0.752839,
-   "drift": -0.0133801,
+   "drift": -0.0132931,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.03522,
+   "richness": 1.03264,
    "top_label": "$500,000",
    "top_value": 500000,
    "top_rem": 2,
    "top_total": 5,
    "p_any": 0.289017,
-   "p_profit": 0.17128,
-   "p_top": 5.43392e-7,
-   "top_one_in": 1840290,
+   "p_profit": 0.171266,
+   "p_top": 5.46533e-7,
+   "top_one_in": 1829720,
    "tiers": [
     {
      "label": "$500,000",
      "value": 500000,
      "total": 5,
      "rem": 2,
-     "p": 5.43392e-7
+     "p": 5.46533e-7
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 61,
      "rem": 37,
-     "p": 0.0000100527
+     "p": 0.0000101109
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 993,
-     "rem": 569,
-     "p": 0.000154595
+     "rem": 564,
+     "p": 0.000154122
     },
     {
      "label": "$900",
      "value": 900,
      "total": 883,
-     "rem": 503,
-     "p": 0.000136663
+     "rem": 498,
+     "p": 0.000136087
     },
     {
      "label": "$500",
      "value": 500,
      "total": 4585,
-     "rem": 2521,
-     "p": 0.000684945
+     "rem": 2509,
+     "p": 0.000685625
     },
     {
      "label": "$300",
      "value": 300,
      "total": 5166,
-     "rem": 2846,
-     "p": 0.000773247
+     "rem": 2835,
+     "p": 0.00077471
     },
     {
      "label": "$200",
      "value": 200,
      "total": 9717,
-     "rem": 5302,
-     "p": 0.00144053
+     "rem": 5266,
+     "p": 0.00143902
     },
     {
      "label": "$100",
      "value": 100,
      "total": 73997,
-     "rem": 40118,
-     "p": 0.0108999
+     "rem": 39871,
+     "p": 0.0108954
     },
     {
      "label": "$60",
      "value": 60,
      "total": 51682,
-     "rem": 28169,
-     "p": 0.0076534
+     "rem": 27988,
+     "p": 0.00764818
     },
     {
      "label": "$30",
      "value": 30,
      "total": 110809,
-     "rem": 60779,
-     "p": 0.0165134
+     "rem": 60407,
+     "p": 0.0165072
     },
     {
      "label": "$20",
      "value": 20,
      "total": 885252,
-     "rem": 489565,
-     "p": 0.133013
+     "rem": 486759,
+     "p": 0.133015
     },
     {
      "label": "$10",
      "value": 10,
      "total": 774931,
-     "rem": 433342,
-     "p": 0.117737
+     "rem": 430904,
+     "p": 0.117752
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 52,
    "verdict": "fair",
    "reasons": [
@@ -1963,14 +2125,14 @@
    ],
    "parts": {
     "value": 0.632,
-    "drift": 0.333,
-    "richness": 0.544
+    "drift": 0.334,
+    "richness": 0.541
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-10-06T04:00:00+00:00",
    "is_new": false,
-   "rank": 14,
+   "rank": 15,
    "extra": {
     "state": "SC",
     "start_date": "2026-10-06",
@@ -1992,67 +2154,67 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1702.jpg",
    "odds": 4.79,
    "printed": 5259500,
-   "sold_pct": 0.038463,
-   "est_remaining": 5057204,
-   "est_remaining_low": 5057204,
-   "est_remaining_high": 5060800,
+   "sold_pct": 0.0414065,
+   "est_remaining": 5041723,
+   "est_remaining_low": 5041723,
+   "est_remaining_high": 5045777,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.709941,
+   "rtp": 0.70984,
    "launch_rtp": 0.710402,
-   "drift": -0.000461419,
+   "drift": -0.000561863,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.998858,
+   "richness": 0.998692,
    "top_label": "$250",
    "top_value": 250,
-   "top_rem": 30337,
+   "top_rem": 30236,
    "top_total": 31582,
    "p_any": 0.208768,
-   "p_profit": 0.125302,
-   "p_top": 0.00599877,
-   "top_one_in": 166.701,
+   "p_profit": 0.125294,
+   "p_top": 0.00599716,
+   "top_one_in": 166.746,
    "tiers": [
     {
      "label": "$250",
      "value": 250,
      "total": 31582,
-     "rem": 30337,
-     "p": 0.00599877
+     "rem": 30236,
+     "p": 0.00599716
     },
     {
      "label": "$50",
      "value": 50,
      "total": 14039,
-     "rem": 13473,
-     "p": 0.00266412
+     "rem": 13428,
+     "p": 0.00266338
     },
     {
      "label": "$20",
      "value": 20,
      "total": 175380,
-     "rem": 168448,
-     "p": 0.0333085
+     "rem": 167909,
+     "p": 0.0333039
     },
     {
      "label": "$10",
      "value": 10,
      "total": 438335,
-     "rem": 421418,
-     "p": 0.0833302
+     "rem": 420124,
+     "p": 0.0833294
     },
     {
      "label": "$5",
      "value": 5,
      "total": 438680,
-     "rem": 422107,
-     "p": 0.0834665
+     "rem": 420854,
+     "p": 0.0834742
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 51,
    "verdict": "fair",
    "reasons": [
@@ -2060,14 +2222,14 @@
    ],
    "parts": {
     "value": 0.533,
-    "drift": 0.494,
-    "richness": 0.499
+    "drift": 0.493,
+    "richness": 0.498
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-11-23T05:00:00+00:00",
    "is_new": false,
-   "rank": 15,
+   "rank": 16,
    "extra": {
     "state": "SC",
     "start_date": "2026-11-23",
@@ -2083,305 +2245,145 @@
    }
   },
   {
-   "id": 1716,
-   "name": "Power Spot Bingo",
-   "cost": 3,
-   "img": "https://www.sceducationlottery.com/images/games/instantgames/1716.jpg",
-   "odds": 3.9,
-   "printed": 2734330,
-   "sold_pct": 0.168159,
-   "est_remaining": 2274528,
-   "est_remaining_low": 2274528,
-   "est_remaining_high": 2281671,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": null,
-   "rtp": 0.69003,
-   "launch_rtp": 0.682765,
-   "drift": 0.0072652,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 1.004,
-   "top_label": "$75,000",
-   "top_value": 75000,
-   "top_rem": 5,
-   "top_total": 5,
-   "p_any": 0.256411,
-   "p_profit": 0.141075,
-   "p_top": 0.00000219826,
-   "top_one_in": 454906,
-   "tiers": [
-    {
-     "label": "$75,000",
-     "value": 75000,
-     "total": 5,
-     "rem": 5,
-     "p": 0.00000219826
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 70,
-     "rem": 61,
-     "p": 0.0000268188
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 107,
-     "rem": 86,
-     "p": 0.00003781
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 1919,
-     "rem": 1585,
-     "p": 0.000696848
-    },
-    {
-     "label": "$60",
-     "value": 60,
-     "total": 366,
-     "rem": 302,
-     "p": 0.000132775
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 7579,
-     "rem": 6228,
-     "p": 0.00273815
-    },
-    {
-     "label": "$30",
-     "value": 30,
-     "total": 7595,
-     "rem": 6261,
-     "p": 0.00275266
-    },
-    {
-     "label": "$25",
-     "value": 25,
-     "total": 13824,
-     "rem": 11430,
-     "p": 0.00502522
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 27333,
-     "rem": 22570,
-     "p": 0.00992294
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 41047,
-     "rem": 33871,
-     "p": 0.0148914
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 68250,
-     "rem": 56700,
-     "p": 0.0249282
-    },
-    {
-     "label": "$6",
-     "value": 6,
-     "total": 54761,
-     "rem": 45508,
-     "p": 0.0200077
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 163878,
-     "rem": 136273,
-     "p": 0.0599127
-    },
-    {
-     "label": "$3",
-     "value": 3,
-     "total": 314377,
-     "rem": 262333,
-     "p": 0.115335
-    }
-   ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 51,
-   "verdict": "fair",
-   "reasons": [
-    "Modeled cash return: about 69¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.467,
-    "drift": 0.591,
-    "richness": 0.505
-   },
-   "tickets_per_day": 0,
-   "days_left": null,
-   "first_seen": "2026-12-01T05:00:00+00:00",
-   "is_new": true,
-   "rank": 16,
-   "extra": {
-    "state": "SC",
-    "start_date": "2026-12-01",
-    "start_date_iso": "2026-12-01T05:00:00+00:00",
-    "last_sell": null,
-    "last_claim": null,
-    "available": true,
-    "upcoming": false,
-    "top_prize_odds": 528000,
-    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
-    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1716",
-    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1716.jpg"
-   }
-  },
-  {
    "id": 1708,
    "name": "SUPER LOTERIA™",
    "cost": 5,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1708.jpg",
    "odds": 3.97,
    "printed": 3273010,
-   "sold_pct": 0.0321699,
-   "est_remaining": 3167718,
-   "est_remaining_low": 3167718,
-   "est_remaining_high": 3170178,
+   "sold_pct": 0.0368664,
+   "est_remaining": 3152346,
+   "est_remaining_low": 3152346,
+   "est_remaining_high": 3155129,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.709667,
+   "rtp": 0.709876,
    "launch_rtp": 0.70846,
-   "drift": 0.00120693,
+   "drift": 0.00141535,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.968662,
+   "richness": 0.973385,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 4,
    "top_total": 4,
    "p_any": 0.251889,
-   "p_profit": 0.143561,
-   "p_top": 0.00000126274,
-   "top_one_in": 791930,
+   "p_profit": 0.143549,
+   "p_top": 0.0000012689,
+   "top_one_in": 788087,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 4,
-     "p": 0.00000126274
+     "p": 0.0000012689
     },
     {
      "label": "$25,000",
      "value": 25000,
      "total": 4,
      "rem": 4,
-     "p": 0.00000126274
+     "p": 0.0000012689
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 8,
      "rem": 7,
-     "p": 0.00000220979
+     "p": 0.00000222057
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 106,
      "rem": 104,
-     "p": 0.0000328312
+     "p": 0.0000329913
     },
     {
      "label": "$500",
      "value": 500,
      "total": 171,
-     "rem": 163,
-     "p": 0.0000514566
+     "rem": 161,
+     "p": 0.0000510731
     },
     {
      "label": "$150",
      "value": 150,
      "total": 1362,
-     "rem": 1316,
-     "p": 0.000415441
+     "rem": 1308,
+     "p": 0.000414929
     },
     {
      "label": "$100",
      "value": 100,
      "total": 4878,
-     "rem": 4710,
-     "p": 0.00148687
+     "rem": 4679,
+     "p": 0.00148429
     },
     {
      "label": "$75",
      "value": 75,
      "total": 14018,
-     "rem": 13548,
-     "p": 0.0042769
+     "rem": 13477,
+     "p": 0.00427523
     },
     {
      "label": "$50",
      "value": 50,
      "total": 16307,
-     "rem": 15764,
-     "p": 0.00497645
+     "rem": 15690,
+     "p": 0.00497725
     },
     {
      "label": "$25",
      "value": 25,
      "total": 51832,
-     "rem": 50103,
-     "p": 0.0158167
+     "rem": 49863,
+     "p": 0.0158177
     },
     {
      "label": "$20",
      "value": 20,
      "total": 54498,
-     "rem": 52736,
-     "p": 0.0166479
+     "rem": 52488,
+     "p": 0.0166505
     },
     {
      "label": "$15",
      "value": 15,
      "total": 95375,
-     "rem": 92171,
-     "p": 0.029097
+     "rem": 91743,
+     "p": 0.0291031
     },
     {
      "label": "$10",
      "value": 10,
      "total": 231588,
-     "rem": 224130,
-     "p": 0.0707544
+     "rem": 222989,
+     "p": 0.0707375
     },
     {
      "label": "$5",
      "value": 5,
      "total": 354285,
-     "rem": 343154,
-     "p": 0.108328
+     "rem": 341525,
+     "p": 0.10834
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 51,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 71¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.532,
-    "drift": 0.515,
-    "richness": 0.461
+    "value": 0.533,
+    "drift": 0.518,
+    "richness": 0.467
    },
    "tickets_per_day": null,
    "days_left": null,
@@ -2403,147 +2405,314 @@
    }
   },
   {
+   "id": 1722,
+   "name": "Lady Jumbo Bucks Crossword",
+   "cost": 3,
+   "img": "https://www.sceducationlottery.com/images/games/instantgames/1722.jpg",
+   "odds": 3.99,
+   "printed": 4328640,
+   "sold_pct": 0.0582188,
+   "est_remaining": 4076632,
+   "est_remaining_low": 4076632,
+   "est_remaining_high": 4086411,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": null,
+   "rtp": 0.690663,
+   "launch_rtp": 0.688496,
+   "drift": 0.0021675,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 1.00493,
+   "top_label": "$100,000",
+   "top_value": 100000,
+   "top_rem": 7,
+   "top_total": 7,
+   "p_any": 0.250627,
+   "p_profit": 0.140285,
+   "p_top": 0.0000017171,
+   "top_one_in": 582376,
+   "tiers": [
+    {
+     "label": "$100,000",
+     "value": 100000,
+     "total": 7,
+     "rem": 7,
+     "p": 0.0000017171
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 36,
+     "rem": 36,
+     "p": 0.00000883082
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 181,
+     "rem": 169,
+     "p": 0.0000414558
+    },
+    {
+     "label": "$150",
+     "value": 150,
+     "total": 358,
+     "rem": 338,
+     "p": 0.0000829116
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 900,
+     "rem": 845,
+     "p": 0.000207279
+    },
+    {
+     "label": "$60",
+     "value": 60,
+     "total": 3599,
+     "rem": 3334,
+     "p": 0.000817832
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 13134,
+     "rem": 12319,
+     "p": 0.00302186
+    },
+    {
+     "label": "$40",
+     "value": 40,
+     "total": 11694,
+     "rem": 10952,
+     "p": 0.00268653
+    },
+    {
+     "label": "$30",
+     "value": 30,
+     "total": 26047,
+     "rem": 24438,
+     "p": 0.00599465
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 32527,
+     "rem": 30527,
+     "p": 0.00748829
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 43287,
+     "rem": 40663,
+     "p": 0.00997466
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 43324,
+     "rem": 40639,
+     "p": 0.00996877
+    },
+    {
+     "label": "$9",
+     "value": 9,
+     "total": 129933,
+     "rem": 122342,
+     "p": 0.0300106
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 303360,
+     "rem": 285282,
+     "p": 0.0699798
+    },
+    {
+     "label": "$3",
+     "value": 3,
+     "total": 476486,
+     "rem": 449822,
+     "p": 0.110342
+    }
+   ],
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 50,
+   "verdict": "fair",
+   "reasons": [
+    "Modeled cash return: about 69¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.469,
+    "drift": 0.527,
+    "richness": 0.506
+   },
+   "tickets_per_day": 0,
+   "days_left": null,
+   "first_seen": "2026-11-30T05:00:00+00:00",
+   "is_new": true,
+   "rank": 18,
+   "extra": {
+    "state": "SC",
+    "start_date": "2026-11-30",
+    "start_date_iso": "2026-11-30T05:00:00+00:00",
+    "last_sell": null,
+    "last_claim": null,
+    "available": true,
+    "upcoming": false,
+    "top_prize_odds": 600000,
+    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
+    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1722",
+    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1722.jpg"
+   }
+  },
+  {
    "id": 1697,
    "name": "Triple Red 777 ($5)",
    "cost": 5,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1697.jpg",
    "odds": 3.98,
    "printed": 3273170,
-   "sold_pct": 0.557118,
-   "est_remaining": 1449628,
-   "est_remaining_low": 1449628,
-   "est_remaining_high": 1460603,
+   "sold_pct": 0.561377,
+   "est_remaining": 1435686,
+   "est_remaining_low": 1435686,
+   "est_remaining_high": 1446994,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    483209,
-    1449628
+    478562,
+    1435686
    ],
-   "rtp": 0.706888,
+   "rtp": 0.707156,
    "launch_rtp": 0.707816,
-   "drift": -0.000928105,
+   "drift": -0.000659643,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.967687,
+   "richness": 0.967265,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 2,
    "top_total": 4,
    "p_any": 0.251256,
-   "p_profit": 0.142058,
-   "p_top": 0.00000137966,
-   "top_one_in": 724814,
+   "p_profit": 0.142025,
+   "p_top": 0.00000139306,
+   "top_one_in": 717843,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 2,
-     "p": 0.00000137966
+     "p": 0.00000139306
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 304,
-     "rem": 139,
-     "p": 0.0000958867
+     "rem": 137,
+     "p": 0.0000954248
     },
     {
      "label": "$500",
      "value": 500,
      "total": 1085,
-     "rem": 456,
-     "p": 0.000314563
+     "rem": 452,
+     "p": 0.000314832
     },
     {
      "label": "$200",
      "value": 200,
      "total": 948,
-     "rem": 396,
-     "p": 0.000273174
+     "rem": 391,
+     "p": 0.000272344
     },
     {
      "label": "$100",
      "value": 100,
      "total": 10671,
-     "rem": 4606,
-     "p": 0.00317737
+     "rem": 4558,
+     "p": 0.00317479
     },
     {
      "label": "$60",
      "value": 60,
      "total": 2697,
-     "rem": 1155,
-     "p": 0.000796756
+     "rem": 1137,
+     "p": 0.000791956
     },
     {
      "label": "$50",
      "value": 50,
      "total": 9961,
-     "rem": 4261,
-     "p": 0.00293937
+     "rem": 4222,
+     "p": 0.00294075
     },
     {
      "label": "$40",
      "value": 40,
      "total": 8205,
-     "rem": 3549,
-     "p": 0.00244821
+     "rem": 3501,
+     "p": 0.00243856
     },
     {
      "label": "$30",
      "value": 30,
      "total": 10837,
-     "rem": 4631,
-     "p": 0.00319461
+     "rem": 4593,
+     "p": 0.00319917
     },
     {
      "label": "$20",
      "value": 20,
      "total": 81836,
-     "rem": 36051,
-     "p": 0.0248691
+     "rem": 35714,
+     "p": 0.0248759
     },
     {
      "label": "$15",
      "value": 15,
      "total": 109208,
-     "rem": 46845,
-     "p": 0.0323152
+     "rem": 46354,
+     "p": 0.032287
     },
     {
      "label": "$10",
      "value": 10,
      "total": 231909,
-     "rem": 103840,
-     "p": 0.0716322
+     "rem": 102842,
+     "p": 0.0716327
     },
     {
      "label": "$5",
      "value": 5,
      "total": 354739,
-     "rem": 158297,
-     "p": 0.109198
+     "rem": 156822,
+     "p": 0.109231
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 50,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 71¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.523,
-    "drift": 0.488,
-    "richness": 0.46
+    "value": 0.524,
+    "drift": 0.492,
+    "richness": 0.459
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-10-06T04:00:00+00:00",
    "is_new": false,
-   "rank": 18,
+   "rank": 19,
    "extra": {
     "state": "SC",
     "start_date": "2026-10-06",
@@ -2565,110 +2734,110 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1699.jpg",
    "odds": 3.97,
    "printed": 5932210,
-   "sold_pct": 0.293807,
-   "est_remaining": 4189284,
-   "est_remaining_low": 4189284,
-   "est_remaining_high": 4216691,
+   "sold_pct": 0.296325,
+   "est_remaining": 4174345,
+   "est_remaining_low": 4174345,
+   "est_remaining_high": 4202200,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.70878,
+   "rtp": 0.708941,
    "launch_rtp": 0.714948,
-   "drift": -0.00616808,
+   "drift": -0.00600699,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.00342,
+   "richness": 1.00388,
    "top_label": "$250,000",
    "top_value": 250000,
    "top_rem": 4,
    "top_total": 6,
    "p_any": 0.251889,
-   "p_profit": 0.131238,
-   "p_top": 9.54817e-7,
-   "top_one_in": 1047320,
+   "p_profit": 0.131222,
+   "p_top": 9.58234e-7,
+   "top_one_in": 1043590,
    "tiers": [
     {
      "label": "$250,000",
      "value": 250000,
      "total": 6,
      "rem": 4,
-     "p": 9.54817e-7
+     "p": 9.58234e-7
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 54,
      "rem": 40,
-     "p": 0.00000954817
+     "p": 0.00000958234
     },
     {
      "label": "$500",
      "value": 500,
      "total": 393,
-     "rem": 277,
-     "p": 0.0000661211
+     "rem": 276,
+     "p": 0.0000661182
     },
     {
      "label": "$250",
      "value": 250,
      "total": 590,
      "rem": 407,
-     "p": 0.0000971526
+     "p": 0.0000975003
     },
     {
      "label": "$100",
      "value": 100,
      "total": 18687,
-     "rem": 13012,
-     "p": 0.00310602
+     "rem": 12966,
+     "p": 0.00310612
     },
     {
      "label": "$50",
      "value": 50,
      "total": 111798,
-     "rem": 78349,
-     "p": 0.0187022
+     "rem": 78061,
+     "p": 0.0187002
     },
     {
      "label": "$25",
      "value": 25,
      "total": 118506,
-     "rem": 82884,
-     "p": 0.0197848
+     "rem": 82585,
+     "p": 0.0197839
     },
     {
      "label": "$10",
      "value": 10,
      "total": 533149,
-     "rem": 374820,
-     "p": 0.0894711
+     "rem": 373428,
+     "p": 0.0894579
     },
     {
      "label": "$5",
      "value": 5,
      "total": 711076,
-     "rem": 505442,
-     "p": 0.120651
+     "rem": 503705,
+     "p": 0.120667
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 49,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 71¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.529,
-    "drift": 0.423,
-    "richness": 0.504
+    "value": 0.53,
+    "drift": 0.425,
+    "richness": 0.505
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-08-10T04:00:00+00:00",
    "is_new": false,
-   "rank": 19,
+   "rank": 20,
    "extra": {
     "state": "SC",
     "start_date": "2026-08-10",
@@ -2684,597 +2853,135 @@
    }
   },
   {
-   "id": 1722,
-   "name": "Lady Jumbo Bucks Crossword",
-   "cost": 3,
-   "img": "https://www.sceducationlottery.com/images/games/instantgames/1722.jpg",
-   "odds": 3.99,
-   "printed": 4328640,
-   "sold_pct": 0.0539971,
-   "est_remaining": 4094906,
-   "est_remaining_low": 4094906,
-   "est_remaining_high": 4104035,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": null,
-   "rtp": 0.690455,
-   "launch_rtp": 0.688496,
-   "drift": 0.00195939,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 1.00517,
-   "top_label": "$100,000",
-   "top_value": 100000,
-   "top_rem": 7,
-   "top_total": 7,
-   "p_any": 0.250627,
-   "p_profit": 0.140304,
-   "p_top": 0.00000170944,
-   "top_one_in": 584987,
-   "tiers": [
-    {
-     "label": "$100,000",
-     "value": 100000,
-     "total": 7,
-     "rem": 7,
-     "p": 0.00000170944
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 36,
-     "rem": 36,
-     "p": 0.00000879141
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 181,
-     "rem": 170,
-     "p": 0.000041515
-    },
-    {
-     "label": "$150",
-     "value": 150,
-     "total": 358,
-     "rem": 338,
-     "p": 0.0000825416
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 900,
-     "rem": 850,
-     "p": 0.000207575
-    },
-    {
-     "label": "$60",
-     "value": 60,
-     "total": 3599,
-     "rem": 3353,
-     "p": 0.000818822
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 13134,
-     "rem": 12375,
-     "p": 0.00302205
-    },
-    {
-     "label": "$40",
-     "value": 40,
-     "total": 11694,
-     "rem": 10998,
-     "p": 0.00268578
-    },
-    {
-     "label": "$30",
-     "value": 30,
-     "total": 26047,
-     "rem": 24558,
-     "p": 0.00599721
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 32527,
-     "rem": 30660,
-     "p": 0.00748735
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 43287,
-     "rem": 40862,
-     "p": 0.00997874
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 43324,
-     "rem": 40820,
-     "p": 0.00996848
-    },
-    {
-     "label": "$9",
-     "value": 9,
-     "total": 129933,
-     "rem": 122905,
-     "p": 0.0300141
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 303360,
-     "rem": 286599,
-     "p": 0.0699892
-    },
-    {
-     "label": "$3",
-     "value": 3,
-     "total": 476486,
-     "rem": 451762,
-     "p": 0.110323
-    }
-   ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 49,
-   "verdict": "fair",
-   "reasons": [
-    "Modeled cash return: about 69¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.468,
-    "drift": 0.524,
-    "richness": 0.506
-   },
-   "tickets_per_day": 0,
-   "days_left": null,
-   "first_seen": "2026-11-30T05:00:00+00:00",
-   "is_new": true,
-   "rank": 20,
-   "extra": {
-    "state": "SC",
-    "start_date": "2026-11-30",
-    "start_date_iso": "2026-11-30T05:00:00+00:00",
-    "last_sell": null,
-    "last_claim": null,
-    "available": true,
-    "upcoming": false,
-    "top_prize_odds": 600000,
-    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
-    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1722",
-    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1722.jpg"
-   }
-  },
-  {
-   "id": 1712,
-   "name": "5 Times Lucky",
-   "cost": 5,
-   "img": "https://www.sceducationlottery.com/images/games/instantgames/1712.jpg",
-   "odds": 4.01,
-   "printed": 4009440,
-   "sold_pct": 0.172506,
-   "est_remaining": 3317788,
-   "est_remaining_low": 3317788,
-   "est_remaining_high": 3331448,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    829447,
-    1658894
-   ],
-   "rtp": 0.701077,
-   "launch_rtp": 0.707985,
-   "drift": -0.00690781,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.994752,
-   "top_label": "$300,000",
-   "top_value": 300000,
-   "top_rem": 3,
-   "top_total": 4,
-   "p_any": 0.249377,
-   "p_profit": 0.140546,
-   "p_top": 9.04217e-7,
-   "top_one_in": 1105930,
-   "tiers": [
-    {
-     "label": "$300,000",
-     "value": 300000,
-     "total": 4,
-     "rem": 3,
-     "p": 9.04217e-7
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 206,
-     "rem": 186,
-     "p": 0.0000560614
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 1345,
-     "rem": 1091,
-     "p": 0.000328834
-    },
-    {
-     "label": "$200",
-     "value": 200,
-     "total": 1481,
-     "rem": 1221,
-     "p": 0.000368016
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 11639,
-     "rem": 9587,
-     "p": 0.00288958
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 11719,
-     "rem": 9647,
-     "p": 0.00290766
-    },
-    {
-     "label": "$40",
-     "value": 40,
-     "total": 29251,
-     "rem": 23991,
-     "p": 0.00723102
-    },
-    {
-     "label": "$25",
-     "value": 25,
-     "total": 8316,
-     "rem": 6838,
-     "p": 0.00206101
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 83606,
-     "rem": 68915,
-     "p": 0.0207714
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 133676,
-     "rem": 110176,
-     "p": 0.0332077
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 284056,
-     "rem": 234646,
-     "p": 0.0707236
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 434562,
-     "rem": 361078,
-     "p": 0.108831
-    }
-   ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 47,
-   "verdict": "fair",
-   "reasons": [
-    "Modeled cash return: about 70¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.504,
-    "drift": 0.414,
-    "richness": 0.493
-   },
-   "tickets_per_day": 0,
-   "days_left": null,
-   "first_seen": "2026-12-01T05:00:00+00:00",
-   "is_new": true,
-   "rank": 21,
-   "extra": {
-    "state": "SC",
-    "start_date": "2026-12-01",
-    "start_date_iso": "2026-12-01T05:00:00+00:00",
-    "last_sell": null,
-    "last_claim": null,
-    "available": true,
-    "upcoming": false,
-    "top_prize_odds": 960000,
-    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
-    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1712",
-    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1712.jpg"
-   }
-  },
-  {
-   "id": 1705,
-   "name": "Light Up the Season",
-   "cost": 2,
-   "img": "https://www.sceducationlottery.com/images/games/instantgames/1705.jpg",
-   "odds": 4.43,
-   "printed": 2308990,
-   "sold_pct": 0.388912,
-   "est_remaining": 1410997,
-   "est_remaining_low": 1410997,
-   "est_remaining_high": 1430300,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": null,
-   "rtp": 0.676585,
-   "launch_rtp": 0.673658,
-   "drift": 0.00292724,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.919854,
-   "top_label": "$30,000",
-   "top_value": 30000,
-   "top_rem": 4,
-   "top_total": 4,
-   "p_any": 0.225733,
-   "p_profit": 0.114284,
-   "p_top": 0.00000283487,
-   "top_one_in": 352749,
-   "tiers": [
-    {
-     "label": "$30,000",
-     "value": 30000,
-     "total": 4,
-     "rem": 4,
-     "p": 0.00000283487
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 19,
-     "rem": 12,
-     "p": 0.00000850462
-    },
-    {
-     "label": "$200",
-     "value": 200,
-     "total": 299,
-     "rem": 165,
-     "p": 0.000116939
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 1543,
-     "rem": 866,
-     "p": 0.00061375
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 4789,
-     "rem": 2827,
-     "p": 0.00200355
-    },
-    {
-     "label": "$40",
-     "value": 40,
-     "total": 2315,
-     "rem": 1324,
-     "p": 0.000938344
-    },
-    {
-     "label": "$25",
-     "value": 25,
-     "total": 8414,
-     "rem": 5045,
-     "p": 0.00357549
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 23088,
-     "rem": 13537,
-     "p": 0.00959393
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 42303,
-     "rem": 25167,
-     "p": 0.0178363
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 84608,
-     "rem": 51137,
-     "p": 0.0362417
-    },
-    {
-     "label": "$4",
-     "value": 4,
-     "total": 99971,
-     "rem": 61170,
-     "p": 0.0433523
-    },
-    {
-     "label": "$2",
-     "value": 2,
-     "total": 253863,
-     "rem": 157255,
-     "p": 0.11145
-    }
-   ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 45,
-   "verdict": "fair",
-   "reasons": [
-    "Modeled cash return: about 68¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.422,
-    "drift": 0.537,
-    "richness": 0.4
-   },
-   "tickets_per_day": 0,
-   "days_left": null,
-   "first_seen": "2026-11-03T05:00:00+00:00",
-   "is_new": false,
-   "rank": 22,
-   "extra": {
-    "state": "SC",
-    "start_date": "2026-11-03",
-    "start_date_iso": "2026-11-03T05:00:00+00:00",
-    "last_sell": null,
-    "last_claim": null,
-    "available": true,
-    "upcoming": false,
-    "top_prize_odds": 570000,
-    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
-    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1705",
-    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1705.jpg"
-   }
-  },
-  {
    "id": 1692,
    "name": "Ultimate Millions",
    "cost": 20,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1692.jpg",
    "odds": 4.47,
    "printed": 6135200,
-   "sold_pct": 0.676814,
-   "est_remaining": 1982810,
-   "est_remaining_low": 1982810,
-   "est_remaining_high": 1982810,
+   "sold_pct": 0.680154,
+   "est_remaining": 1962320,
+   "est_remaining_low": 1962320,
+   "est_remaining_high": 1962320,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    991405,
-    3965620
+    981160,
+    3924640
    ],
-   "rtp": 0.750923,
+   "rtp": 0.75167,
    "launch_rtp": 0.767445,
-   "drift": -0.0165216,
+   "drift": -0.0157751,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.802199,
+   "richness": 0.810575,
    "top_label": "$2,000,000",
    "top_value": 2000000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.223714,
    "p_profit": 0.223714,
-   "p_top": 5.04335e-7,
-   "top_one_in": 1982810,
+   "p_top": 5.09601e-7,
+   "top_one_in": 1962320,
    "tiers": [
     {
      "label": "$2,000,000",
      "value": 2000000,
      "total": 4,
      "rem": 1,
-     "p": 5.04335e-7
+     "p": 5.09601e-7
     },
     {
      "label": "$100,000",
      "value": 100000,
      "total": 3,
      "rem": 1,
-     "p": 5.04335e-7
+     "p": 5.09601e-7
     },
     {
      "label": "$50,000",
      "value": 50000,
      "total": 20,
      "rem": 5,
-     "p": 0.00000252167
+     "p": 0.000002548
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 60,
      "rem": 23,
-     "p": 0.0000115997
+     "p": 0.0000117208
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 122,
      "rem": 42,
-     "p": 0.0000211821
+     "p": 0.0000214032
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 563,
-     "rem": 209,
-     "p": 0.000105406
+     "rem": 208,
+     "p": 0.000105997
     },
     {
      "label": "$500",
      "value": 500,
      "total": 12778,
-     "rem": 4075,
-     "p": 0.00205516
+     "rem": 4036,
+     "p": 0.00205675
     },
     {
      "label": "$200",
      "value": 200,
      "total": 46494,
-     "rem": 14829,
-     "p": 0.00747878
+     "rem": 14678,
+     "p": 0.00747992
     },
     {
      "label": "$100",
      "value": 100,
      "total": 188903,
-     "rem": 60760,
-     "p": 0.0306434
+     "rem": 60093,
+     "p": 0.0306234
     },
     {
      "label": "$50",
      "value": 50,
      "total": 357417,
-     "rem": 115498,
-     "p": 0.0582497
+     "rem": 114299,
+     "p": 0.0582469
     },
     {
      "label": "$40",
      "value": 40,
      "total": 766165,
-     "rem": 248139,
-     "p": 0.125145
+     "rem": 245612,
+     "p": 0.125164
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 45,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 46,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 75¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-1.7 pts)",
+    "Remaining pool is weaker than at launch (-1.6 pts)",
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.67,
-    "drift": 0.293,
-    "richness": 0.253
+    "value": 0.672,
+    "drift": 0.303,
+    "richness": 0.263
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-08-04T04:00:00+00:00",
    "is_new": false,
-   "rank": 23,
+   "rank": 21,
    "extra": {
     "state": "SC",
     "start_date": "2026-08-04",
@@ -3296,119 +3003,119 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1688.jpg",
    "odds": 3.94,
    "printed": 3343970,
-   "sold_pct": 0.446594,
-   "est_remaining": 1850571,
-   "est_remaining_low": 1850571,
-   "est_remaining_high": 1880383,
+   "sold_pct": 0.447419,
+   "est_remaining": 1847813,
+   "est_remaining_low": 1847813,
+   "est_remaining_high": 1877603,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    616857,
-    1850571
+    615938,
+    1847813
    ],
-   "rtp": 0.684941,
+   "rtp": 0.684976,
    "launch_rtp": 0.695791,
-   "drift": -0.0108499,
+   "drift": -0.0108147,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.00165,
+   "richness": 1.0016,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 2,
    "top_total": 4,
    "p_any": 0.253807,
-   "p_profit": 0.139381,
-   "p_top": 0.00000108075,
-   "top_one_in": 925286,
+   "p_profit": 0.13938,
+   "p_top": 0.00000108236,
+   "top_one_in": 923907,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 2,
-     "p": 0.00000108075
+     "p": 0.00000108236
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 300,
-     "rem": 171,
-     "p": 0.0000924039
+     "rem": 170,
+     "p": 0.0000920007
     },
     {
      "label": "$500",
      "value": 500,
      "total": 865,
      "rem": 475,
-     "p": 0.000256678
+     "p": 0.000257061
     },
     {
      "label": "$200",
      "value": 200,
      "total": 1115,
      "rem": 592,
-     "p": 0.000319901
+     "p": 0.000320379
     },
     {
      "label": "$100",
      "value": 100,
      "total": 9792,
-     "rem": 5238,
-     "p": 0.00283048
+     "rem": 5233,
+     "p": 0.002832
     },
     {
      "label": "$50",
      "value": 50,
      "total": 14243,
-     "rem": 7694,
-     "p": 0.00415764
+     "rem": 7682,
+     "p": 0.00415735
     },
     {
      "label": "$40",
      "value": 40,
      "total": 25967,
-     "rem": 14109,
-     "p": 0.00762413
+     "rem": 14081,
+     "p": 0.00762036
     },
     {
      "label": "$25",
      "value": 25,
      "total": 15307,
-     "rem": 8391,
-     "p": 0.00453428
+     "rem": 8376,
+     "p": 0.00453293
     },
     {
      "label": "$20",
      "value": 20,
      "total": 41800,
-     "rem": 22773,
-     "p": 0.0123059
+     "rem": 22737,
+     "p": 0.0123048
     },
     {
      "label": "$15",
      "value": 15,
      "total": 83773,
-     "rem": 45800,
-     "p": 0.0247491
+     "rem": 45732,
+     "p": 0.0247493
     },
     {
      "label": "$10",
      "value": 10,
      "total": 278987,
-     "rem": 152690,
-     "p": 0.0825097
+     "rem": 152468,
+     "p": 0.0825127
     },
     {
      "label": "$5",
      "value": 5,
      "total": 376570,
-     "rem": 211753,
-     "p": 0.114426
+     "rem": 211440,
+     "p": 0.114427
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 44,
    "verdict": "fair",
    "reasons": [
@@ -3416,14 +3123,14 @@
    ],
    "parts": {
     "value": 0.45,
-    "drift": 0.364,
+    "drift": 0.365,
     "richness": 0.502
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-07-07T04:00:00+00:00",
    "is_new": false,
-   "rank": 24,
+   "rank": 22,
    "extra": {
     "state": "SC",
     "start_date": "2026-07-07",
@@ -3445,116 +3152,116 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1723.jpg",
    "odds": 4.77,
    "printed": 4009500,
-   "sold_pct": 0.0000321212,
-   "est_remaining": 4009371,
-   "est_remaining_low": 4009371,
-   "est_remaining_high": 4009406,
+   "sold_pct": 0.000272435,
+   "est_remaining": 4008408,
+   "est_remaining_low": 4008408,
+   "est_remaining_high": 4008478,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.645849,
+   "rtp": 0.645839,
    "launch_rtp": 0.645866,
-   "drift": -0.0000171307,
+   "drift": -0.0000266226,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.00003,
+   "richness": 1.00027,
    "top_label": "$10,000",
    "top_value": 10000,
    "top_rem": 7,
    "top_total": 7,
    "p_any": 0.209644,
-   "p_profit": 0.103002,
-   "p_top": 0.00000174591,
-   "top_one_in": 572767,
+   "p_profit": 0.103001,
+   "p_top": 0.00000174633,
+   "top_one_in": 572630,
    "tiers": [
     {
      "label": "$10,000",
      "value": 10000,
      "total": 7,
      "rem": 7,
-     "p": 0.00000174591
+     "p": 0.00000174633
     },
     {
      "label": "$500",
      "value": 500,
      "total": 17,
      "rem": 17,
-     "p": 0.00000424007
+     "p": 0.00000424109
     },
     {
      "label": "$100",
      "value": 100,
      "total": 728,
      "rem": 728,
-     "p": 0.000181575
+     "p": 0.000181618
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2929,
-     "rem": 2928,
-     "p": 0.000730289
+     "rem": 2927,
+     "p": 0.000730215
     },
     {
      "label": "$25",
      "value": 25,
      "total": 6682,
-     "rem": 6681,
-     "p": 0.00166635
+     "rem": 6676,
+     "p": 0.0016655
     },
     {
      "label": "$20",
      "value": 20,
      "total": 18562,
-     "rem": 18561,
-     "p": 0.0046294
+     "rem": 18558,
+     "p": 0.00462977
     },
     {
      "label": "$15",
      "value": 15,
      "total": 10012,
-     "rem": 10011,
-     "p": 0.0024969
+     "rem": 10009,
+     "p": 0.002497
     },
     {
      "label": "$10",
      "value": 10,
      "total": 32083,
-     "rem": 32083,
-     "p": 0.008002
+     "rem": 32075,
+     "p": 0.00800193
     },
     {
      "label": "$5",
      "value": 5,
      "total": 21397,
-     "rem": 21397,
-     "p": 0.00533675
+     "rem": 21393,
+     "p": 0.00533703
     },
     {
      "label": "$4",
      "value": 4,
      "total": 53421,
-     "rem": 53418,
-     "p": 0.0133233
+     "rem": 53400,
+     "p": 0.013322
     },
     {
      "label": "$2",
      "value": 2,
      "total": 267153,
-     "rem": 267143,
-     "p": 0.0666297
+     "rem": 267081,
+     "p": 0.0666302
     },
     {
      "label": "$1",
      "value": 1,
      "total": 427575,
-     "rem": 427565,
-     "p": 0.106641
+     "rem": 427466,
+     "p": 0.106642
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 42,
    "verdict": "fair",
    "reasons": [
@@ -3569,7 +3276,7 @@
    "days_left": null,
    "first_seen": "2026-12-21T05:00:00+00:00",
    "is_new": true,
-   "rank": 25,
+   "rank": 23,
    "extra": {
     "state": "SC",
     "start_date": "2026-12-21",
@@ -3591,109 +3298,109 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1682.jpg",
    "odds": 4.33,
    "printed": 4883580,
-   "sold_pct": 0.428141,
-   "est_remaining": 2792717,
-   "est_remaining_low": 2792717,
-   "est_remaining_high": 2827553,
+   "sold_pct": 0.430768,
+   "est_remaining": 2779892,
+   "est_remaining_low": 2779892,
+   "est_remaining_high": 2814871,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.678347,
+   "rtp": 0.678435,
    "launch_rtp": 0.69365,
-   "drift": -0.0153034,
+   "drift": -0.0152152,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.959353,
+   "richness": 0.962954,
    "top_label": "$50,000",
    "top_value": 50000,
    "top_rem": 4,
    "top_total": 8,
    "p_any": 0.230947,
-   "p_profit": 0.116216,
-   "p_top": 0.0000014323,
-   "top_one_in": 698179,
+   "p_profit": 0.116204,
+   "p_top": 0.0000014389,
+   "top_one_in": 694973,
    "tiers": [
     {
      "label": "$50,000",
      "value": 50000,
      "total": 8,
      "rem": 4,
-     "p": 0.0000014323
+     "p": 0.0000014389
     },
     {
      "label": "$500",
      "value": 500,
      "total": 79,
      "rem": 41,
-     "p": 0.000014681
+     "p": 0.0000147488
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2042,
-     "rem": 1123,
-     "p": 0.000402117
+     "rem": 1122,
+     "p": 0.000403613
     },
     {
      "label": "$50",
      "value": 50,
      "total": 18322,
-     "rem": 10144,
-     "p": 0.00363231
+     "rem": 10094,
+     "p": 0.00363108
     },
     {
      "label": "$40",
      "value": 40,
      "total": 8142,
-     "rem": 4536,
-     "p": 0.00162422
+     "rem": 4512,
+     "p": 0.00162308
     },
     {
      "label": "$30",
      "value": 30,
      "total": 9288,
-     "rem": 5103,
-     "p": 0.00182725
+     "rem": 5075,
+     "p": 0.00182561
     },
     {
      "label": "$20",
      "value": 20,
      "total": 48230,
-     "rem": 26798,
-     "p": 0.00959567
+     "rem": 26643,
+     "p": 0.00958419
     },
     {
      "label": "$10",
      "value": 10,
      "total": 65136,
-     "rem": 36610,
-     "p": 0.0131091
+     "rem": 36447,
+     "p": 0.0131109
     },
     {
      "label": "$5",
      "value": 5,
      "total": 195298,
-     "rem": 110651,
-     "p": 0.0396213
+     "rem": 110162,
+     "p": 0.0396282
     },
     {
      "label": "$4",
      "value": 4,
      "total": 227909,
-     "rem": 129549,
-     "p": 0.0463882
+     "rem": 128934,
+     "p": 0.0463809
     },
     {
      "label": "$2",
      "value": 2,
      "total": 553393,
-     "rem": 320410,
-     "p": 0.114731
+     "rem": 318973,
+     "p": 0.114743
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 40,
    "verdict": "fair",
    "reasons": [
@@ -3702,14 +3409,14 @@
    ],
    "parts": {
     "value": 0.428,
-    "drift": 0.309,
-    "richness": 0.449
+    "drift": 0.31,
+    "richness": 0.454
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-06-22T04:00:00+00:00",
    "is_new": false,
-   "rank": 26,
+   "rank": 24,
    "extra": {
     "state": "SC",
     "start_date": "2026-06-22",
@@ -3725,94 +3432,243 @@
    }
   },
   {
+   "id": 1705,
+   "name": "Light Up the Season",
+   "cost": 2,
+   "img": "https://www.sceducationlottery.com/images/games/instantgames/1705.jpg",
+   "odds": 4.43,
+   "printed": 2308990,
+   "sold_pct": 0.397271,
+   "est_remaining": 1391695,
+   "est_remaining_low": 1391695,
+   "est_remaining_high": 1411873,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    347924,
+    695848
+   ],
+   "rtp": 0.665783,
+   "launch_rtp": 0.673658,
+   "drift": -0.00787509,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 0.912001,
+   "top_label": "$30,000",
+   "top_value": 30000,
+   "top_rem": 3,
+   "top_total": 4,
+   "p_any": 0.225733,
+   "p_profit": 0.114194,
+   "p_top": 0.00000215564,
+   "top_one_in": 463898,
+   "tiers": [
+    {
+     "label": "$30,000",
+     "value": 30000,
+     "total": 4,
+     "rem": 3,
+     "p": 0.00000215564
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 19,
+     "rem": 12,
+     "p": 0.00000862258
+    },
+    {
+     "label": "$200",
+     "value": 200,
+     "total": 299,
+     "rem": 162,
+     "p": 0.000116405
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 1543,
+     "rem": 853,
+     "p": 0.000612922
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 4789,
+     "rem": 2788,
+     "p": 0.00200331
+    },
+    {
+     "label": "$40",
+     "value": 40,
+     "total": 2315,
+     "rem": 1300,
+     "p": 0.000934113
+    },
+    {
+     "label": "$25",
+     "value": 25,
+     "total": 8414,
+     "rem": 4963,
+     "p": 0.00356615
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 23088,
+     "rem": 13311,
+     "p": 0.0095646
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 42303,
+     "rem": 24790,
+     "p": 0.0178128
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 84608,
+     "rem": 50417,
+     "p": 0.036227
+    },
+    {
+     "label": "$4",
+     "value": 4,
+     "total": 99971,
+     "rem": 60324,
+     "p": 0.0433457
+    },
+    {
+     "label": "$2",
+     "value": 2,
+     "total": 253863,
+     "rem": 155229,
+     "p": 0.11154
+    }
+   ],
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 39,
+   "verdict": "skip",
+   "reasons": [
+    "Modeled cash return: about 67¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.386,
+    "drift": 0.402,
+    "richness": 0.39
+   },
+   "tickets_per_day": 0,
+   "days_left": null,
+   "first_seen": "2026-11-03T05:00:00+00:00",
+   "is_new": false,
+   "rank": 25,
+   "extra": {
+    "state": "SC",
+    "start_date": "2026-11-03",
+    "start_date_iso": "2026-11-03T05:00:00+00:00",
+    "last_sell": null,
+    "last_claim": null,
+    "available": true,
+    "upcoming": false,
+    "top_prize_odds": 570000,
+    "counts_are": "estimated unclaimed prizes vs prizes at start of game",
+    "game_url": "https://www.sceducationlottery.com/Games/InstantGame?gameId=1705",
+    "image_url": "https://www.sceducationlottery.com/images/games/instantgames/1705.jpg"
+   }
+  },
+  {
    "id": 1670,
    "name": "Hit $100",
    "cost": 2,
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1670.jpg",
    "odds": 5.12,
    "printed": 4292390,
-   "sold_pct": 0.505224,
-   "est_remaining": 2123769,
-   "est_remaining_low": 2123769,
-   "est_remaining_high": 2164738,
+   "sold_pct": 0.507944,
+   "est_remaining": 2112096,
+   "est_remaining_low": 2112096,
+   "est_remaining_high": 2153200,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.659944,
+   "rtp": 0.659965,
    "launch_rtp": 0.676249,
-   "drift": -0.0163044,
+   "drift": -0.0162835,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.955598,
+   "richness": 0.955528,
    "top_label": "$100",
    "top_value": 100,
-   "top_rem": 11708,
+   "top_rem": 11647,
    "top_total": 24806,
    "p_any": 0.195313,
-   "p_profit": 0.113685,
-   "p_top": 0.00551284,
-   "top_one_in": 181.395,
+   "p_profit": 0.113671,
+   "p_top": 0.00551443,
+   "top_one_in": 181.342,
    "tiers": [
     {
      "label": "$100",
      "value": 100,
      "total": 24806,
-     "rem": 11708,
-     "p": 0.00551284
+     "rem": 11647,
+     "p": 0.00551443
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2348,
-     "rem": 1112,
-     "p": 0.000523597
+     "rem": 1103,
+     "p": 0.00052223
     },
     {
      "label": "$40",
      "value": 40,
      "total": 2467,
-     "rem": 1185,
-     "p": 0.00055797
+     "rem": 1177,
+     "p": 0.000557266
     },
     {
      "label": "$15",
      "value": 15,
      "total": 6771,
-     "rem": 3256,
-     "p": 0.00153312
+     "rem": 3235,
+     "p": 0.00153165
     },
     {
      "label": "$10",
      "value": 10,
      "total": 57267,
-     "rem": 27872,
-     "p": 0.0131238
+     "rem": 27725,
+     "p": 0.0131268
     },
     {
      "label": "$5",
      "value": 5,
      "total": 143226,
-     "rem": 69830,
-     "p": 0.0328802
+     "rem": 69454,
+     "p": 0.0328839
     },
     {
      "label": "$4",
      "value": 4,
      "total": 257727,
-     "rem": 126478,
-     "p": 0.0595536
+     "rem": 125744,
+     "p": 0.0595352
     },
     {
      "label": "$2",
      "value": 2,
      "total": 343746,
-     "rem": 173358,
-     "p": 0.0816275
+     "rem": 172434,
+     "p": 0.0816412
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 36,
    "verdict": "skip",
    "reasons": [
@@ -3820,7 +3676,7 @@
     "Remaining pool is weaker than at launch (-1.6 pts)"
    ],
    "parts": {
-    "value": 0.366,
+    "value": 0.367,
     "drift": 0.296,
     "richness": 0.444
    },
@@ -3828,7 +3684,7 @@
    "days_left": null,
    "first_seen": "2026-07-13T04:00:00+00:00",
    "is_new": false,
-   "rank": 27,
+   "rank": 26,
    "extra": {
     "state": "SC",
     "start_date": "2026-07-13",
@@ -3850,119 +3706,119 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1618.jpg",
    "odds": 3.95,
    "printed": 3357540,
-   "sold_pct": 0.682378,
-   "est_remaining": 1066428,
-   "est_remaining_low": 1066428,
-   "est_remaining_high": 1102982,
+   "sold_pct": 0.683451,
+   "est_remaining": 1062825,
+   "est_remaining_low": 1062825,
+   "est_remaining_high": 1099136,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    533214,
-    2132856
+    531413,
+    2125650
    ],
-   "rtp": 0.683262,
+   "rtp": 0.68355,
    "launch_rtp": 0.708631,
-   "drift": -0.0253691,
+   "drift": -0.0250813,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.945301,
+   "richness": 0.946545,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.253165,
-   "p_profit": 0.141039,
-   "p_top": 9.3771e-7,
-   "top_one_in": 1066430,
+   "p_profit": 0.141051,
+   "p_top": 9.40889e-7,
+   "top_one_in": 1062830,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 4,
      "rem": 1,
-     "p": 9.3771e-7
+     "p": 9.40889e-7
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 158,
      "rem": 50,
-     "p": 0.0000468855
+     "p": 0.0000470444
     },
     {
      "label": "$500",
      "value": 500,
      "total": 1450,
-     "rem": 433,
-     "p": 0.000406028
+     "rem": 432,
+     "p": 0.000406464
     },
     {
      "label": "$200",
      "value": 200,
      "total": 967,
-     "rem": 279,
-     "p": 0.000261621
+     "rem": 278,
+     "p": 0.000261567
     },
     {
      "label": "$100",
      "value": 100,
      "total": 7034,
-     "rem": 2144,
-     "p": 0.00201045
+     "rem": 2139,
+     "p": 0.00201256
     },
     {
      "label": "$75",
      "value": 75,
      "total": 3300,
-     "rem": 991,
-     "p": 0.00092927
+     "rem": 990,
+     "p": 0.00093148
     },
     {
      "label": "$50",
      "value": 50,
      "total": 16816,
-     "rem": 5088,
-     "p": 0.00477107
+     "rem": 5073,
+     "p": 0.00477313
     },
     {
      "label": "$30",
      "value": 30,
      "total": 22273,
-     "rem": 6777,
-     "p": 0.00635486
+     "rem": 6754,
+     "p": 0.00635476
     },
     {
      "label": "$20",
      "value": 20,
      "total": 83993,
-     "rem": 25759,
-     "p": 0.0241545
+     "rem": 25663,
+     "p": 0.024146
     },
     {
      "label": "$15",
      "value": 15,
      "total": 111986,
-     "rem": 34521,
-     "p": 0.0323707
+     "rem": 34415,
+     "p": 0.0323807
     },
     {
      "label": "$10",
      "value": 10,
      "total": 238040,
-     "rem": 74365,
-     "p": 0.0697328
+     "rem": 74118,
+     "p": 0.0697368
     },
     {
      "label": "$5",
      "value": 5,
      "total": 363990,
-     "rem": 119574,
-     "p": 0.112126
+     "rem": 119157,
+     "p": 0.112113
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 36,
    "verdict": "skip",
    "reasons": [
@@ -3971,15 +3827,15 @@
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.444,
-    "drift": 0.183,
-    "richness": 0.432
+    "value": 0.445,
+    "drift": 0.186,
+    "richness": 0.433
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-05-05T04:00:00+00:00",
    "is_new": false,
-   "rank": 28,
+   "rank": 27,
    "extra": {
     "state": "SC",
     "start_date": "2026-05-05",
@@ -4104,7 +3960,7 @@
    "days_left": null,
    "first_seen": "2026-12-01T05:00:00+00:00",
    "is_new": true,
-   "rank": 29,
+   "rank": 28,
    "extra": {
     "state": "SC",
     "start_date": "2026-12-01",
@@ -4126,136 +3982,136 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1675.jpg",
    "odds": 4.43,
    "printed": 3030490,
-   "sold_pct": 0.485099,
-   "est_remaining": 1560402,
-   "est_remaining_low": 1560402,
-   "est_remaining_high": 1587516,
+   "sold_pct": 0.486432,
+   "est_remaining": 1556362,
+   "est_remaining_low": 1556362,
+   "est_remaining_high": 1583712,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    780201,
-    3120804
+    778181,
+    3112724
    ],
-   "rtp": 0.651097,
+   "rtp": 0.650953,
    "launch_rtp": 0.674482,
-   "drift": -0.0233851,
+   "drift": -0.0235287,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.944816,
+   "richness": 0.947268,
    "top_label": "$30,000",
    "top_value": 30000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.225733,
-   "p_profit": 0.110463,
-   "p_top": 6.4086e-7,
-   "top_one_in": 1560400,
+   "p_profit": 0.11044,
+   "p_top": 6.42524e-7,
+   "top_one_in": 1556360,
    "tiers": [
     {
      "label": "$30,000",
      "value": 30000,
      "total": 4,
      "rem": 1,
-     "p": 6.4086e-7
+     "p": 6.42524e-7
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 99,
      "rem": 53,
-     "p": 0.0000339656
+     "p": 0.0000340538
     },
     {
      "label": "$200",
      "value": 200,
      "total": 156,
      "rem": 72,
-     "p": 0.000046142
+     "p": 0.0000462617
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2176,
-     "rem": 1067,
-     "p": 0.000683798
+     "rem": 1065,
+     "p": 0.000684288
     },
     {
      "label": "$50",
      "value": 50,
      "total": 6069,
-     "rem": 2965,
-     "p": 0.00190015
+     "rem": 2948,
+     "p": 0.00189416
     },
     {
      "label": "$40",
      "value": 40,
      "total": 3542,
-     "rem": 1745,
-     "p": 0.0011183
+     "rem": 1743,
+     "p": 0.00111992
     },
     {
      "label": "$25",
      "value": 25,
      "total": 10692,
-     "rem": 5297,
-     "p": 0.00339464
+     "rem": 5278,
+     "p": 0.00339124
     },
     {
      "label": "$20",
      "value": 20,
      "total": 30267,
-     "rem": 14957,
-     "p": 0.00958535
+     "rem": 14906,
+     "p": 0.00957746
     },
     {
      "label": "$10",
      "value": 10,
      "total": 60642,
-     "rem": 30276,
-     "p": 0.0194027
+     "rem": 30191,
+     "p": 0.0193984
     },
     {
      "label": "$5",
      "value": 5,
      "total": 101010,
-     "rem": 52001,
-     "p": 0.0333254
+     "rem": 51850,
+     "p": 0.0333149
     },
     {
      "label": "$4",
      "value": 4,
      "total": 126065,
-     "rem": 63932,
-     "p": 0.0409715
+     "rem": 63778,
+     "p": 0.0409789
     },
     {
      "label": "$2",
      "value": 2,
      "total": 343361,
-     "rem": 179869,
-     "p": 0.115271
+     "rem": 179438,
+     "p": 0.115293
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 32,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 65¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-2.3 pts)",
+    "Remaining pool is weaker than at launch (-2.4 pts)",
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
     "value": 0.337,
-    "drift": 0.208,
-    "richness": 0.431
+    "drift": 0.206,
+    "richness": 0.434
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-08-04T04:00:00+00:00",
    "is_new": false,
-   "rank": 30,
+   "rank": 29,
    "extra": {
     "state": "SC",
     "start_date": "2026-08-04",
@@ -4277,136 +4133,136 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1696.jpg",
    "odds": 4.42,
    "printed": 3022730,
-   "sold_pct": 0.483188,
-   "est_remaining": 1562184,
-   "est_remaining_low": 1562184,
-   "est_remaining_high": 1594392,
+   "sold_pct": 0.487536,
+   "est_remaining": 1549039,
+   "est_remaining_low": 1549039,
+   "est_remaining_high": 1581783,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    781092,
-    3124368
+    774520,
+    3098078
    ],
-   "rtp": 0.648786,
+   "rtp": 0.648454,
    "launch_rtp": 0.673131,
-   "drift": -0.0243448,
+   "drift": -0.0246768,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.94947,
+   "richness": 0.948451,
    "top_label": "$30,000",
    "top_value": 30000,
    "top_rem": 1,
    "top_total": 4,
    "p_any": 0.226244,
-   "p_profit": 0.114056,
-   "p_top": 6.40129e-7,
-   "top_one_in": 1562180,
+   "p_profit": 0.113999,
+   "p_top": 6.45562e-7,
+   "top_one_in": 1549040,
    "tiers": [
     {
      "label": "$30,000",
      "value": 30000,
      "total": 4,
      "rem": 1,
-     "p": 6.40129e-7
+     "p": 6.45562e-7
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 26,
      "rem": 15,
-     "p": 0.00000960194
+     "p": 0.00000968342
     },
     {
      "label": "$200",
      "value": 200,
      "total": 400,
-     "rem": 195,
-     "p": 0.000124825
+     "rem": 193,
+     "p": 0.000124593
     },
     {
      "label": "$100",
      "value": 100,
      "total": 1986,
-     "rem": 996,
-     "p": 0.000637569
+     "rem": 982,
+     "p": 0.000633941
     },
     {
      "label": "$50",
      "value": 50,
      "total": 5891,
-     "rem": 2892,
-     "p": 0.00185125
+     "rem": 2864,
+     "p": 0.00184889
     },
     {
      "label": "$40",
      "value": 40,
      "total": 3238,
-     "rem": 1609,
-     "p": 0.00102997
+     "rem": 1590,
+     "p": 0.00102644
     },
     {
      "label": "$25",
      "value": 25,
      "total": 12851,
-     "rem": 6278,
-     "p": 0.00401873
+     "rem": 6229,
+     "p": 0.0040212
     },
     {
      "label": "$20",
      "value": 20,
      "total": 30240,
-     "rem": 15052,
-     "p": 0.00963523
+     "rem": 14910,
+     "p": 0.00962532
     },
     {
      "label": "$10",
      "value": 10,
      "total": 55273,
-     "rem": 27494,
-     "p": 0.0175997
+     "rem": 27251,
+     "p": 0.0175922
     },
     {
      "label": "$5",
      "value": 5,
      "total": 110572,
-     "rem": 56460,
-     "p": 0.0361417
+     "rem": 55966,
+     "p": 0.0361295
     },
     {
      "label": "$4",
      "value": 4,
      "total": 131131,
-     "rem": 67185,
-     "p": 0.0430071
+     "rem": 66588,
+     "p": 0.0429867
     },
     {
      "label": "$2",
      "value": 2,
      "total": 332263,
-     "rem": 175258,
-     "p": 0.112188
+     "rem": 173872,
+     "p": 0.112245
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 32,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 31,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 65¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-2.4 pts)",
+    "Remaining pool is weaker than at launch (-2.5 pts)",
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.329,
-    "drift": 0.196,
-    "richness": 0.437
+    "value": 0.328,
+    "drift": 0.192,
+    "richness": 0.436
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-10-06T04:00:00+00:00",
    "is_new": false,
-   "rank": 31,
+   "rank": 30,
    "extra": {
     "state": "SC",
     "start_date": "2026-10-06",
@@ -4557,7 +4413,7 @@
    "days_left": null,
    "first_seen": "2026-08-04T04:00:00+00:00",
    "is_new": false,
-   "rank": 32,
+   "rank": 31,
    "extra": {
     "state": "SC",
     "start_date": "2026-08-04",
@@ -4579,125 +4435,125 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1704.jpg",
    "odds": 4.84,
    "printed": 2380500,
-   "sold_pct": 0.425347,
-   "est_remaining": 1367963,
-   "est_remaining_low": 1367963,
-   "est_remaining_high": 1399280,
+   "sold_pct": 0.433432,
+   "est_remaining": 1348714,
+   "est_remaining_low": 1348714,
+   "est_remaining_high": 1380895,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.60946,
+   "rtp": 0.608954,
    "launch_rtp": 0.624638,
-   "drift": -0.0151775,
+   "drift": -0.0156835,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.904115,
+   "richness": 0.897298,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 4,
    "top_total": 4,
    "p_any": 0.206612,
-   "p_profit": 0.0975056,
-   "p_top": 0.00000292406,
-   "top_one_in": 341991,
+   "p_profit": 0.0974024,
+   "p_top": 0.00000296579,
+   "top_one_in": 337179,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 4,
      "rem": 4,
-     "p": 0.00000292406
+     "p": 0.00000296579
     },
     {
      "label": "$200",
      "value": 200,
      "total": 39,
-     "rem": 15,
-     "p": 0.0000109652
+     "rem": 14,
+     "p": 0.0000103803
     },
     {
      "label": "$100",
      "value": 100,
      "total": 315,
-     "rem": 167,
-     "p": 0.000122079
+     "rem": 164,
+     "p": 0.000121597
     },
     {
      "label": "$50",
      "value": 50,
      "total": 1602,
-     "rem": 832,
-     "p": 0.000608204
+     "rem": 822,
+     "p": 0.000609469
     },
     {
      "label": "$30",
      "value": 30,
      "total": 4005,
-     "rem": 2141,
-     "p": 0.0015651
+     "rem": 2110,
+     "p": 0.00156445
     },
     {
      "label": "$20",
      "value": 20,
      "total": 9799,
-     "rem": 5272,
-     "p": 0.00385391
+     "rem": 5182,
+     "p": 0.00384218
     },
     {
      "label": "$10",
      "value": 10,
      "total": 19824,
-     "rem": 10876,
-     "p": 0.00795051
+     "rem": 10696,
+     "p": 0.00793052
     },
     {
      "label": "$5",
      "value": 5,
      "total": 31736,
-     "rem": 17480,
-     "p": 0.0127781
+     "rem": 17209,
+     "p": 0.0127596
     },
     {
      "label": "$4",
      "value": 4,
      "total": 39692,
-     "rem": 22071,
-     "p": 0.0161342
+     "rem": 21717,
+     "p": 0.016102
     },
     {
      "label": "$2",
      "value": 2,
      "total": 130909,
-     "rem": 74526,
-     "p": 0.0544795
+     "rem": 73450,
+     "p": 0.0544593
     },
     {
      "label": "$1",
      "value": 1,
      "total": 253914,
-     "rem": 149253,
-     "p": 0.109106
+     "rem": 147292,
+     "p": 0.109209
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 28,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 27,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 61¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-1.5 pts)"
+    "Remaining pool is weaker than at launch (-1.6 pts)"
    ],
    "parts": {
-    "value": 0.198,
-    "drift": 0.31,
-    "richness": 0.38
+    "value": 0.197,
+    "drift": 0.304,
+    "richness": 0.372
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-11-03T05:00:00+00:00",
    "is_new": false,
-   "rank": 33,
+   "rank": 32,
    "extra": {
     "state": "SC",
     "start_date": "2026-11-03",
@@ -4719,120 +4575,120 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1678.jpg",
    "odds": 4.38,
    "printed": 3120620,
-   "sold_pct": 0.620842,
-   "est_remaining": 1183209,
-   "est_remaining_low": 1183209,
-   "est_remaining_high": 1202114,
+   "sold_pct": 0.621636,
+   "est_remaining": 1180730,
+   "est_remaining_low": 1180730,
+   "est_remaining_high": 1199730,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    591605,
-    2366418
+    590365,
+    2361460
    ],
-   "rtp": 0.637957,
+   "rtp": 0.638066,
    "launch_rtp": 0.673619,
-   "drift": -0.0356617,
+   "drift": -0.0355528,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.909455,
+   "richness": 0.911365,
    "top_label": "$30,000",
    "top_value": 30000,
    "top_rem": 1,
    "top_total": 5,
    "p_any": 0.22831,
-   "p_profit": 0.113243,
-   "p_top": 8.45159e-7,
-   "top_one_in": 1183210,
+   "p_profit": 0.11323,
+   "p_top": 8.46934e-7,
+   "top_one_in": 1180730,
    "tiers": [
     {
      "label": "$30,000",
      "value": 30000,
      "total": 5,
      "rem": 1,
-     "p": 8.45159e-7
+     "p": 8.46934e-7
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 102,
      "rem": 36,
-     "p": 0.0000304257
+     "p": 0.0000304896
     },
     {
      "label": "$200",
      "value": 200,
      "total": 183,
      "rem": 63,
-     "p": 0.000053245
+     "p": 0.0000533568
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2429,
      "rem": 867,
-     "p": 0.000732753
+     "p": 0.000734291
     },
     {
      "label": "$50",
      "value": 50,
      "total": 5473,
-     "rem": 1891,
-     "p": 0.0015982
+     "rem": 1887,
+     "p": 0.00159816
     },
     {
      "label": "$40",
      "value": 40,
      "total": 2577,
-     "rem": 872,
-     "p": 0.000736979
+     "rem": 870,
+     "p": 0.000736832
     },
     {
      "label": "$25",
      "value": 25,
      "total": 10420,
-     "rem": 3603,
-     "p": 0.00304511
+     "rem": 3597,
+     "p": 0.00304642
     },
     {
      "label": "$20",
      "value": 20,
      "total": 31195,
-     "rem": 10716,
-     "p": 0.00905673
+     "rem": 10690,
+     "p": 0.00905372
     },
     {
      "label": "$10",
      "value": 10,
      "total": 62357,
-     "rem": 22640,
-     "p": 0.0191344
+     "rem": 22589,
+     "p": 0.0191314
     },
     {
      "label": "$5",
      "value": 5,
      "total": 103970,
-     "rem": 38646,
-     "p": 0.032662
+     "rem": 38568,
+     "p": 0.0326645
     },
     {
      "label": "$4",
      "value": 4,
      "total": 140324,
-     "rem": 54655,
-     "p": 0.0461922
+     "rem": 54526,
+     "p": 0.0461799
     },
     {
      "label": "$2",
      "value": 2,
      "total": 353435,
-     "rem": 136149,
-     "p": 0.115068
+     "rem": 135879,
+     "p": 0.115081
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
-   "score": 24,
+   "source_updated": "12/24/2026 11:00 AM",
+   "score": 25,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 64¢ per $1 (long-run average)",
@@ -4840,15 +4696,15 @@
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.293,
-    "drift": 0.054,
-    "richness": 0.387
+    "value": 0.294,
+    "drift": 0.056,
+    "richness": 0.389
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-06-02T04:00:00+00:00",
    "is_new": false,
-   "rank": 34,
+   "rank": 33,
    "extra": {
     "state": "SC",
     "start_date": "2026-06-02",
@@ -4870,119 +4726,119 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1646.jpg",
    "odds": 4.84,
    "printed": 2660030,
-   "sold_pct": 0.862145,
-   "est_remaining": 366698,
-   "est_remaining_low": 366698,
-   "est_remaining_high": 400433,
+   "sold_pct": 0.862622,
+   "est_remaining": 365430,
+   "est_remaining_low": 365430,
+   "est_remaining_high": 399177,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    183349,
-    733396
+    182715,
+    730860
    ],
-   "rtp": 0.601048,
+   "rtp": 0.601103,
    "launch_rtp": 0.625017,
-   "drift": -0.0239697,
+   "drift": -0.0239146,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.640916,
+   "richness": 0.64314,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 1,
    "top_total": 5,
    "p_any": 0.206611,
-   "p_profit": 0.0901259,
-   "p_top": 0.00000272704,
-   "top_one_in": 366698,
+   "p_profit": 0.0900884,
+   "p_top": 0.0000027365,
+   "top_one_in": 365430,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 5,
      "rem": 1,
-     "p": 0.00000272704
+     "p": 0.0000027365
     },
     {
      "label": "$200",
      "value": 200,
      "total": 47,
      "rem": 4,
-     "p": 0.0000109082
+     "p": 0.000010946
     },
     {
      "label": "$100",
      "value": 100,
      "total": 446,
      "rem": 39,
-     "p": 0.000106355
+     "p": 0.000106724
     },
     {
      "label": "$50",
      "value": 50,
      "total": 556,
      "rem": 52,
-     "p": 0.000141806
+     "p": 0.000142298
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1765,
-     "rem": 152,
-     "p": 0.00041451
+     "rem": 151,
+     "p": 0.000413212
     },
     {
      "label": "$30",
      "value": 30,
      "total": 3695,
-     "rem": 455,
-     "p": 0.0012408
+     "rem": 452,
+     "p": 0.0012369
     },
     {
      "label": "$20",
      "value": 20,
      "total": 11077,
-     "rem": 1600,
-     "p": 0.00436326
+     "rem": 1596,
+     "p": 0.00436746
     },
     {
      "label": "$10",
      "value": 10,
      "total": 22191,
-     "rem": 3967,
-     "p": 0.0108182
+     "rem": 3959,
+     "p": 0.0108338
     },
     {
      "label": "$5",
      "value": 5,
      "total": 35470,
-     "rem": 3568,
-     "p": 0.00973008
+     "rem": 3552,
+     "p": 0.00972006
     },
     {
      "label": "$4",
      "value": 4,
      "total": 44293,
-     "rem": 4863,
-     "p": 0.0132616
+     "rem": 4840,
+     "p": 0.0132447
     },
     {
      "label": "$2",
      "value": 2,
      "total": 146296,
-     "rem": 18348,
-     "p": 0.0500357
+     "rem": 18275,
+     "p": 0.0500096
     },
     {
      "label": "$1",
      "value": 1,
      "total": 283751,
-     "rem": 42715,
-     "p": 0.116486
+     "rem": 42581,
+     "p": 0.116523
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 15,
    "verdict": "skip",
    "reasons": [
@@ -4993,14 +4849,14 @@
    ],
    "parts": {
     "value": 0.17,
-    "drift": 0.2,
-    "richness": 0.051
+    "drift": 0.201,
+    "richness": 0.054
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-07-07T04:00:00+00:00",
    "is_new": false,
-   "rank": 35,
+   "rank": 34,
    "extra": {
     "state": "SC",
     "start_date": "2026-07-07",
@@ -5022,85 +4878,85 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1671.jpg",
    "odds": 4.79,
    "printed": 5178610,
-   "sold_pct": 0.954495,
-   "est_remaining": 235654,
-   "est_remaining_low": 235654,
-   "est_remaining_high": 308518,
+   "sold_pct": 0.954998,
+   "est_remaining": 233048,
+   "est_remaining_low": 233048,
+   "est_remaining_high": 305855,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.506488,
+   "rtp": 0.505879,
    "launch_rtp": 0.710767,
-   "drift": -0.204279,
+   "drift": -0.204889,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.645834,
+   "richness": 0.643559,
    "top_label": "$250",
    "top_value": 250,
-   "top_rem": 694,
+   "top_rem": 686,
    "top_total": 31135,
    "p_any": 0.208768,
-   "p_profit": 0.0996164,
-   "p_top": 0.002945,
-   "top_one_in": 339.559,
+   "p_profit": 0.0993486,
+   "p_top": 0.0029436,
+   "top_one_in": 339.72,
    "tiers": [
     {
      "label": "$250",
      "value": 250,
      "total": 31135,
-     "rem": 694,
-     "p": 0.002945
+     "rem": 686,
+     "p": 0.0029436
     },
     {
      "label": "$50",
      "value": 50,
      "total": 13801,
-     "rem": 328,
-     "p": 0.00139187
+     "rem": 321,
+     "p": 0.0013774
     },
     {
      "label": "$20",
      "value": 20,
      "total": 172698,
-     "rem": 5374,
-     "p": 0.0228046
+     "rem": 5296,
+     "p": 0.0227249
     },
     {
      "label": "$10",
      "value": 10,
      "total": 431740,
-     "rem": 17079,
-     "p": 0.0724749
+     "rem": 16850,
+     "p": 0.0723027
     },
     {
      "label": "$5",
      "value": 5,
      "total": 431755,
-     "rem": 25722,
-     "p": 0.109152
+     "rem": 25500,
+     "p": 0.10942
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 1,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 51¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-20.4 pts)",
-    "Big prizes under-represented: 0.65× their fair share",
+    "Remaining pool is weaker than at launch (-20.5 pts)",
+    "Big prizes under-represented: 0.64× their fair share",
     "95% of winning prizes reported claimed; ticket sales are unknown"
    ],
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.057
+    "richness": 0.054
    },
    "tickets_per_day": 0,
    "days_left": null,
    "first_seen": "2026-03-30T04:00:00+00:00",
    "is_new": false,
-   "rank": 36,
+   "rank": 35,
    "extra": {
     "state": "SC",
     "start_date": "2026-03-30",
@@ -5122,91 +4978,91 @@
    "img": "https://www.sceducationlottery.com/images/games/instantgames/1684.jpg",
    "odds": 4.45,
    "printed": 10155250,
-   "sold_pct": 0.96858,
-   "est_remaining": 319078,
-   "est_remaining_low": 319078,
-   "est_remaining_high": 371187,
+   "sold_pct": 0.969501,
+   "est_remaining": 309720,
+   "est_remaining_low": 309720,
+   "est_remaining_high": 361869,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.551641,
+   "rtp": 0.545917,
    "launch_rtp": 0.754912,
-   "drift": -0.203271,
+   "drift": -0.208995,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.539686,
+   "richness": 0.524059,
    "top_label": "$500",
    "top_value": 500,
-   "top_rem": 1166,
+   "top_rem": 1105,
    "top_total": 70213,
    "p_any": 0.224719,
-   "p_profit": 0.137449,
-   "p_top": 0.00365428,
-   "top_one_in": 273.652,
+   "p_profit": 0.137069,
+   "p_top": 0.00356774,
+   "top_one_in": 280.29,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 70213,
-     "rem": 1166,
-     "p": 0.00365428
+     "rem": 1105,
+     "p": 0.00356774
     },
     {
      "label": "$200",
      "value": 200,
      "total": 6780,
-     "rem": 113,
-     "p": 0.000354145
+     "rem": 107,
+     "p": 0.000345473
     },
     {
      "label": "$100",
      "value": 100,
      "total": 38004,
-     "rem": 671,
-     "p": 0.00210293
+     "rem": 626,
+     "p": 0.00202118
     },
     {
      "label": "$50",
      "value": 50,
      "total": 50766,
-     "rem": 988,
-     "p": 0.00309642
+     "rem": 950,
+     "p": 0.00306729
     },
     {
      "label": "$25",
      "value": 25,
      "total": 592645,
-     "rem": 14582,
-     "p": 0.0457004
+     "rem": 14037,
+     "p": 0.0453216
     },
     {
      "label": "$15",
      "value": 15,
      "total": 761835,
-     "rem": 26337,
-     "p": 0.0825409
+     "rem": 25628,
+     "p": 0.0827457
     },
     {
      "label": "$10",
      "value": 10,
      "total": 761835,
-     "rem": 27846,
-     "p": 0.0872702
+     "rem": 27147,
+     "p": 0.0876501
     }
    ],
-   "source_updated": "12/23/2026 11:00 AM",
+   "source_updated": "12/24/2026 11:00 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 55¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-20.3 pts)",
-    "Big prizes under-represented: 0.54× their fair share",
+    "Remaining pool is weaker than at launch (-20.9 pts)",
+    "Big prizes under-represented: 0.52× their fair share",
     "97% of winning prizes reported claimed; ticket sales are unknown"
    ],
    "parts": {
-    "value": 0.005,
+    "value": 0,
     "drift": 0,
     "richness": 0
    },
@@ -5214,7 +5070,7 @@
    "days_left": null,
    "first_seen": "2026-03-09T04:00:00+00:00",
    "is_new": false,
-   "rank": 37,
+   "rank": 36,
    "extra": {
     "state": "SC",
     "start_date": "2026-03-09",
@@ -5231,6 +5087,62 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1670,
+   "name": "Hit $100",
+   "cost": 2,
+   "message": "61 top prizes ($100) claimed — 11647 of 24806 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1671,
+   "name": "Hit $250",
+   "cost": 5,
+   "message": "8 top prizes ($250) claimed — 686 of 31135 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1702,
+   "name": "Hit $250",
+   "cost": 5,
+   "message": "101 top prizes ($250) claimed — 30236 of 31582 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1684,
+   "name": "Hit $500",
+   "cost": 10,
+   "message": "61 top prizes ($500) claimed — 1105 of 70213 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1700,
+   "name": "Hit $500",
+   "cost": 10,
+   "message": "273 top prizes ($500) claimed — 68529 of 70102 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "top_claimed",
+   "id": 1705,
+   "name": "Light Up the Season",
+   "cost": 2,
+   "message": "1 top prize ($30,000) claimed — 3 of 4 left"
+  },
+  {
+   "t": "2026-12-24T14:59:58+00:00",
+   "kind": "retired",
+   "id": 1712,
+   "name": "5 Times Lucky",
+   "cost": 5,
+   "message": "5 Times Lucky was removed from the active list"
+  },
   {
    "t": "2026-12-23T15:03:07+00:00",
    "kind": "top_claimed",
@@ -5494,62 +5406,6 @@
    "name": "Hit $500",
    "cost": 10,
    "message": "124 top prizes ($500) claimed — 69735 of 70102 left"
-  },
-  {
-   "t": "2026-12-18T18:15:35+00:00",
-   "kind": "top_gone",
-   "id": 1687,
-   "name": "Junior Jumbo Bucks",
-   "cost": 1,
-   "message": "2 top prizes ($10,000) claimed — 0 of 7 left"
-  },
-  {
-   "t": "2026-12-18T18:15:35+00:00",
-   "kind": "top_claimed",
-   "id": 1696,
-   "name": "Triple Red 777 ($2)",
-   "cost": 2,
-   "message": "1 top prize ($30,000) claimed — 1 of 4 left"
-  },
-  {
-   "t": "2026-12-17T18:33:34+00:00",
-   "kind": "top_claimed",
-   "id": 1667,
-   "name": "3 Times Lucky",
-   "cost": 1,
-   "message": "2 top prizes ($9,000) claimed — 12 of 14 left"
-  },
-  {
-   "t": "2026-12-17T18:33:34+00:00",
-   "kind": "top_claimed",
-   "id": 1670,
-   "name": "Hit $100",
-   "cost": 2,
-   "message": "60 top prizes ($100) claimed — 12129 of 24806 left"
-  },
-  {
-   "t": "2026-12-17T18:33:34+00:00",
-   "kind": "top_claimed",
-   "id": 1671,
-   "name": "Hit $250",
-   "cost": 5,
-   "message": "22 top prizes ($250) claimed — 792 of 31135 left"
-  },
-  {
-   "t": "2026-12-17T18:33:34+00:00",
-   "kind": "top_claimed",
-   "id": 1702,
-   "name": "Hit $250",
-   "cost": 5,
-   "message": "67 top prizes ($250) claimed — 30832 of 31582 left"
-  },
-  {
-   "t": "2026-12-17T18:33:34+00:00",
-   "kind": "top_claimed",
-   "id": 1684,
-   "name": "Hit $500",
-   "cost": 10,
-   "message": "126 top prizes ($500) claimed — 1721 of 70213 left"
   }
  ]
 }
