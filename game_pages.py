@@ -56,7 +56,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
         name = escape(str(game["name"]))
         price = float(game["cost"])
         canonical = BASE + "games/" + number + "/"
-        # Washington ticket art is not shown (WA Lottery asked, Dec 2026): a plain jade tile with number and price instead.
+        # Washington ticket art is not shown (WA Lottery asked, Dec 2026): Scratchtastic's own original ticket art (tiles/build.mjs) instead.
         image = BASE + "assets/gold-ticket-scene.png"
         rows = []
         for tier in game.get("tiers") or []:
@@ -83,7 +83,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 </head><body><header class="top"><div class="brand"><img src="../../icons/icon-32.png" width="32" height="32" alt=""><span class="brand-mini">Scratchtastic</span></div><a href="../../#all-games">All games ↗</a></header>
 <main><article class="card probability-lab"><p class="eyebrow">WASHINGTON GAME #{number} / DATED REPORT</p>
 <h1>{name}</h1><p>Ticket price: <b>${price:,.2f}</b>. Published overall prize odds: <b>about 1 in {escape(str(game.get("odds", "unknown")))}</b>. Published odds may be rounded.</p>
-<p><span aria-hidden="true" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:150px;aspect-ratio:3/4;border-radius:14px;border:1px solid #4fbf9880;background:linear-gradient(150deg,#1d4a3b,#08110f);color:#fff;text-align:center;line-height:1"><b style="font:900 1.6rem/1 Cinzel,Georgia,serif;letter-spacing:.03em">#{number}</b><small style="font:700 .95rem/1 system-ui,sans-serif;color:#f2c14e">${price:,.0f}</small></span></p>
+<p><img src="../../tiles/wa/{number}.svg" alt="Scratchtastic art for game #{number}" width="165" height="220" loading="lazy"></p>
 <div class="truth" role="group" aria-label="Four separate questions about this game">
 <div class="truth-cell" style="--i:0"><span class="truth-icon" aria-hidden="true">🎟️</span><small>Any prize at all</small><b>{one_in(facts["any"])}</b><span>at launch, includes prizes worth the ticket price or less</span><span class="ev ev-derived">Derived</span></div>
 <div class="truth-cell" style="--i:1"><span class="truth-icon" aria-hidden="true">💵</span><small>A prize that beats the ticket price</small><b>{one_in(facts["profit"])}</b><span>at launch, one ticket</span><span class="ev ev-derived">Derived</span></div>

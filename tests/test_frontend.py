@@ -96,10 +96,10 @@ class FrontendTests(unittest.TestCase):
             self.assertIn(name, sw)
 
     def test_washington_shows_no_ticket_art(self):
-        # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show a number plate instead
+        # WA Lottery asked for its ticket art to come down (Dec 2026): WA games show Scratchtastic's own tiles instead
         data = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))
         self.assertTrue(all(not g["img"] for g in data["games"]))
-        self.assertIn("ST.code === 'wa' ? '' : g.img", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertIn("ST.code === 'wa' ? TILE_DIR", (DOCS / "app.js").read_text(encoding="utf-8"))
         for page in (DOCS / "games").glob("[0-9]*/index.html"):
             self.assertNotIn("walottery.com/scratch/assets", page.read_text(encoding="utf-8"))
         builder = (ROOT / "smart_score.py").read_text(encoding="utf-8")
@@ -124,3 +124,35 @@ class FrontendTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OriginalTileArtTest(unittest.TestCase):
+    """Every Washington game has Scratchtastic's own ticket art, drawn in code, with no outside pictures or names."""
+
+    def test_every_wa_game_has_art_and_no_name(self):
+        games = json.loads((DOCS / "data" / "latest.json").read_text(encoding="utf-8"))["games"]
+        tiles = {p.stem for p in (DOCS / "tiles" / "wa").glob("*.svg")}
+        want = {str(g["id"]) for g in games} | {f"{g['id']}-art" for g in games}
+        self.assertEqual(want, tiles, "art out of step with WA data")
+        for g in games:
+            for stem in (str(g["id"]), f"{g['id']}-art"):
+                svg = (DOCS / "tiles" / "wa" / f"{stem}.svg").read_text(encoding="utf-8")
+                self.assertTrue(svg.startswith("<svg"), stem)
+                self.assertNotIn("href=\"http", svg)
+                name = str(g.get("name") or "")
+                if len(name) > 4:
+                    self.assertNotIn(name.upper(), svg.upper(), f"{stem} shows its name")
+            self.assertIn("not a ticket", (DOCS / "tiles" / "wa" / f"{g['id']}.svg").read_text(encoding="utf-8"))
+            # the word-free art leaves its words to the live text on the page
+            self.assertNotIn("SCRATCHTASTIC", (DOCS / "tiles" / "wa" / f"{g['id']}-art.svg").read_text(encoding="utf-8"))
+
+    def test_cards_lay_live_words_over_the_art(self):
+        card = (DOCS / "tiles" / "card.js").read_text(encoding="utf-8")
+        for words in ("SCRATCHTASTIC", "by Harpstar", "TOP PRIZE", "not a ticket", "data-cs-patch", "-art.svg"):
+            self.assertIn(words, card)
+        self.assertIn('<script src="tiles/card.js"></script>', (DOCS / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("window.ScratchCard.card(g, TILE_DIR)", (DOCS / "app.js").read_text(encoding="utf-8"))
+        self.assertIn("'tiles/card.js'", (DOCS / "sw.js").read_text(encoding="utf-8"))
+
+    def test_only_washington_uses_the_art(self):
+        self.assertEqual({p.name for p in (DOCS / "tiles").iterdir() if p.is_dir()}, {"wa"})

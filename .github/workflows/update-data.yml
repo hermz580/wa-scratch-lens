@@ -35,6 +35,14 @@ jobs:
         run: python site_builder.py
       - name: Build dated game pages and sitemap
         run: python game_pages.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Draw Scratchtastic's own ticket art for Washington games
+        # One original picture per game (docs/tiles/wa/), drawn from its number, price, top prize
+        # and theme words, so a new game gets its picture in the same run that first lists it.
+        # A drawing problem never blocks the data update.
+        run: node tiles/build.mjs || echo "::warning::WA ticket art not redrawn; keeping the last pictures."
       - name: Fetch winning store hotspots
         run: python hotspots.py # never fails the job; skips on error
       - name: Publish successful check and latest data
@@ -44,14 +52,14 @@ jobs:
           # check even when WA prize data did not change. Never label failed jobs
           # successful: failures stop before reaching this step.
           printf '{"at":"%s","ok":true}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/robot.json
-          if [ -z "$(git status --porcelain -- docs/data docs/games docs/sitemap.xml)" ]; then
+          if [ -z "$(git status --porcelain -- docs/data docs/games docs/sitemap.xml docs/tiles)" ]; then
             echo "No new data or heartbeat to publish"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "scratch-lens-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/games docs/sitemap.xml
+          git add docs/data docs/games docs/sitemap.xml docs/tiles
           git commit -m "Update WA scratch data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
