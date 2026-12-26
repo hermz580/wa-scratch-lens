@@ -33,8 +33,8 @@
       + `<span class="st-w st-mid st-tab" data-cham style="${at(151.5, 200, 8.5)}">TOP PRIZE</span>`
       + `<span class="st-w st-mid st-prize${/^\$/.test(w.prize) ? '' : ' st-word'}" data-cham data-chameleon-role="heading" style="${at(150, 236, w.prizeSize)}">${esc(w.prize)}</span>`
       + `<span class="st-w st-mid st-reveal" data-cham style="${at(151.2, 273.4, 7.5)}">SCRATCH TO REVEAL</span>`
-      + `<span class="st-w st-game" data-cham style="${at(20, 384, 11)}"><small>GAME </small>#${esc(w.id)}</span>`
-      + `<span class="st-w st-end st-note" data-cham style="${at(280, 384, 9)}">Scratchtastic art · not a ticket</span>`
+      + `<span class="st-w st-game" data-cham style="${at(20, 385, 13)}"><small>GAME </small>#${esc(w.id)}</span>`
+      + `<span class="st-w st-end st-note" data-cham style="${at(281, 385, 10.5)}">Scratchtastic art · not a ticket</span>`
       + `</span></span>`;
   }
   window.ScratchCard = { card, words };
