@@ -167,7 +167,7 @@ function scoreBadge(g) { return `<span class="score v-${g.verdict}" title="Value
 const TILE_DIR = 'tiles/wa/';
 // Washington cards: the drawn art with its words laid on top as live text (tiles/card.js), so Chromo Shift can recolour them.
 function stCard(g) { return ST.code === 'wa' && window.ScratchCard ? window.ScratchCard.card(g, TILE_DIR) : ''; }
-function artOf(g) { return ST.code === 'wa' ? TILE_DIR + String(g.id).replace(/[^0-9A-Za-z-]/g, '') + '.svg' : g.img; }
+function artOf(g) { return ST.code === 'wa' ? TILE_DIR + String(g.id).replace(/[^0-9A-Za-z-]/g, '') + '.svg?v=3' : g.img; }
 function plate(g, cls = '') { return `<span class="num-plate ${cls}" aria-hidden="true"><b>#${safe(g.id)}</b><small>${money(g.cost)}</small></span>`; }
 function thumb(g, live = true) { if (live && stCard(g)) return `<span class="thumb st-thumb">${stCard(g)}</span>`; return artOf(g) ? `<img class="thumb" src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'thumb'); }
 // Each game's own page: the dated report where a state has them, else the state's official game page.

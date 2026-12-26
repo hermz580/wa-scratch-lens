@@ -3,6 +3,7 @@
    same rules as the drawn card (tiles/ticket.mjs, cardWords); tests check the two agree.
    Positions and sizes are in the card's own 300 x 400 drawing units, scaled with the card (cqw). */
 (function () {
+  const ART_V = 3;   // bump when the drawings change, so phones fetch the new pictures
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
   function prizeText(g) {
@@ -24,7 +25,7 @@
   function card(g, dir) {
     const w = words(g);
     const alt = `Scratchtastic art for game #${w.id}, ${w.price}`;
-    return `<span class="st-card" data-cs-patch><img class="st-art" src="${esc((dir || 'tiles/wa/') + w.id)}-art.svg" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
+    return `<span class="st-card" data-cs-patch><img class="st-art" src="${esc((dir || 'tiles/wa/') + w.id)}-art.svg?v=${ART_V}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
       + `<span aria-hidden="true">`
       + `<span class="st-w st-brand" data-cham data-chameleon-role="heading" style="${at(65, 32, 15)}">SCRATCHTASTIC</span>`
       + `<span class="st-w st-by" data-cham style="${at(66, 45.5, 11)}">by Harpstar</span>`

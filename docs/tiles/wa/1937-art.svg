@@ -22,7 +22,6 @@
 <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbf6e6"/><path d="M2.5,.8L4.2,2.5L2.5,4.2L.8,2.5Z" fill="#e9dfc3"/></pattern>
 
 <clipPath id="ph"><rect x="0" y="190" width="300" height="30.2"/></clipPath>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="29" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .47  0 0 0 0 .5  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
 <ellipse id="g0" cx="150" cy="310" rx="136" ry="44" transform="rotate(7.5 150 310)"/>
 <g id="e1"><radialGradient id="blk3r3byq"><stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><circle cx="0" cy="0" r="75.6" fill="url(#blk3r3byq)"/><g transform="translate(-6 8)"><g transform="rotate(-26) translate(0 -8)"><clipPath id="k1m3avkc"><path id="k1m3avkcd" d="M-27,-50h54a7,7 0 0 1 7,7v82a7,7 0 0 1 -7,7h-54a7,7 0 0 1 -7,-7v-82a7,7 0 0 1 7,-7Z"/></clipPath><use href="#k1m3avkcd" fill="none" stroke="#040407" stroke-opacity=".55" stroke-width="4" stroke-linejoin="round"/><use href="#k1m3avkcd" fill="#fbf7ec"/><g clip-path="url(#k1m3avkc)"><use href="#k1m3avkcd" transform="translate(1.6 1.6)" fill="none" stroke="#fff6d0" stroke-width="1.5" opacity=".9"/></g><rect x="-29" y="-45" width="58" height="86" rx="4" fill="none" stroke="url(#mt)" stroke-width="1.3"/>
 <text x="-22" y="-26" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="17" fill="#c8263a">K</text><path d="M-17,-19.7L-13,-14L-17,-8.2L-21,-14Z" fill="#c8263a"/>
@@ -62,7 +61,7 @@
 <rect x="20" y="262" width="260" height="98" rx="8" fill="#040407" stroke="url(#fr)" stroke-width="2"/><rect x="22.5" y="264.5" width="255" height="93" rx="6" fill="none" stroke="#1AB8A0" stroke-width="1" opacity=".6"/>
 
 <path d="M78,267.2L78.7,269.9L81.4,270.6L78.7,271.3L78,274L77.3,271.3L74.6,270.6L77.3,269.9ZM222,267.2L222.7,269.9L225.4,270.6L222.7,271.3L222,274L221.3,271.3L218.6,270.6L221.3,269.9Z" fill="#f2c14e"/>
-<rect x="26" y="278" width="248" height="76" rx="5" fill="url(#sv)" filter="url(#grain)"/><rect x="26" y="278" width="248" height="76" rx="5" fill="url(#cp)"/>
+<rect x="26" y="278" width="248" height="76" rx="5" fill="url(#sv)"/><rect x="26" y="278" width="248" height="76" rx="5" fill="url(#cp)"/>
 <path d="M32,284h55.3v29.5h-55.3zM92.3,284h55.3v29.5h-55.3zM152.5,284h55.3v29.5h-55.3zM212.8,284h55.3v29.5h-55.3zM32,318.5h55.3v29.5h-55.3zM92.3,318.5h55.3v29.5h-55.3zM152.5,318.5h55.3v29.5h-55.3zM212.8,318.5h55.3v29.5h-55.3z" fill="none" stroke="#6f7782" stroke-width=".6" stroke-dasharray="2 1.5"/>
 <path id="es" d="M0,-1L.3,-.3L1,0L.3,.3L0,1L-.3,.3L-1,0L-.3,-.3Z"/>
 <g fill="#000" opacity=".18" transform="translate(.5 .6) scale(5.9)"><g id="eg"><use href="#es" x="20.3" y="50.6"/><use href="#es" x="30.5" y="50.6"/><use href="#es" x="10.1" y="56.5"/><use href="#es" x="20.3" y="56.5"/><use href="#es" x="30.5" y="56.5"/></g></g><use href="#eg" fill="#fff" opacity=".6" transform="scale(5.9)"/>
