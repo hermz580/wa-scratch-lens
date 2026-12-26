@@ -146,7 +146,7 @@ html[data-state="wa"] .gallery-price { display:none; }
 
 /* Scratchtastic ticket cards (Washington): drawn art with live words on top (docs/tiles/card.js).
    The words are live text so Chromo Shift can recolour them for the card behind each one. */
-.st-card { position:relative; display:block; aspect-ratio:3/4; height:100%; max-width:100%; container-type:inline-size; transform:rotate(var(--tilt, 0deg)); transition:transform .25s; }
+.st-card { position:relative; display:block; aspect-ratio:3/4; height:100%; max-width:100%; container-type:inline-size; }
 .st-card > .st-art { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .st-card .st-w { position:absolute; white-space:nowrap; line-height:1; pointer-events:none; color:#f4f1ea; }
 .st-card .st-mid { transform:translateX(-50%); }
@@ -170,15 +170,24 @@ html[data-state="wa"] .gallery-price { display:none; }
    is the live-word card above; the rank sits on its corner so the details keep their width. */
 .st-thumb { display:block; flex:none; aspect-ratio:3/4; background:none !important; border-radius:0 !important; padding:0; overflow:visible; }
 .st-thumb > .st-card, .st-head > .st-card { width:100%; height:auto; }
-html[data-state="wa"] .row { padding-left:12px; display:grid; grid-template-columns:clamp(116px,30vw,150px) minmax(0,1fr) auto; grid-template-areas:"card main score"; align-items:center; column-gap:14px; }
-html[data-state="wa"] .row .rank { grid-area:card; justify-self:start; align-self:center; position:relative; z-index:1; width:auto; min-width:22px; margin:0 0 0 -10px; padding:2px 6px; border-radius:999px; background:#0b1f18; border:1px solid #4fbf9866; color:#e8f3ee; font-weight:700; }
+html[data-state="wa"] .row { display:grid; grid-template-columns:clamp(150px,30vw,200px) minmax(0,1fr) auto; grid-template-areas:"card . score" "card rank score" "card main score" "card . score"; grid-template-rows:1fr auto auto 1fr; row-gap:6px; align-items:center; column-gap:14px; }
+html[data-state="wa"] .row .rank { grid-area:rank; justify-self:start; align-self:end; width:auto; min-width:26px; padding:2px 8px; border-radius:999px; background:#0b1f18; border:1px solid #4fbf9866; color:#e8f3ee; font-weight:700; text-align:center; }
 html[data-state="wa"] .row .st-thumb { grid-area:card; width:100%; height:auto; }
 html[data-state="wa"] .row .row-main { grid-area:main; }
 html[data-state="wa"] .row .score { grid-area:score; }
 @media (max-width:560px) {
-  html[data-state="wa"] .row { grid-template-columns:clamp(124px,38vw,156px) minmax(0,1fr); grid-template-areas:"card main" "card score"; grid-template-rows:1fr auto; row-gap:10px; align-items:start; }
-  html[data-state="wa"] .row .row-main { align-self:center; }
-  html[data-state="wa"] .row .score { justify-self:start; align-self:end; }
+  html[data-state="wa"] .row { grid-template-columns:clamp(150px,46vw,200px) minmax(0,1fr); grid-template-areas:"card rank" "card main" "card score"; grid-template-rows:auto auto 1fr; row-gap:10px; align-items:start; }
+  html[data-state="wa"] .row .row-main { align-self:start; }
+  html[data-state="wa"] .row .score { justify-self:start; align-self:start; }
 }
-html[data-state="wa"] .pick .st-thumb, html[data-state="wa"] .pick .thumb.st-thumb { width:clamp(116px,32vw,150px); height:auto; }
-.st-head { display:block; flex:none; width:clamp(124px,34vw,160px); }
+html[data-state="wa"] .pick .st-thumb, html[data-state="wa"] .pick .thumb.st-thumb { width:clamp(140px,40vw,190px); height:auto; }
+.st-head { display:block; flex:none; width:clamp(150px,42vw,200px); }
+.gallery-picture .st-card { transform:rotate(var(--tilt, 0deg)); transition:transform .25s; }
+/* Sharp words on iPhone: no shadow, glow or filter on the card words (Safari can draw those soft at small
+   sizes), whoever sets them. The words sit on dark bands, so they read without one. */
+.st-card .st-w { text-shadow:none !important; filter:none !important; -webkit-font-smoothing:antialiased; }
+/* No halo, glow or soft shadow on the Washington list, top pick or cards (Dec 26). Chromo Shift sets a
+   text-shadow inline where it can't read what is behind a word; these sit on solid panels, so they read
+   without one, and Safari drew the halo soft on iPhone. Colours still adapt. */
+html[data-state="wa"] .row, html[data-state="wa"] .row *, html[data-state="wa"] .pick, html[data-state="wa"] .pick *, html[data-state="wa"] .detail-head, html[data-state="wa"] .detail-head * { text-shadow:none !important; filter:none !important; }
+html[data-state="wa"] .row-main b, html[data-state="wa"] .pick-main h3 { overflow-wrap:anywhere; hyphens:auto; }

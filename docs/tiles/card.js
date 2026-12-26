@@ -3,6 +3,7 @@
    same rules as the drawn card (tiles/ticket.mjs, cardWords); tests check the two agree.
    Positions and sizes are in the card's own 300 x 400 drawing units, scaled with the card (cqw). */
 (function () {
+  const ART_V = 3;   // bump when the drawings change, so phones fetch the new pictures
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
   function prizeText(g) {
@@ -24,7 +25,7 @@
   function card(g, dir) {
     const w = words(g);
     const alt = `Scratchtastic art for game #${w.id}, ${w.price}`;
-    return `<span class="st-card" data-cs-patch><img class="st-art" src="${esc((dir || 'tiles/wa/') + w.id)}-art.svg" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
+    return `<span class="st-card" data-cs-patch><img class="st-art" src="${esc((dir || 'tiles/wa/') + w.id)}-art.svg?v=${ART_V}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
       + `<span aria-hidden="true">`
       + `<span class="st-w st-brand" data-cham data-chameleon-role="heading" style="${at(65, 32, 15)}">SCRATCHTASTIC</span>`
       + `<span class="st-w st-by" data-cham style="${at(66, 45.5, 11)}">by Harpstar</span>`
@@ -32,8 +33,8 @@
       + `<span class="st-w st-mid st-tab" data-cham style="${at(151.5, 200, 8.5)}">TOP PRIZE</span>`
       + `<span class="st-w st-mid st-prize${/^\$/.test(w.prize) ? '' : ' st-word'}" data-cham data-chameleon-role="heading" style="${at(150, 236, w.prizeSize)}">${esc(w.prize)}</span>`
       + `<span class="st-w st-mid st-reveal" data-cham style="${at(151.2, 273.4, 7.5)}">SCRATCH TO REVEAL</span>`
-      + `<span class="st-w st-game" data-cham style="${at(20, 384, 11)}"><small>GAME </small>#${esc(w.id)}</span>`
-      + `<span class="st-w st-end st-note" data-cham style="${at(280, 384, 9)}">Scratchtastic art · not a ticket</span>`
+      + `<span class="st-w st-game" data-cham style="${at(20, 385, 13)}"><small>GAME </small>#${esc(w.id)}</span>`
+      + `<span class="st-w st-end st-note" data-cham style="${at(281, 385, 10.5)}">Scratchtastic art · not a ticket</span>`
       + `</span></span>`;
   }
   window.ScratchCard = { card, words };

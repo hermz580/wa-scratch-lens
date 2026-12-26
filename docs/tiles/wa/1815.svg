@@ -22,7 +22,6 @@
 <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbf6e6"/><path d="M2.5,.8L4.2,2.5L2.5,4.2L.8,2.5Z" fill="#e9dfc3"/></pattern>
 
 <clipPath id="ph"><rect x="0" y="190" width="300" height="30.2"/></clipPath>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .47  0 0 0 0 .5  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
 <ellipse id="g0" cx="150" cy="310" rx="136" ry="44" transform="rotate(7.5 150 310)"/>
 <g id="e0"><linearGradient id="clover-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0a0"/><stop offset=".55" stop-color="#2fb456"/><stop offset="1" stop-color="#14703a"/></linearGradient><radialGradient id="blkllqoi7"><stop offset="0" stop-color="#ffd34d" stop-opacity="0.4"/><stop offset=".45" stop-color="#ffd34d" stop-opacity="0.2"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient><circle cx="0" cy="0" r="75.6" fill="url(#blkllqoi7)"/><path d="M4,18 C14,42 10,58 26,70" fill="none" stroke="#040407" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
 <path d="M4,18 C14,42 10,58 26,70" fill="none" stroke="#2fb456" stroke-width="6" stroke-linecap="round"/>
@@ -60,7 +59,7 @@
 <rect x="20" y="262" width="260" height="98" rx="8" fill="#040407" stroke="url(#fr)" stroke-width="2"/><rect x="22.5" y="264.5" width="255" height="93" rx="6" fill="none" stroke="#1AB8A0" stroke-width="1" opacity=".6"/>
 <text x="151.2" y="273.4" text-anchor="middle" class="sb" font-size="7.5" letter-spacing="2.5" fill="#f2c14e">SCRATCH TO REVEAL</text>
 <path d="M78,267.2L78.7,269.9L81.4,270.6L78.7,271.3L78,274L77.3,271.3L74.6,270.6L77.3,269.9ZM222,267.2L222.7,269.9L225.4,270.6L222.7,271.3L222,274L221.3,271.3L218.6,270.6L221.3,269.9Z" fill="#f2c14e"/>
-<rect x="26" y="278" width="248" height="76" rx="5" fill="url(#sv)" filter="url(#grain)"/><rect x="26" y="278" width="248" height="76" rx="5" fill="url(#cp)"/>
+<rect x="26" y="278" width="248" height="76" rx="5" fill="url(#sv)"/><rect x="26" y="278" width="248" height="76" rx="5" fill="url(#cp)"/>
 <path d="M32,284h55.3v18h-55.3zM92.3,284h55.3v18h-55.3zM152.5,284h55.3v18h-55.3zM212.8,284h55.3v18h-55.3zM32,307h55.3v18h-55.3zM92.3,307h55.3v18h-55.3zM152.5,307h55.3v18h-55.3zM212.8,307h55.3v18h-55.3zM32,330h55.3v18h-55.3zM92.3,330h55.3v18h-55.3zM152.5,330h55.3v18h-55.3zM212.8,330h55.3v18h-55.3z" fill="none" stroke="#6f7782" stroke-width=".6" stroke-dasharray="2 1.5"/>
 <path id="es" d="M0,-1L.3,-.3L1,0L.3,.3L0,1L-.3,.3L-1,0L-.3,-.3Z"/>
 <g fill="#000" opacity=".18" transform="translate(.5 .6) scale(3.6)"><g id="eg"><use href="#es" x="50" y="81.4"/><use href="#es" x="66.8" y="81.4"/><use href="#es" x="16.6" y="87.8"/><use href="#es" x="66.8" y="87.8"/><use href="#es" x="16.6" y="94.2"/><use href="#es" x="33.3" y="94.2"/><use href="#es" x="50" y="94.2"/></g></g><use href="#eg" fill="#fff" opacity=".6" transform="scale(3.6)"/>

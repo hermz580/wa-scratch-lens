@@ -27,6 +27,7 @@ const VOID = '#040407', GOLD = '#C9920F', TEAL = '#1AB8A0', CLOUD = '#F0EEE9';
 // Words are filled with a flat gold, not a gradient: Safari draws gradient-filled SVG text through a
 // low-resolution mask, so a gradient made the top prize and the name blurry at thumbnail size.
 const WORD_GOLD = '#f7d567';
+// No SVG filters anywhere in the card: Safari can draw an SVG picture that uses a filter at low resolution.
 const NUM = "'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif";
 const VERD = 'Verdana,Geneva,sans-serif';
 
@@ -502,7 +503,7 @@ function scratchPanel(R, cost, fin, topValue, words = true) {
 <rect x="20" y="262" width="260" height="98" rx="8" fill="${VOID}" stroke="url(#fr)" stroke-width="2"/><rect x="22.5" y="264.5" width="255" height="93" rx="6" fill="none" stroke="${TEAL}" stroke-width="1" opacity=".6"/>
 ${words ? '<text x="151.2" y="273.4" text-anchor="middle" class="sb" font-size="7.5" letter-spacing="2.5" fill="#f2c14e">SCRATCH TO REVEAL</text>' : ''}
 <path d="${star4(78, 270.6, 3.4)}${star4(222, 270.6, 3.4)}" fill="#f2c14e"/>
-<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#sv)" filter="url(#grain)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#cp)"/>
+<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#sv)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#cp)"/>
 <path d="${spots}" fill="none" stroke="#6f7782" stroke-width=".6" stroke-dasharray="2 1.5"/>
 <path id="es" d="M0,-1L.3,-.3L1,0L.3,.3L0,1L-.3,.3L-1,0L-.3,-.3Z"/>
 <g fill="#000" opacity=".18" transform="translate(.5 .6) scale(${es})"><g id="eg">${emb}</g></g><use href="#eg" fill="#fff" opacity=".6" transform="scale(${es})"/>
@@ -676,8 +677,7 @@ export function ticketSVG(game, { words = true } = {}) {
 <pattern id="dm" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbf6e6"/><path d="M2.5,.8L4.2,2.5L2.5,4.2L.8,2.5Z" fill="#e9dfc3"/></pattern>
 ${tier === 5 ? `<pattern id="hs" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">${fin.stops.slice(0, 6).map((col, i) => `<rect x="${i * 6}" width="6" height="36" fill="${col}"/>`).join('')}</pattern>` : ''}
 <clipPath id="ph"><rect x="0" y="190" width="300" height="${r1(236 - bigSize * .36 - 190)}"/></clipPath>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${R.int(1, 99)}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .47  0 0 0 0 .5  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
-<ellipse id="g0" cx="150" cy="310" rx="136" ry="44" transform="rotate(7.5 150 310)"/>
+${(R.int(1, 99), '')}<ellipse id="g0" cx="150" cy="310" rx="136" ry="44" transform="rotate(7.5 150 310)"/>
 ${art}
 </defs>
 <use href="#ol" fill="url(#fr)"/><path d="${inner}" fill="url(#body)"/><path d="${inner}" fill="none" stroke="${VOID}" stroke-width=".8" opacity=".6"/>
