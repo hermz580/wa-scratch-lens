@@ -25,7 +25,13 @@
   function card(g, dir) {
     const w = words(g);
     const alt = `Scratchtastic art for game #${w.id}, ${w.price}`;
-    return `<span class="st-card" data-cs-patch><img class="st-art" src="${esc((dir || 'tiles/wa/') + w.id)}-art.svg?v=${ART_V}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
+    const art = `${esc((dir || 'tiles/wa/') + w.id)}-art.svg?v=${ART_V}`;
+    // Motion (off when the phone or computer asks for less motion): the picture window drifts slowly, and a foil
+    // shine crosses the picture now and then. Only the picture moves; the words and the bands under them stay put.
+    const shine = esc((dir || 'tiles/wa/').replace(/wa\/$/, '')) + 'shine.svg';
+    const n = parseInt(w.id, 10) || 0;
+    return `<span class="st-card" data-cs-patch style="--d:${9 + n % 5}s;--del:-${((n % 7) * 1.3).toFixed(1)}s;--sd:${7 + n % 4}s"><img class="st-art" src="${art}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('.st-card').hidden=true">`
+      + `<span class="st-win" aria-hidden="true"><img class="st-pan" src="${art}" alt="" loading="lazy"><img class="st-shine" src="${shine}" alt="" loading="lazy"></span>`
       + `<span aria-hidden="true">`
       + `<span class="st-w st-brand" data-cham data-chameleon-role="heading" style="${at(65, 32, 15)}">SCRATCHTASTIC</span>`
       + `<span class="st-w st-by" data-cham style="${at(66, 45.5, 11)}">by Harpstar</span>`
