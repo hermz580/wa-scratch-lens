@@ -24,6 +24,9 @@ const MARK = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'harpsta
 
 const VOID = '#040407', GOLD = '#C9920F', TEAL = '#1AB8A0', CLOUD = '#F0EEE9';
 // Lining figures for prizes and prices (Georgia's old-style figures drop below the line).
+// Words are filled with a flat gold, not a gradient: Safari draws gradient-filled SVG text through a
+// low-resolution mask, so a gradient made the top prize and the name blurry at thumbnail size.
+const WORD_GOLD = '#f7d567';
 const NUM = "'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif";
 const VERD = 'Verdana,Geneva,sans-serif';
 
@@ -701,14 +704,14 @@ ${frieze}${over}
 <rect x="112" y="190" width="76" height="14" rx="3" fill="${VOID}" stroke="${GOLD}" stroke-width="1"/>
 ${W(`<text x="151.5" y="200" text-anchor="middle" class="sb" font-size="8.5" letter-spacing="3" fill="${CLOUD}">TOP PRIZE</text>`)}
 ${W(`<g ${pt}><text x="150" y="238.5" text-anchor="middle" fill="${VOID}" opacity=".6">${esc(big)}</text>
-<text x="150" y="236" text-anchor="middle" fill="url(#pz)" stroke="${VOID}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(big)}</text>
+<text x="150" y="236" text-anchor="middle" fill="${WORD_GOLD}" stroke="${VOID}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(big)}</text>
 <text x="150" y="236" text-anchor="middle" fill="none" stroke="#fff8dc" stroke-width=".5" opacity=".45" clip-path="url(#ph)">${esc(big)}</text></g>`)}
 <path d="M14,256H286" stroke="#b8f0d8" stroke-width=".5" stroke-dasharray="3 3" opacity=".5"/>
 ${scratchPanel(R, cost, fin, Number(game.top) || 0, words)}
 ${footFrieze}
 <image x="15" y="15" width="47" height="28" href="data:image/png;base64,${MARK}"/>
 ${W(`<text x="66" y="33.4" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="${VOID}" opacity=".85">SCRATCHTASTIC</text>
-<text x="65" y="32" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="url(#pz)">SCRATCHTASTIC</text>
+<text x="65" y="32" class="g" font-weight="700" font-size="15" letter-spacing="1.6" fill="${WORD_GOLD}">SCRATCHTASTIC</text>
 <text x="66" y="45.5" class="g" font-style="italic" font-size="11" letter-spacing=".6" fill="${TEAL}">by Harpstar</text>
 <text x="20" y="384" class="s" fill="#b8f0d8"><tspan font-size="7" letter-spacing="2" opacity=".75">GAME </tspan><tspan class="v" font-size="11" fill="${CLOUD}">#${esc(id)}</tspan></text>
 <text x="280" y="384" text-anchor="end" class="s" font-size="9" fill="${CLOUD}" opacity=".9">Scratchtastic art · not a ticket</text>`)}

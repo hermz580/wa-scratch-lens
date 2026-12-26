@@ -151,11 +151,11 @@ html[data-state="wa"] .gallery-price { display:none; }
 .st-card .st-w { position:absolute; white-space:nowrap; line-height:1; pointer-events:none; color:#f4f1ea; }
 .st-card .st-mid { transform:translateX(-50%); }
 .st-card .st-end { transform:translateX(-100%); }
-.st-card .st-brand { font:700 1em Georgia,'Times New Roman',serif; letter-spacing:.107em; color:#f6f6f4; text-shadow:.12cqw .45cqw 0 #040407d9; }
+.st-card .st-brand { font:700 1em Georgia,'Times New Roman',serif; letter-spacing:.107em; color:#f6f6f4; }
 .st-card .st-by { font:italic 400 1em Georgia,'Times New Roman',serif; letter-spacing:.055em; color:#e2f2ee; }
 .st-card .st-price { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif; font-weight:900; color:#fbf3dc; }
 .st-card .st-tab { font-family:'Trebuchet MS',Verdana,Arial,sans-serif; font-weight:700; letter-spacing:.35em; padding-left:.35em; color:#f0eee9; }
-.st-card .st-prize { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif; font-weight:900; color:#f6f6f4; text-shadow:0 .85cqw 0 #040407, 0 0 .9cqw #040407, 0 0 .9cqw #040407; }
+.st-card .st-prize { font-family:'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif; font-weight:900; color:#f6f6f4; text-shadow:0 .6cqw 0 #040407; }
 .st-card .st-prize.st-word { letter-spacing:.023em; }
 .st-card .st-reveal { font-family:'Trebuchet MS',Verdana,Arial,sans-serif; font-weight:700; letter-spacing:.33em; padding-left:.33em; color:#f6eed6; }
 .st-card .st-game { font-family:Verdana,Geneva,sans-serif; font-weight:700; color:#f0eee9; }
@@ -165,3 +165,20 @@ html[data-state="wa"] .gallery-price { display:none; }
 @media (hover:hover) { .gallery-ticket:hover .st-card { transform:rotate(0deg) scale(1.04); } }
 .new-card .st-card { width:100%; height:auto; }
 .st-card .st-game small { color:inherit; padding:0; margin:0; }
+
+/* Bigger Washington cards in the ranked list, the top pick and the game popup (Dec 26). The card
+   is the live-word card above; the rank sits on its corner so the details keep their width. */
+.st-thumb { display:block; flex:none; aspect-ratio:3/4; background:none !important; border-radius:0 !important; padding:0; overflow:visible; }
+.st-thumb > .st-card, .st-head > .st-card { width:100%; height:auto; }
+html[data-state="wa"] .row { padding-left:12px; display:grid; grid-template-columns:clamp(116px,30vw,150px) minmax(0,1fr) auto; grid-template-areas:"card main score"; align-items:center; column-gap:14px; }
+html[data-state="wa"] .row .rank { grid-area:card; justify-self:start; align-self:center; position:relative; z-index:1; width:auto; min-width:22px; margin:0 0 0 -10px; padding:2px 6px; border-radius:999px; background:#0b1f18; border:1px solid #4fbf9866; color:#e8f3ee; font-weight:700; }
+html[data-state="wa"] .row .st-thumb { grid-area:card; width:100%; height:auto; }
+html[data-state="wa"] .row .row-main { grid-area:main; }
+html[data-state="wa"] .row .score { grid-area:score; }
+@media (max-width:560px) {
+  html[data-state="wa"] .row { grid-template-columns:clamp(124px,38vw,156px) minmax(0,1fr); grid-template-areas:"card main" "card score"; grid-template-rows:1fr auto; row-gap:10px; align-items:start; }
+  html[data-state="wa"] .row .row-main { align-self:center; }
+  html[data-state="wa"] .row .score { justify-self:start; align-self:end; }
+}
+html[data-state="wa"] .pick .st-thumb, html[data-state="wa"] .pick .thumb.st-thumb { width:clamp(116px,32vw,150px); height:auto; }
+.st-head { display:block; flex:none; width:clamp(124px,34vw,160px); }

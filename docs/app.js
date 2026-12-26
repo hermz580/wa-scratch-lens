@@ -169,7 +169,7 @@ const TILE_DIR = 'tiles/wa/';
 function stCard(g) { return ST.code === 'wa' && window.ScratchCard ? window.ScratchCard.card(g, TILE_DIR) : ''; }
 function artOf(g) { return ST.code === 'wa' ? TILE_DIR + String(g.id).replace(/[^0-9A-Za-z-]/g, '') + '.svg' : g.img; }
 function plate(g, cls = '') { return `<span class="num-plate ${cls}" aria-hidden="true"><b>#${safe(g.id)}</b><small>${money(g.cost)}</small></span>`; }
-function thumb(g) { return artOf(g) ? `<img class="thumb" src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'thumb'); }
+function thumb(g, live = true) { if (live && stCard(g)) return `<span class="thumb st-thumb">${stCard(g)}</span>`; return artOf(g) ? `<img class="thumb" src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'thumb'); }
 // Each game's own page: the dated report where a state has them, else the state's official game page.
 function gameLink(g, text) {
   if (ST.games) return `<a href="${ST.games}${encodeURIComponent(g.id)}/">${text} ↗</a>`;
@@ -292,7 +292,7 @@ function renderPick() {
     ${outcomeBlock(sim)}
     <p class="win-truth">${winTruth(best)}</p>
     <p class="fineprint">Exact calculation for ${n} ticket${n === 1 ? '' : 's'}${n === SIM_MAX_TICKETS ? ' (capped at ' + SIM_MAX_TICKETS + ')' : ''}. 1 in 10 sessions get back ${sim.p90AtLeast ? 'at least ' : ''}${money(sim.p90)} or more.</p>
-    ${alts.length ? `<p class="eyebrow">Other games to compare</p><div class="alts">${alts.map(g => `<button class="alt" data-id="${g.id}">${thumb(g)}<span>${safe(g.name)}<small>${money(g.cost)} · beats ticket price ${oneIn(g.p_profit)} (model)</small></span>${scoreBadge(g)}</button>`).join('')}</div>` : ''}`;
+    ${alts.length ? `<p class="eyebrow">Other games to compare</p><div class="alts">${alts.map(g => `<button class="alt" data-id="${g.id}">${thumb(g, false)}<span>${safe(g.name)}<small>${money(g.cost)} · beats ticket price ${oneIn(g.p_profit)} (model)</small></span>${scoreBadge(g)}</button>`).join('')}</div>` : ''}`;
 }
 
 function renderNew() {
@@ -344,7 +344,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head">${artOf(g) ? `<img src="${safe(artOf(g))}" alt="" onerror="this.style.visibility='hidden'">` : plate(g, 'head')}<div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · ${gameLink(g, 'Dated report')}</p></div></div>
+    <div class="detail-head">${stCard(g) ? `<span class="st-head">${stCard(g)}</span>` : artOf(g) ? `<img src="${safe(artOf(g))}" alt="" onerror="this.style.visibility='hidden'">` : plate(g, 'head')}<div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · ${gameLink(g, 'Dated report')}</p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
