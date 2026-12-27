@@ -5,7 +5,7 @@
 (function () {
   const STATES = {
     wa: {
-      code: 'wa', abbr: 'WA', name: 'Washington', zone: 'America/Los_Angeles', tz: 'PT',
+      code: 'wa', abbr: 'WA', name: 'Washington', affil: "Washington's Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/Los_Angeles', tz: 'PT',
       data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json', games: 'games/',
       hotNote: "Stores that sold $600+ winners, from WA Lottery's winners map.",
       sourceLine: 'WA Lottery published', snapshot: 'Published WA Lottery snapshot',
@@ -13,7 +13,7 @@
       counts: 'Washington reports prizes still unclaimed. Some may be sold but not yet cashed.'
     },
     sc: {
-      code: 'sc', abbr: 'SC', name: 'South Carolina', zone: 'America/New_York', tz: 'ET',
+      code: 'sc', abbr: 'SC', name: 'South Carolina', affil: "The South Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET',
       data: 'data/sc.json', robot: 'data/robot-sc.json', hot: 'data/hotspots-sc.json', games: 'games/sc/',
       hotNote: 'Stores where $500+ scratch prizes were claimed in the last three months, from South Carolina’s claimed-winners report. Map links search by address.',
       sourceLine: 'SC prize report updated', snapshot: 'Published SC prize report snapshot',
@@ -24,7 +24,7 @@
       refs: 'Prize counts are the state’s estimated unclaimed prizes. Odds and prize tables come from each game’s public page.'
     },
     nm: {
-      code: 'nm', abbr: 'NM', name: 'New Mexico', zone: 'America/Denver', tz: 'MT',
+      code: 'nm', abbr: 'NM', name: 'New Mexico', affil: "The New Mexico Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/Denver', tz: 'MT',
       data: 'data/nm.json', robot: 'data/robot-nm.json', hot: 'data/hotspots-nm.json', games: 'games/nm/',
       hotNote: 'Stores that sold $5,000+ scratch winners, from New Mexico’s winners page. Winners’ names are left out. Map links search by address.',
       sourceLine: 'NM prize page read', snapshot: 'NM prize page snapshot',
@@ -35,11 +35,11 @@
       refs: 'New Mexico posts no update time, so the time shown is when the page was read.'
     },
     nc: {
-      code: 'nc', abbr: 'NC', name: 'North Carolina', zone: 'America/New_York', tz: 'ET',
+      code: 'nc', abbr: 'NC', name: 'North Carolina', affil: "The North Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET',
       data: 'data/nc.json', robot: 'data/robot-nc.json',
       // The NC Education Lottery asked for two things: no use of its trademarks (game names,
       // logos, ticket art), and a clear line that Scratchtastic isn't affiliated with it.
-      notice: 'Scratchtastic and Harpstar Unlimited are not affiliated with or endorsed by the North Carolina Education Lottery. Games are listed by game number and price only.',
+      notice: 'The North Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp. Games are listed by game number and price only.',
       sourceLine: 'NC claims counted through', snapshot: 'NC prizes-remaining snapshot',
       evidence: "Reported directly in North Carolina's public prizes-remaining report",
       officialLink: 'Official game page on nclottery.com',
@@ -49,7 +49,7 @@
       refs: 'Prize counts, prices and each level’s odds come from North Carolina’s public prizes-remaining report. Tickets printed is worked out from those odds. Check the game number on nclottery.com before buying.'
     },
     ny: {
-      code: 'ny', abbr: 'NY', name: 'New York', zone: 'America/New_York', tz: 'ET', page: 'ny/',
+      code: 'ny', abbr: 'NY', name: 'New York', affil: "The New York Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET', page: 'ny/',
       data: 'data/ny.json', robot: 'data/robot-ny.json',
       sourceLine: 'NY open data updated', snapshot: 'NY open data snapshot',
       evidence: "Reported in New York State's open data prize status report",
@@ -58,7 +58,7 @@
       refs: 'New York publishes prize counts only, with no ticket prices or odds.'
     },
     vt: {
-      code: 'vt', abbr: 'VT', name: 'Vermont', zone: 'America/New_York', tz: 'ET', page: 'vt/',
+      code: 'vt', abbr: 'VT', name: 'Vermont', affil: "The Vermont Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET', page: 'vt/',
       data: 'data/vt.json', robot: 'data/robot-vt.json',
       sourceLine: 'VT prize page read', snapshot: 'VT prize page snapshot',
       evidence: "Listed on the Vermont Lottery's public outstanding-prizes page",
@@ -95,6 +95,10 @@
     document.querySelectorAll('[data-st="abbr"]').forEach(el => { el.textContent = s.abbr; });
     document.querySelectorAll('[data-st="upper"]').forEach(el => { el.textContent = s.name.toUpperCase(); });
     document.querySelectorAll('[data-st="games"]').forEach(el => { if (s.games) el.setAttribute('href', s.games); else el.hidden = true; });
+    // Every state says on its own tab that its lottery isn't affiliated with us. North Carolina's
+    // notice already opens with that line, so it isn't said twice there.
+    const affil = document.getElementById('st-affil');
+    if (affil) { affil.textContent = s.affil || ''; affil.hidden = !s.affil || !!s.notice; }
     const note = document.getElementById('hot-note'); if (note && s.hotNote) note.textContent = s.hotNote;
     if (s.help) {
       const help = document.getElementById('st-help');

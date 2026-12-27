@@ -202,3 +202,8 @@ html[data-state="wa"] .wa-art-note p { margin:0; }
 html[data-state="wa"] .wa-art-note p + p { margin-top:.5rem; }
 html[data-state="wa"] .wa-art-note a { color:#f7d567; overflow-wrap:anywhere; }
 @media (max-width:560px) { html[data-state="wa"] .wa-art-top { font-size:.9rem; padding:.6rem .8rem; } }
+
+/* Each state's own not-affiliated line, near the top of its tab. */
+.st-affil { position:relative; z-index:2; max-width:min(100%,640px); margin:-10px auto 16px; padding:8px 14px; border:1px solid var(--st-accent,#e6c879); border-radius:14px; background:#0a0f0dcc; color:var(--ink); font-size:.86rem; line-height:1.4; text-align:center; }
+.st-affil[hidden] { display:none; }
+@media (max-width:560px) { .st-affil { margin:-6px 4px 14px; font-size:.8rem; } }
