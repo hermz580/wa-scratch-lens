@@ -80,7 +80,9 @@ class FrontendTests(unittest.TestCase):
         # a visible not-affiliated line and NC's own helpline
         self.assertIn('data-state-pick="nc"', html)
         self.assertIn("data: 'data/nc.json', robot: 'data/robot-nc.json'", state)
-        self.assertIn("not affiliated with or endorsed by the North Carolina Education Lottery", state)
+        self.assertIn("The North Carolina Education Lottery is in no way affiliated with Scratchtastic", state)
+        self.assertIn("does not endorse this site", state)
+        self.assertIn("Not affiliated with or endorsed by the North Carolina Education Lottery", state)
         self.assertIn("1-877-718-5543", state)
         self.assertIn('id="st-notice"', html)
         nc = json.loads((DOCS / "data" / "nc.json").read_text(encoding="utf-8"))
