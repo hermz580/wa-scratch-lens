@@ -39,7 +39,7 @@
       data: 'data/nc.json', robot: 'data/robot-nc.json',
       // The NC Education Lottery asked for two things: no use of its trademarks (game names,
       // logos, ticket art), and a clear line that Scratchtastic isn't affiliated with it.
-      notice: 'The North Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp. Games are listed by game number and price only.',
+      notice: 'The North Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp, and does not endorse this site. Games are listed by game number and price only.',
       sourceLine: 'NC claims counted through', snapshot: 'NC prizes-remaining snapshot',
       evidence: "Reported directly in North Carolina's public prizes-remaining report",
       officialLink: 'Official game page on nclottery.com',
