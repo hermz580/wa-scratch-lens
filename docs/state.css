@@ -198,3 +198,7 @@ html[data-state="wa"] .wa-art-note { display:block; margin:.35rem 0 .9rem; paddi
 html[data-state="wa"] .wa-art-note b { color:#f7d567; }
 html[data-state="wa"] .wa-art-top { position:relative; z-index:1; max-width:520px; margin:12px auto 4px; text-align:left; }
 html[data-state="wa"] .wa-art-bottom { margin:12px 0 0; font-size:.88rem; }
+html[data-state="wa"] .wa-art-note p { margin:0; }
+html[data-state="wa"] .wa-art-note p + p { margin-top:.5rem; }
+html[data-state="wa"] .wa-art-note a { color:#f7d567; overflow-wrap:anywhere; }
+@media (max-width:560px) { html[data-state="wa"] .wa-art-top { font-size:.9rem; padding:.6rem .8rem; } }
