@@ -191,3 +191,8 @@ html[data-state="wa"] .pick .st-thumb, html[data-state="wa"] .pick .thumb.st-thu
    without one, and Safari drew the halo soft on iPhone. Colours still adapt. */
 html[data-state="wa"] .row, html[data-state="wa"] .row *, html[data-state="wa"] .pick, html[data-state="wa"] .pick *, html[data-state="wa"] .detail-head, html[data-state="wa"] .detail-head * { text-shadow:none !important; filter:none !important; }
 html[data-state="wa"] .row-main b, html[data-state="wa"] .pick-main h3 { overflow-wrap:anywhere; hyphens:auto; }
+
+/* Washington only: why the cards are our own drawings, not the lottery's tickets. Hidden on every other state. */
+.wa-art-note { display:none; }
+html[data-state="wa"] .wa-art-note { display:block; margin:.35rem 0 .9rem; padding:.7rem .9rem; border:1px solid var(--line, #2d4a40); border-radius:12px; background:#0b1f1a99; color:var(--ink); font-size:.95rem; line-height:1.45; }
+html[data-state="wa"] .wa-art-note b { color:#f7d567; }
