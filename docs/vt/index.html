@@ -53,10 +53,12 @@
   <h1 class="title-gold"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver"><span data-text="by Harpstar">by Harpstar</span></p>
   <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
-  <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
-  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
   <section class="best" id="best-odds" aria-label="Best odds right now"></section>
-  <section class="dont" id="dont-get" aria-label="Don't get these"></section>
+  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
+  <div class="dont-box">
+    <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
+    <section class="dont" id="dont-get" aria-label="Don't get these"></section>
+  </div>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <figure class="wealth-scene">
     <img src="../assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
@@ -84,7 +86,7 @@
   </section>
 
   <section class="card" id="all-games">
-    <div class="head"><div><p class="eyebrow">EVERY GAME ON THE STATE'S LIST</p><h2 id="games-title">Vermont games</h2></div></div>
+    <span id="games-title">Vermont games</span>
     <div class="ny-controls">
       <label class="ny-sort"><span>Sort</span>
         <select id="sort">
@@ -108,7 +110,7 @@
     <button type="button" id="more" class="ny-more" hidden>Show more games</button>
   </section>
 
-  <section class="card">
+  <section class="card" id="reading">
     <p class="eyebrow">READING THE NUMBERS</p>
     <ul class="ny-notes">
       <li><b>Top prize</b> is the biggest prize Vermont lists for that game. The state lists only its top few prize levels, usually $500 and up, so smaller prizes don't appear here.</li>

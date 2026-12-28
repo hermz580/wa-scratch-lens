@@ -84,17 +84,17 @@ function outOfTen(sim) { const c = ScratchBest.crowd(sim); return shownOutcomes(
 function outcomeBlock(sim, each = '') {
   const list = shownOutcomes(sim), ten = outOfTen(sim);
   const people = list.flatMap((o, i) => Array(ten[i]).fill(o)).map((o, k) => `<span class="person ${o.cls}" style="--i:${k}" title="${o.label}">${o.icon}</span>`).join('');
-  const lines = list.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
+  const lines = list.map((o, i) => `<li><i class="${o.cls}"></i><span>${o.label}</span><b>${o.key === 'ahead' ? ScratchBest.percent(sim.ahead) : pct(sim[o.key])}</b><small>${ten[i]} of 10</small></li>`).join('');
   const big = sim.big == null ? 'not calculated at this size' : sim.big > 0 ? `about 1 in ${whole(Math.max(1, 1 / sim.big))} tries` : 'impossible with these prizes';
   return `
     <div class="outcomes">
       <p class="outcome-head">If 10 people each spend <b>${money(sim.spent)}</b> ${each ? `(${each})` : 'this way'}:</p>
       <div class="people" aria-hidden="true">${people}</div>
       <ul class="outcome-list">${lines}</ul>
-      ${sim.unknown > 0 ? `<p class="fineprint">A non-cash prize has no published cash value, so “come out ahead” is somewhere between <b>${pct(sim.ahead)}</b> and <b>${pct(sim.aheadHigh)}</b>. It is not counted as $0.</p>` : ''}
+      ${sim.unknown > 0 && pct(sim.ahead) !== pct(sim.aheadHigh) ? `<p class="fineprint">A non-cash prize has no published cash value, so “come out ahead” is somewhere between <b>${pct(sim.ahead)}</b> and <b>${pct(sim.aheadHigh)}</b>. It is not counted as $0.</p>` : ''}
       <p class="fineprint">Big wins (5× your money or more): ${big}. Typical cash back: ${money(sim.median)}. Average cost of playing: <b class="neg">${sim.meanIsFloor ? 'at most ' : ''}${money(sim.spent - sim.mean)}</b>.</p>
       <p class="fineprint">That's an average, not a promise for any 10 people, and winners are rounded down.</p>
-      <p class="fineprint">${evidenceChip('modeled')} Exact math, not a simulation: every prize tier is included, even one-in-a-million prizes. It assumes each ticket is an independent draw at the modeled odds; the real unsold pool is unknown. Annuities use nominal totals before tax.</p>
+      ${each ? '' : `<p class="fineprint">${evidenceChip('modeled')} Exact math, not a simulation: every prize tier is included, even one-in-a-million prizes. It assumes each ticket is an independent draw at the modeled odds; the real unsold pool is unknown. Annuities use nominal totals before tax.</p>`}
     </div>`;
 }
 
@@ -166,6 +166,8 @@ function scoreBadge(g) { return `<span class="score v-${g.verdict}" title="Value
 const TILE_DIR = 'tiles/wa/';
 // Washington cards: the drawn art with its words laid on top as live text (tiles/card.js), so Chromo Shift can recolour them.
 function stCard(g) { return ST.code === 'wa' && window.ScratchCard ? window.ScratchCard.card(g, TILE_DIR) : ''; }
+// The picture this state's tab already shows for a game, or nothing.
+function ownArt(g) { return stCard(g) || (g.img ? `<img src="${safe(g.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''); }
 function artOf(g) { return ST.code === 'wa' ? TILE_DIR + String(g.id).replace(/[^0-9A-Za-z-]/g, '') + '.svg?v=3' : g.img; }
 function plate(g, cls = '') { return `<span class="num-plate ${cls}" aria-hidden="true"><b>#${safe(g.id)}</b><small>${money(g.cost)}</small></span>`; }
 function thumb(g, live = true) { if (live && stCard(g)) return `<span class="thumb st-thumb">${stCard(g)}</span>`; return artOf(g) ? `<img class="thumb" src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'thumb'); }
@@ -327,12 +329,15 @@ function renderList() {
   const total = list.length, more = Math.max(0, total - listLimit);
   $('#game-count').textContent = more ? `${Math.min(listLimit, total)} of ${total}` : `${total} shown`;
   $('#game-list').innerHTML = list.slice(0, listLimit).map((g, i) => `
-    <button class="row" data-id="${g.id}">
-      <span class="rank">${i + 1}</span>${thumb(g)}
+    <button class="row${ST.numbersOnly ? ' plain' : ''}" data-id="${g.id}">
+      ${ST.numbersOnly ? '' : thumb(g)}
       <span class="row-main"><b>${gameTitle(g, g.is_new ? ' <em class="tag-new">NEW</em>' : '')}</b>
-        <small>${money(g.cost)} · beats price ${oneIn(launchFacts(g).profit)} · ${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}/$1 modeled · top ${safe(g.top_label)} ${g.top_rem}/${g.top_total} unclaimed</small>
-        <span class="bar"><i style="width:${Math.round((1 - g.sold_pct) * 100)}%"></i></span></span>
-      ${scoreBadge(g)}
+        <span class="row-facts">$${g.cost} · <span>top prize ${safe(g.top_label)}</span></span></span>
+      <span class="rank" aria-label="Rank ${i + 1}">${i + 1}</span>
+      <span class="row-strip">
+        <span class="row-pair"><span><b>${ScratchBest.percent(g.p_profit)}</b><small>beat price</small></span><span><b>${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}</b><small>per $1</small></span></span>
+        <span class="row-pair"><span><b>${whole(g.top_rem)} left</b><small>top prizes</small></span><span class="row-score v-${g.verdict}" title="Value Rating: ${VERDICT[g.verdict]}"><b>${g.score}</b><small>score</small></span></span>
+      </span>
     </button>`).join('') + (more ? `<button type="button" class="deal-more" id="deal-more"><span aria-hidden="true">🃏</span> Deal ${Math.min(LIST_STEP, more)} more <small>${more} left</small></button>` : '') || '<p class="muted">No games match.</p>';
 }
 
@@ -477,13 +482,32 @@ async function load(quiet = false) {
 const finder = ScratchFinder.mount($('#finder'), {ST, open: g => openDetail(g.id)});
 // ---------- best odds right now, and don't get these (best.js) ----------
 const best = ScratchBest.mount($('#best-odds'), $('#dont-get'), {
-  ST, open: g => openDetail(g.id), sim: g => simulate(g, 1),
+  ST, open: g => openDetail(g.id), sim: g => simulate(g, 1), art: ownArt,
   all: () => { $('#sort').value = 'chance'; priceFilter = 'all'; listLimit = LIST_START; renderList(); window.ScratchRooms?.goTo('all-games'); },
 });
+// ---------- every section opens and closes (extras.js) ----------
+// Closed to start, so the page opens short. The game list starts open: it is what most people come for.
+ScratchExtras.folds([
+  ['#best-odds', 'Best odds right now', '', true],
+  ['.explore-nav', 'Jump to a section', 'Games, odds, guide and your results'],
+  ['#status', 'How fresh are the numbers?', $('#source-line')],
+  ['#ticket-showcase', 'Browse the games', ST.numbersOnly ? 'A few game numbers at each price' : 'A few tickets at each price'],
+  ['#pick', 'What my budget gets', 'Set an amount and see what usually happens'],
+  ['#all-games', 'All games, ranked', $('#game-count'), true],
+  ['#primer', 'Three things to know first', 'Prizes, averages and scores'],
+  ['#odds-explorer', 'Your odds', 'Pick an amount and a game'],
+  ['#probability-lab', 'Probability Lab', 'Every prize level, worked out'],
+  ['#understand-your-odds', 'When and where can you really win?', 'Luck, stores and timing, explained'],
+  ['#new-tickets', 'New tickets', 'The latest games, and alerts for them'],
+  ['#feed', 'What changed', 'Prizes claimed and games added'],
+  ['#hotspots', 'Past reported winners', 'Stores that sold bigger prizes'],
+  ['#did-you-win', 'Did you win?', 'Tell us about it, or leave a tip'],
+  ['#tracker', 'My results', 'Log what you spend and win'],
+], ST);
 // ---------- share and keep, side alerts, why use this (extras.js) ----------
 ScratchExtras.keep($('#keep'), {ST});
 ScratchExtras.why($('#why'), {ST});
-const sideAlerts = ScratchExtras.alerts($('#side-alerts'), {ST, open: g => openDetail(g.id), art: g => stCard(g) || (g.img ? `<img src="${safe(g.img)}" alt="">` : '')});
+const sideAlerts = ScratchExtras.alerts($('#side-alerts'), {ST, open: g => openDetail(g.id), art: ownArt});
 
 // ---------- events ----------
 $('#budget').value = store.get('budget', 20) || 20;

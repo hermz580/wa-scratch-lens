@@ -45,3 +45,11 @@ test('Free Slots is a normal button on the Games tab, once, and nothing pins it'
   assert.match(html, /id="slots-spot" data-room="play"/);
   for (const f of ['styles.css', 'refresh.css', 'rooms.css']) assert.doesNotMatch(read(f), /slots-fab/);
 });
+test('every section on the main page opens and closes, and no fold reuses an id', () => {
+  const html = read('index.html'), app = read('app.js'), list = app.slice(app.indexOf('ScratchExtras.folds(['), app.indexOf('], ST);'));
+  const ids = [...html.slice(html.indexOf('<main')).matchAll(/<section[^>]* id="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(ids.length > 10);
+  for (const id of ids) if (!['about-model', 'slots-spot'].includes(id)) assert.ok(list.includes(`'#${id}'`), id);   // one is already a fold, one is a button
+  for (const id of ids) assert.ok(!html.includes(`id="fold-${id}"`), id);
+  assert.deepEqual([...list.matchAll(/\['([^']+)'.*true\]/g)].map(m => m[1]), ['#best-odds', '#all-games']);
+});

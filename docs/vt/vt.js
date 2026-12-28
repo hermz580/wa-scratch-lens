@@ -127,6 +127,14 @@
   }
   const finder = window.ScratchFinder.mount($('#finder'), {ST, open: openGame});
   const best = window.ScratchBest.mount($('#best-odds'), $('#dont-get'), {ST, open: openGame});
+  // Every section opens and closes. The game list starts open: it is what most people come for.
+  window.ScratchExtras.folds([
+    ['#best-odds', 'Best odds right now', '', true],
+    ['#status', 'How fresh are the numbers?', $('#source-line')],
+    ['.ny-explain', 'What this tab shows', 'Top prizes left, and what Vermont leaves out'],
+    ['#all-games', 'All Vermont games', $('#games-title'), true],
+    ['#reading', 'Reading the numbers', 'What each word means'],
+  ], ST);
   window.ScratchExtras.keep($('#keep'), {ST});
   const sideAlerts = window.ScratchExtras.alerts($('#side-alerts'), {ST, open: openGame});
 

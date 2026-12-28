@@ -30,8 +30,7 @@
     const mine = device(navigator.userAgent, navigator.maxTouchPoints || 0);
     const kept = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const order = [mine, ...Object.keys(STEPS).filter(k => k !== mine)];
-    box.innerHTML = `<p class="keep-title">Keep it handy</p>
-      <div class="keep-row"><button type="button" class="keep-share">Share it</button>${kept ? '' : `<button type="button" class="keep-add" aria-expanded="false" aria-controls="keep-steps">${mine === 'computer' ? 'Add to my computer' : 'Add to Home Screen'}</button>`}</div>
+    box.innerHTML = `<div class="keep-row"><button type="button" class="keep-share">Share it</button>${kept ? '' : `<button type="button" class="keep-add" aria-expanded="false" aria-controls="keep-steps">${mine === 'computer' ? 'Add to my computer' : 'Add to Home Screen'}</button>`}</div>
       <p class="keep-say" role="status"></p>
       <div class="keep-steps" id="keep-steps" hidden>${order.map((k, i) => `<details${i ? '' : ' open'}><summary>${STEPS[k][0]}</summary><ol>${STEPS[k][1].map(s => `<li>${s}</li>`).join('')}</ol></details>`).join('')}</div>`;
     const say = t => { box.querySelector('.keep-say').textContent = t; };
@@ -52,6 +51,52 @@
       }
       steps.hidden = !steps.hidden; add.setAttribute('aria-expanded', String(!steps.hidden));
     });
+  }
+
+  // ---------- sections that open and close ----------
+  /** Turn each section's title into a button that opens and closes it. list: [selector, title, one line, open?].
+      Nothing is removed: without this script every section simply shows. A link to anything inside opens it first,
+      and what a visitor opened stays open for the visit. */
+  function folds(list, ST) {
+    const KEY = 'scratch-folds-' + ST.code;
+    let kept = {};
+    try { kept = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* private mode */ }
+    const all = new Map();
+    for (const [sel, title, hint, open] of list) {
+      const el = document.querySelector(sel);
+      if (!el || all.has(el)) continue;
+      const id = el.id || 'fold-' + sel.replace(/[^a-z-]/gi, ''), body = document.createElement('div'), head = document.createElement('h2');
+      body.className = 'fold-body'; body.id = 'fold-' + id;
+      const old = el.querySelector('h2');
+      if (old && el.contains(old) && !old.closest('a')) old.classList.add('fold-old');
+      body.append(...el.childNodes);
+      head.className = 'fold-head';
+      head.innerHTML = `<button type="button" aria-controls="${body.id}"><span><b>${safe(title)}</b>${hint ? `<small>${hint instanceof Element ? '' : safe(hint)}</small>` : ''}</span></button>`;
+      if (hint instanceof Element) head.querySelector('small').append(hint);
+      el.classList.add('fold'); el.append(head, body);
+      const button = head.firstElementChild;
+      const set = (on, keep) => {
+        button.setAttribute('aria-expanded', String(on)); body.hidden = !on; el.classList.toggle('shut', !on);
+        if (keep) { kept[id] = on; try { sessionStorage.setItem(KEY, JSON.stringify(kept)); } catch { /* private mode */ } }
+      };
+      set(kept[id] ?? !!open); button.addEventListener('click', () => set(body.hidden, true));
+      all.set(el, set);
+    }
+    /** Open every closed section and fold around a target, so a jump never lands on a shut title. */
+    const reveal = target => {
+      for (let el = target; el && el !== document.body; el = el.parentElement) {
+        if (all.has(el)) all.get(el)(true, true);
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+      const first = target?.querySelector?.(':scope > details'); if (first && !all.has(target)) first.open = true;
+    };
+    if (typeof window !== 'undefined') window.ScratchFolds = {reveal};
+    const jump = hash => { const id = decodeURIComponent(String(hash || '').slice(1)), t = id && document.getElementById(id); if (t) reveal(t); };
+    // Capture, so the section is open before anything measures where to scroll.
+    document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a) jump(a.getAttribute('href')); }, true);
+    addEventListener('hashchange', () => jump(location.hash));
+    jump(location.hash);
+    return {reveal};
   }
 
   // ---------- side alerts ----------
@@ -93,9 +138,17 @@
     box.addEventListener('pointerleave', () => { held = false; });
     box.addEventListener('focusin', e => { held = e.target.matches(':focus-visible'); });
     box.addEventListener('focusout', () => { held = false; });
-    // In the margin it stays only beside the top part of the page, where nothing reaches that far left.
-    const hero = document.querySelector('.hero');
-    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => box.classList.toggle('past', !e.isIntersecting), {rootMargin: '0px 0px -60% 0px'}).observe(hero);
+    // In the margin it steps aside whenever something wide enough to reach it scrolls past.
+    const wide = [...document.querySelectorAll('.wealth-scene, .explore-nav, .status, .rooms, main, footer')];
+    let queued = false;
+    const clear = () => {
+      queued = false;
+      if (box.hidden || getComputedStyle(box).position !== 'fixed') { box.classList.remove('past'); return; }
+      const m = box.getBoundingClientRect();
+      box.classList.toggle('past', wide.some(el => { const r = el.getBoundingClientRect(); return r.width && r.left < m.right + 8 && r.top < m.bottom + 8 && r.bottom > m.top - 8; }));
+    };
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(clear); } };
+    addEventListener('scroll', soon, {passive: true}); addEventListener('resize', soon);
     return {update(gone) {
       if (closed() || !gone.length) { stop(); box.hidden = true; return; }
       const same = list.length === gone.length && list.every(g => gone.some(x => x.id === g.id));
@@ -103,8 +156,8 @@
       else { list = shuffle(gone); at = 0; }
       box.innerHTML = `<div class="al-head"><b>Top prizes gone</b><button type="button" class="al-x" aria-label="Close these alerts">✕</button></div>
         <button type="button" class="al-game"></button>
-        <div class="al-foot"><span class="al-at"></span><button type="button" class="al-next">Next</button></div>`;
-      box.hidden = false; draw(false); run();
+        <button type="button" class="al-next"><span class="al-at"></span>Next</button>`;
+      box.hidden = false; draw(false); run(); clear();
     }};
   }
 
@@ -121,14 +174,14 @@
   function why(box, {ST}) {
     const w = WHY[ST.code];
     if (!w) { box.hidden = true; return; }
-    box.innerHTML = `<h2>Why use Scratchtastic</h2>
-      <p class="best-lead">Washington's Lottery publishes the counts. We do the math on them.</p>
+    box.innerHTML = `<details><summary><h2>Why use Scratchtastic</h2></summary>
+      <p class="best-say">Washington's Lottery publishes the counts. We do the math on them.</p>
       <div class="why-rows">
         <div class="why-head" aria-hidden="true"><span></span><span>The lottery's scratch pages show</span><span>Scratchtastic adds</span></div>
         ${w.rows.map(([k, a, b]) => `<div class="why-row"><h3>${k}</h3><p><small>The lottery's pages</small>${a}</p><p class="ours"><small>Scratchtastic</small>${b}</p></div>`).join('')}
       </div>
-      <p class="best-src">Only the lottery can check or pay a ticket. Every game here pays back less than it costs on average, and nothing on this page can pick a winner. We read the lottery's scratch and responsible gambling pages on ${w.checked}.</p>`;
+      <p class="best-src">Only the lottery can check or pay a ticket. Every game here pays back less than it costs on average, and nothing on this page can pick a winner. We read the lottery's scratch and responsible gambling pages on ${w.checked}.</p></details>`;
   }
 
-  return {keep, alerts, why, shuffle, alertBody, link, device, WHY, STEPS};
+  return {folds, keep, alerts, why, shuffle, alertBody, link, device, WHY, STEPS};
 });

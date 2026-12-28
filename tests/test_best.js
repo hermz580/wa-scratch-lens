@@ -77,6 +77,7 @@ test('days and rounding', () => {
   assert.equal(B.day('12/27/2026 12:25:05 AM'), 'Dec 27');
   assert.equal(B.in100(0.2392), 'About 23 in 100');
   assert.equal(B.in100(0.004), 'Fewer than 1 in 100');
+  assert.equal(B.percent(0.2392), '23%');
 });
 
 test('every page has the pieces and loads them', () => {

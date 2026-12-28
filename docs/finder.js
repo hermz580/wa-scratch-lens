@@ -106,8 +106,7 @@
       <div class="fnd-box"><input id="finder-q" type="search" ${only ? 'inputmode="numeric"' : ''} enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="${only ? 'Type your game number' : 'Game number or name'}" aria-describedby="finder-say"><button type="button" class="fnd-clear" aria-label="Clear the search" hidden>✕</button></div>
       <div class="fnd-prices" role="group" aria-labelledby="finder-price" hidden><p id="finder-price">Or tap the ticket price</p><div></div></div>
       <p class="fnd-say" id="finder-say" role="status"></p>
-      <div class="fnd-results" id="finder-results"></div>
-      <a class="fnd-best" href="#best-odds">See the best odds right now</a>`;
+      <div class="fnd-results" id="finder-results"></div>`;
     const $ = s => box.querySelector(s);
     const input = $('#finder-q'), say = $('.fnd-say'), out = $('.fnd-results'), chips = $('.fnd-prices'), clear = $('.fnd-clear'), where = $('.fnd-where');
 

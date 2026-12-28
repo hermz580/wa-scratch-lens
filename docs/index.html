@@ -64,12 +64,14 @@
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver" id="harpstar-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="by Harpstar">by Harpstar</span></p>
   <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
-  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
-  <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
-  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
   <section class="best" id="best-odds" aria-label="Best odds right now"></section>
-  <section class="dont" id="dont-get" aria-label="Don't get these"></section>
-  <section class="best why" id="why" aria-label="Why use Scratchtastic"></section>
+  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
+  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
+  <div class="dont-box">
+    <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
+    <section class="dont" id="dont-get" aria-label="Don't get these"></section>
+  </div>
+  <section class="why" id="why" aria-label="Why use Scratchtastic"></section>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <p class="hero-description">Explore the games. Understand the odds. Keep your spending in perspective.</p>
   <figure class="wealth-scene">
@@ -253,6 +255,7 @@
         <label class="check"><input type="checkbox" id="hide-gone" checked> Hide games reporting 0 unclaimed top prizes</label>
       </div>
     </div>
+    <p class="row-key">Beat price is our estimate of tickets that pay more than they cost. Per $1 is the average paid back. Score isn't a chance of winning.</p>
     <div id="game-list" class="game-list"></div>
   </section>
 
