@@ -108,6 +108,7 @@ def build_pages(root: Path = ROOT) -> list[Path]:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../refresh.css"><link rel="stylesheet" href="../probability.css"></head>
 <body><header class="top"><div class="brand"><img src="../icons/icon-32.png" width="32" height="32" alt=""><span class="brand-mini">Scratchtastic</span></div><a href="../">Main app ↗</a></header>
 <main><section class="card probability-lab"><p class="eyebrow">DATED SOURCE REPORTS</p><h1>Washington scratch games</h1>
+<p role="note">Washington's Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.</p>
 <p>These {len(games)} pages reflect the source snapshot labeled {escape(str(stamp))}. They are not live ticket inventory or buying recommendations. Confirm any game with <a href="https://walottery.com/Scratch/explorer.aspx">Washington Lottery</a>.</p>
 <p>Read <a href="../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul></section></main></body></html>''', encoding="utf-8")
     urls = [BASE, BASE + "learn-probability/", BASE + "games/"] + [BASE + "games/" + str(int(g["id"])) + "/" for g in games]
