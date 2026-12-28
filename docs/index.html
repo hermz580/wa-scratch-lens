@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="probability.css">
   <link rel="stylesheet" href="rooms.css">
   <link rel="stylesheet" href="state.css">
+  <link rel="stylesheet" href="finder.css">
   <script src="state.js"></script>
 </head>
 <body>
@@ -60,9 +61,10 @@
   <div class="burst" id="burst" aria-hidden="true"></div>
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver" id="harpstar-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="by Harpstar">by Harpstar</span></p>
+  <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
+  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <p class="hero-description">Explore the games. Understand the odds. Keep your spending in perspective.</p>
-  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
   <figure class="wealth-scene">
     <img src="assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
     <figcaption>All the sparkle. Know what the numbers mean.</figcaption>
@@ -371,6 +373,7 @@
 <script src="session.js"></script>
 <script src="feel.js"></script>
 <script src="tiles/card.js"></script>
+<script src="finder.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>

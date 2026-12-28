@@ -160,6 +160,8 @@ function winTruth(g) {
 }
 
 // ---------- rendering ----------
+// The game number, large, with the name. A state that shares no names (North Carolina) shows the number alone.
+function gameTitle(g, after = '') { return `<span class="game-no"><small>Game</small> #${safe(g.id)}</span>${ST.numbersOnly ? '' : safe(g.name)}${after}`; }
 function scoreBadge(g) { return `<span class="score v-${g.verdict}" title="Value Rating"><b>${g.score}</b><small>${VERDICT[g.verdict]}</small></span>`; }
 // Washington shows Scratchtastic's own original ticket art (tiles/wa/<id>.svg, drawn by tiles/build.mjs on every
 // data refresh) in place of the state's ticket pictures. A state that shares no ticket art (North Carolina) gets a
@@ -285,7 +287,7 @@ function renderPick() {
     <p class="eyebrow">Highest model score within your ${money(b)} limit</p>
     <button class="pick" data-id="${best.id}">
       ${thumb(best)}
-      <div class="pick-main"><h3>${safe(best.name)}</h3><p>${money(best.cost)} ticket · <b>${n}</b> in this example</p></div>
+      <div class="pick-main"><h3>${gameTitle(best)}</h3><p>${money(best.cost)} ticket · <b>${n}</b> in this example</p></div>
       ${scoreBadge(best)}
     </button>
     ${truthPanel(best)}
@@ -304,7 +306,7 @@ function renderNew() {
     <button class="new-card" data-id="${g.id}">
       ${!seen.has(g.id) && seen.size ? '<span class="dot-new">NEW TO YOU</span>' : ''}
       ${stCard(g) || (artOf(g) ? `<img src="${safe(artOf(g))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : plate(g, 'big'))}
-      <b>${safe(g.name)}</b>
+      <b>${gameTitle(g)}</b>
       <small>${money(g.cost)} · top ${safe(g.top_label)} · ${g.top_rem}/${g.top_total} unclaimed</small>
       <small>${g.first_seen ? `Added ${ago(new Date(g.first_seen))}` : `${pct(1 - g.sold_pct)} of prizes unclaimed`}</small>
       ${scoreBadge(g)}
@@ -330,7 +332,7 @@ function renderList() {
   $('#game-list').innerHTML = list.slice(0, listLimit).map((g, i) => `
     <button class="row" data-id="${g.id}">
       <span class="rank">${i + 1}</span>${thumb(g)}
-      <span class="row-main"><b>${safe(g.name)}${g.is_new ? ' <em class="tag-new">NEW</em>' : ''}</b>
+      <span class="row-main"><b>${gameTitle(g, g.is_new ? ' <em class="tag-new">NEW</em>' : '')}</b>
         <small>${money(g.cost)} · beats price ${oneIn(launchFacts(g).profit)} · ${g.rtp_is_floor ? '≥' : ''}${cents(g.rtp)}/$1 modeled · top ${safe(g.top_label)} ${g.top_rem}/${g.top_total} unclaimed</small>
         <span class="bar"><i style="width:${Math.round((1 - g.sold_pct) * 100)}%"></i></span></span>
       ${scoreBadge(g)}
@@ -344,7 +346,7 @@ function openDetail(id) {
   const drift = g.drift * 100;
   const categories = ScratchProbability.categories(g.tiers, g.cost);
   $('#detail-body').innerHTML = `
-    <div class="detail-head">${stCard(g) ? `<span class="st-head">${stCard(g)}</span>` : artOf(g) ? `<img src="${safe(artOf(g))}" alt="" onerror="this.style.visibility='hidden'">` : plate(g, 'head')}<div><h3>${safe(g.name)}</h3><p>${money(g.cost)} · Game #${g.id} · ${gameLink(g, 'Dated report')}</p></div></div>
+    <div class="detail-head">${stCard(g) ? `<span class="st-head">${stCard(g)}</span>` : artOf(g) ? `<img src="${safe(artOf(g))}" alt="" onerror="this.style.visibility='hidden'">` : plate(g, 'head')}<div><h3>${gameTitle(g)}</h3><p>${money(g.cost)} · ${gameLink(g, 'Dated report')}</p></div></div>
     <p class="eyebrow">Four questions, four different answers</p>
     ${truthPanel(g)}
     <details class="score-detail"><summary>Value Rating ${scoreBadge(g)} <small>a comparison formula, not a chance of winning</small></summary>
@@ -452,13 +454,19 @@ async function load(quiet = false) {
     if (changed) {
       if (data && quiet) showBanner('✨ Fresh lottery data just loaded.');
       data = next; simCache.clear();
-      renderStatus(); renderTicketGallery(); renderPick(); renderFeed(); renderList(); renderTracker(); renderWinBox(); checkNewForUser();
+      renderStatus(); renderTicketGallery(); renderPick(); renderFeed(); renderList(); renderTracker(); renderWinBox(); finder.update(data.games); checkNewForUser();
     } else renderStatus();
   } catch (e) {
     if (!data) $('#pick-body').innerHTML = `<p class="muted">Couldn't load game data (${safe(e.message)}). Check your connection and tap ↻.</p>`;
     else showBanner('Offline — showing the last data you loaded.');
   } finally { document.body.classList.remove('loading'); }
 }
+
+// ---------- find your game (finder.js) ----------
+const finder = ScratchFinder.mount($('#finder'), {
+  ST, open: g => openDetail(g.id),
+  note: g => g.top_rem === 0 && $('#hide-gone').checked ? 'The ranked list below hides it for that reason.' : '',
+});
 
 // ---------- events ----------
 $('#budget').value = store.get('budget', 20) || 20;
@@ -587,7 +595,7 @@ document.querySelectorAll('[data-lab-mode]').forEach(button => button.addEventLi
 renderProbabilityLab();
 $('#price-chips').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { priceFilter = b.dataset.p; listLimit = LIST_START; renderList(); } });
 $('#sort').addEventListener('change', () => { listLimit = LIST_START; renderList(); });
-$('#hide-gone').addEventListener('change', () => { listLimit = LIST_START; renderList(); });
+$('#hide-gone').addEventListener('change', () => { listLimit = LIST_START; renderList(); if (data) finder.update(data.games); });
 $('#game-list').addEventListener('click', e => {
   if (!e.target.closest('#deal-more')) return;
   const first = listLimit; listLimit += LIST_STEP; renderList();

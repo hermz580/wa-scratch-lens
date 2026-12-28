@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../flair.css">
   <link rel="stylesheet" href="../playful.css">
   <link rel="stylesheet" href="../state.css">
+  <link rel="stylesheet" href="../finder.css">
   <link rel="stylesheet" href="../ny/ny.css">
   <link rel="stylesheet" href="vt.css">
   <script>window.SCRATCH_FORCE = 'vt'; window.SCRATCH_BASE = '../';</script>
@@ -48,6 +49,7 @@
   <p class="hero-eyebrow">VERMONT SCRATCH • TOP PRIZES LEFT, FROM THE STATE’S OWN PAGE</p>
   <h1 class="title-gold"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver"><span data-text="by Harpstar">by Harpstar</span></p>
+  <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <figure class="wealth-scene">
     <img src="../assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
@@ -77,7 +79,6 @@
   <section class="card" id="all-games">
     <div class="head"><div><p class="eyebrow">EVERY GAME ON THE STATE'S LIST</p><h2 id="games-title">Vermont games</h2></div></div>
     <div class="ny-controls">
-      <label class="ny-search"><span class="sr">Find a game</span><input id="q" type="search" placeholder="Find a game by name or number" autocomplete="off"></label>
       <label class="ny-sort"><span>Sort</span>
         <select id="sort">
           <option value="top">Biggest top prize still out</option>
@@ -112,11 +113,14 @@
   </section>
 </main>
 
+<dialog id="detail" aria-label="Game details"><div id="detail-body"></div><button class="close" id="detail-close" type="button" aria-label="Close">✕</button></dialog>
+
 <footer>
   <p><b>Scratch tickets lose money on average — you get back less than you spend.</b> Prizes left can't tell you which ticket wins. Only spend money you're okay losing.</p>
   <p id="st-help">Need help? Call 1-800-GAMBLER · <a href="https://vtgamblinghelp.org/get-help-now/">Vermont Gambling Help</a></p>
   <p class="muted small" id="st-credit">Not affiliated with the Vermont Lottery. Data: the Vermont Lottery's public <a href="https://vtlottery.com/games/instant-tickets/outstanding-prizes">outstanding prizes page</a>. Must be 18+.</p>
 </footer>
+<script src="../finder.js"></script>
 <script src="vt.js"></script>
 <script>window.ScratchState && window.ScratchState.fill();</script>
 </body>

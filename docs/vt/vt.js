@@ -9,7 +9,7 @@
   const BASE = window.SCRATCH_BASE || '';
   const DATA_URL = BASE + ST.data, ROBOT_URL = BASE + ST.robot;
   const PAGE = 24;
-  let data = null, robot = null, sortBy = 'top', filter = 'all', query = '', price = '', limit = PAGE, nextAt = null;
+  let data = null, robot = null, sortBy = 'top', filter = 'all', price = '', limit = PAGE, nextAt = null;
 
   const whole = x => new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(x);
   const money = x => '$' + whole(x);
@@ -28,7 +28,7 @@
       if (!r.ok) throw new Error(r.status);
       data = await r.json();
       fillPrices();
-      render();
+      render(); finder.update(data.games);
     } catch {
       $('#source-line').textContent = "Vermont's prize data couldn't be loaded right now. Try refresh in a minute.";
     } finally { document.body.classList.remove('loading'); }
@@ -78,12 +78,12 @@
   function card(g, i) {
     const s = g.sold_pct == null ? null : Math.max(0, Math.min(1, g.sold_pct));
     const rows = g.tiers.map(t => `<tr${t.rem === 0 ? ' class="out"' : ''}><td>${safe(t.label)}</td><td>${whole(t.rem)}</td></tr>`).join('');
-    const facts = [`<span>${money(g.cost)} ticket</span>`];
+    const facts = [];
     if (s != null) facts.push(`<span>${pct(s)} sold, per the state</span>`);
     if (g.big_rem) facts.push(`<span>${whole(g.big_rem)} prizes of $1,000+ unclaimed</span>`);
     return `<details class="ny-game" style="--i:${i % PAGE}">
       <summary>
-        <span class="ny-name"><b>${safe(g.name)}</b><small>${money(g.cost)} · Game #${safe(g.id)}</small></span>
+        <span class="ny-name"><b><span class="game-no"><small>Game</small> #${safe(g.id)}</span>${safe(g.name)}</b><small>${money(g.cost)} ticket</small></span>
         ${s === 0 ? '<span class="ny-flag">New: 0% sold so far</span>' : ''}
         ${topLine(g)}
         ${s == null ? '' : `<span class="ny-bar" role="img" aria-label="${pct(s)} of tickets sold"><i style="width:${(s * 100).toFixed(1)}%"></i></span>`}
@@ -96,8 +96,7 @@
 
   function render() {
     renderStatus();
-    const q = query.trim().toLowerCase();
-    let list = data.games.filter(g => !q || g.name.toLowerCase().includes(q) || g.id.includes(q));
+    let list = data.games;
     if (price) list = list.filter(g => g.cost === +price);
     if (filter === 'top') list = list.filter(g => g.top_rem > 0);
     if (filter === 'gone') list = list.filter(g => g.top_rem === 0);
@@ -121,7 +120,13 @@
     $('#ring-fg').style.strokeDashoffset = String(97.4 * (1 - Math.max(0, Math.min(1, left / (6 * 3600 * 1000)))));
   }
 
-  $('#q').addEventListener('input', e => { query = e.target.value; limit = PAGE; if (data) render(); });
+  // The search at the top opens a game's card on its own, whatever the list below is filtered to.
+  const finder = window.ScratchFinder.mount($('#finder'), {ST, open: g => {
+    $('#detail-body').innerHTML = card(g, 0).replace('<details class="ny-game"', '<details open class="ny-game"');
+    $('#detail').showModal();
+  }});
+  $('#detail-close').addEventListener('click', () => $('#detail').close());
+  $('#detail').addEventListener('click', e => { if (e.target.id === 'detail') $('#detail').close(); });
   $('#sort').addEventListener('change', e => { sortBy = e.target.value; limit = PAGE; if (data) render(); });
   $('#price').addEventListener('change', e => { price = e.target.value; limit = PAGE; if (data) render(); });
   document.querySelectorAll('.ny-chip').forEach(b => b.addEventListener('click', () => {

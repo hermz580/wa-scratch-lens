@@ -3,9 +3,13 @@
    A state with its own page (New York's prizes-left view at ny/, Vermont's top-prizes view at vt/) is opened there;
    that page sets window.SCRATCH_FORCE and window.SCRATCH_BASE before loading this file. */
 (function () {
+  // numberHelp: where that state prints the game number, for "Where's my number?" (finder.js). sure is true only
+  // where the lottery's own pages say so (checked Dec 27, 2026): SC game rules 2.5, NM second-chance ticket entry
+  // page and printing contract, NC retailer guide, VT agent FAQs. Washington and New York don't say.
   const STATES = {
     wa: {
       code: 'wa', abbr: 'WA', name: 'Washington', affil: "Washington's Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/Los_Angeles', tz: 'PT',
+      numberHelp: {digits: 4, sure: false, text: "We couldn't confirm the exact spot for Washington. In the other states we checked it's on the back, usually at the start of the long number by the barcode, so look there first. It has 4 digits. You can also search by the name on the ticket."},
       data: 'data/latest.json', robot: 'data/robot.json', hot: 'data/hotspots.json', games: 'games/',
       hotNote: "Stores that sold $600+ winners, from WA Lottery's winners map.",
       sourceLine: 'WA Lottery published', snapshot: 'Published WA Lottery snapshot',
@@ -14,6 +18,7 @@
     },
     sc: {
       code: 'sc', abbr: 'SC', name: 'South Carolina', affil: "The South Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET',
+      numberHelp: {digits: 4, sure: true, text: "On the back of the ticket, in black. The game number is the first 4 digits of the long number."},
       data: 'data/sc.json', robot: 'data/robot-sc.json', hot: 'data/hotspots-sc.json', games: 'games/sc/',
       hotNote: 'Stores where $500+ scratch prizes were claimed in the last three months, from South Carolina’s claimed-winners report. Map links search by address.',
       sourceLine: 'SC prize report updated', snapshot: 'Published SC prize report snapshot',
@@ -25,6 +30,7 @@
     },
     nm: {
       code: 'nm', abbr: 'NM', name: 'New Mexico', affil: "The New Mexico Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/Denver', tz: 'MT',
+      numberHelp: {digits: 3, sure: true, text: "On the back of the ticket, above the barcode. The game number is the first 3 digits of the 12-digit number."},
       data: 'data/nm.json', robot: 'data/robot-nm.json', hot: 'data/hotspots-nm.json', games: 'games/nm/',
       hotNote: 'Stores that sold $5,000+ scratch winners, from New Mexico’s winners page. Winners’ names are left out. Map links search by address.',
       sourceLine: 'NM prize page read', snapshot: 'NM prize page snapshot',
@@ -36,6 +42,9 @@
     },
     nc: {
       code: 'nc', abbr: 'NC', name: 'North Carolina', affil: "The North Carolina Education Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET',
+      // Games are searched and labelled by number only here (see notice below).
+      numbersOnly: true,
+      numberHelp: {digits: 3, sure: true, text: "On the back of the ticket. It has 3 digits, so game #24 here may be printed as 024. You can type it either way."},
       data: 'data/nc.json', robot: 'data/robot-nc.json',
       // The NC Education Lottery asked for two things: no use of its trademarks (game names,
       // logos, ticket art), and a clear line that Scratchtastic isn't affiliated with it.
@@ -50,6 +59,7 @@
     },
     ny: {
       code: 'ny', abbr: 'NY', name: 'New York', affil: "The New York Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET', page: 'ny/',
+      numberHelp: {digits: 4, sure: false, text: "We couldn't confirm the exact spot for New York. In the other states we checked it's on the back, usually at the start of the long number by the barcode, so look there first. It has 4 digits. You can also search by the name on the ticket."},
       data: 'data/ny.json', robot: 'data/robot-ny.json',
       sourceLine: 'NY open data updated', snapshot: 'NY open data snapshot',
       evidence: "Reported in New York State's open data prize status report",
@@ -59,6 +69,7 @@
     },
     vt: {
       code: 'vt', abbr: 'VT', name: 'Vermont', affil: "The Vermont Lottery is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp.", zone: 'America/New_York', tz: 'ET', page: 'vt/',
+      numberHelp: {digits: 4, sure: true, text: "On the back of the ticket by the barcode, or in the white box at the bottom left corner. The game number comes first, before the pack and ticket numbers."},
       data: 'data/vt.json', robot: 'data/robot-vt.json',
       sourceLine: 'VT prize page read', snapshot: 'VT prize page snapshot',
       evidence: "Listed on the Vermont Lottery's public outstanding-prizes page",
