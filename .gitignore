@@ -22,3 +22,5 @@ Thumbs.db
 
 # App icons are source assets
 !docs/icons/*.png
+.dev.vars
+.wrangler/

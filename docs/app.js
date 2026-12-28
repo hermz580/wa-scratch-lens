@@ -506,6 +506,7 @@ ScratchExtras.folds([
 ], ST);
 // ---------- share and keep, side alerts, why use this (extras.js) ----------
 ScratchExtras.keep($('#keep'), {ST});
+ScratchAlerts.mount($('#keep'), {ST});
 ScratchExtras.why($('#why'), {ST});
 const sideAlerts = ScratchExtras.alerts($('#side-alerts'), {ST, open: g => openDetail(g.id), art: ownArt});
 

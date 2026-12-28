@@ -1,0 +1,19 @@
+# Not deployed. Nothing in this repository's workflows reads this file. Steps: README.md.
+name = "scratchtastic-alerts-preview"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+DATA = "https://scratchtastic.pages.dev/data"
+SITE = "https://harpstarunlimited.com/scratchtastic"
+ORIGINS = "https://feat-app-closed-alerts.scratchtastic.pages.dev"
+VAPID_PUBLIC = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scratchtastic-alerts-preview"
+database_id = "not-created-yet"
