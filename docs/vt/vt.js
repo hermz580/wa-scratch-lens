@@ -136,6 +136,7 @@
     ['#reading', 'Reading the numbers', 'What each word means'],
   ], ST);
   window.ScratchExtras.keep($('#keep'), {ST});
+  window.ScratchAlerts.mount($('#keep'), {ST});
   const sideAlerts = window.ScratchExtras.alerts($('#side-alerts'), {ST, open: openGame});
 
   $('#detail-close').addEventListener('click', () => $('#detail').close());

@@ -60,3 +60,5 @@
   .why-row small { display:inline; color:inherit; font-weight:700; } .why-row small::after { content:": "; }
 }
 @media (prefers-reduced-motion: reduce) { .alerts, .al-game.pop { animation:none; } }
+.alerts-panel { margin-top:8px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--card); } .alerts-panel[hidden] { display:none; }
+.alerts-panel p { margin:0 0 10px; line-height:1.45; font-size:1rem; } .alerts-panel p:last-child { margin-bottom:0; }
