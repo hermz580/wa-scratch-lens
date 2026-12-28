@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="probability.css">
   <link rel="stylesheet" href="rooms.css">
   <link rel="stylesheet" href="state.css">
+  <link rel="stylesheet" href="finder.css">
+  <link rel="stylesheet" href="best.css">
+  <link rel="stylesheet" href="extras.css">
   <script src="state.js"></script>
 </head>
 <body>
@@ -60,9 +63,17 @@
   <div class="burst" id="burst" aria-hidden="true"></div>
   <h1 class="title-gold" id="theme-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver" id="harpstar-trigger" style="cursor: pointer;" title="Click to play theme song"><span data-text="by Harpstar">by Harpstar</span></p>
+  <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
+  <section class="best" id="best-odds" aria-label="Best odds right now"></section>
+  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
+  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
+  <div class="dont-box">
+    <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
+    <section class="dont" id="dont-get" aria-label="Don't get these"></section>
+  </div>
+  <section class="why" id="why" aria-label="Why use Scratchtastic"></section>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <p class="hero-description">Explore the games. Understand the odds. Keep your spending in perspective.</p>
-  <div class="wa-art-note wa-art-top" id="wa-art-note" role="note"><p><b>Why don't these look like the real tickets?</b> Washington's Lottery owns its ticket art and asked us to take it down, so we draw our own cards. To find a game in the store, match the game number.</p><p><b>Want to see the real tickets here?</b> Tell Washington's Lottery what you think: <a href="mailto:director@walottery.com">director@walottery.com</a> or <a href="tel:+13608102888">(360) 810-2888</a>. Please be kind.</p></div>
   <figure class="wealth-scene">
     <img src="assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
     <figcaption>All the sparkle. Know what the numbers mean.</figcaption>
@@ -236,6 +247,7 @@
       <div class="filter-row">
         <select id="sort" aria-label="Sort by">
           <option value="score">Value Rating</option>
+          <option value="chance">Chance to win more than you paid</option>
           <option value="rtp">Expected return per $1</option>
           <option value="top">Top-prize odds</option>
           <option value="cost">Price</option>
@@ -243,7 +255,13 @@
         <label class="check"><input type="checkbox" id="hide-gone" checked> Hide games reporting 0 unclaimed top prizes</label>
       </div>
     </div>
+    <p class="row-key">Beat price is our estimate of tickets that pay more than they cost. Per $1 is the average paid back. Score isn't a chance of winning.</p>
     <div id="game-list" class="game-list"></div>
+  </section>
+
+  <section class="card slots-spot" id="slots-spot" data-room="play">
+    <p>Just want to play? Fun coins only, no real money.</p>
+    <button id="slots-fab" class="slots-btn" type="button" aria-controls="slots" aria-expanded="false">🎰 Free Slots</button>
   </section>
 
   <section class="card" id="hotspots" data-room="live">
@@ -305,15 +323,9 @@
       <p><b>Session outcomes</b> are calculated exactly from the modeled per-ticket odds, treating tickets as independent. Every tier counts, even one-in-a-million prizes. See the guide above for limitations. The score is not a win probability.</p>
       <p>Unsold tickets are modeled as: rounded overall odds × unclaimed winning prizes. Lottery reports claims, so a prize may already be on a sold ticket.</p>
     </details>
-    <details>
-      <summary>Put it on your home screen</summary>
-      <p><b>iPhone:</b> open in Safari → Share → <i>Add to Home Screen</i>.<br><b>Android:</b> Chrome menu ⋮ → <i>Install app</i> / <i>Add to Home screen</i>.</p>
-      <button id="share-btn" class="ghost" type="button">Share this app</button>
-    </details>
   </section>
 </main>
 
-<button id="slots-fab" class="slots-fab" type="button" aria-controls="slots" aria-expanded="false">🎰 <span>Free Slots</span></button>
 <aside id="slots" class="slots" aria-label="Harpstar free slots">
   <div class="slots-head">
     <div><b id="slots-title" class="slots-title">Harpstar Slots</b><small>Free play · fun coins have no value</small></div>
@@ -371,6 +383,9 @@
 <script src="session.js"></script>
 <script src="feel.js"></script>
 <script src="tiles/card.js"></script>
+<script src="finder.js"></script>
+<script src="best.js"></script>
+<script src="extras.js"></script>
 <script src="app.js"></script>
 <script src="slots.js"></script>
 <script src="flair.js"></script>

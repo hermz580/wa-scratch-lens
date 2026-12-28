@@ -36,7 +36,6 @@
   .room-tab { flex-direction:column; gap:3px; min-height:52px; font-size:.7rem; }
   .room-dot { top:5px; right:calc(50% - 20px); }
   .has-rooms footer { padding-bottom:120px; }
-  .has-rooms .slots-fab { bottom:calc(86px + env(safe-area-inset-bottom)); }
 }
 #sound-toggle[aria-pressed="false"] { opacity:.65; }
 /* "Deal more" for the game list: a ticket-shaped button; new rows fan in like dealt cards */

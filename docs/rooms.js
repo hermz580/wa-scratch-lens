@@ -51,6 +51,7 @@
     if (!room) return false;
     show(room, {scroll: false});
     if (target.tagName === 'DETAILS') target.open = true;
+    window.ScratchFolds?.reveal(target); // sections start closed (extras.js)
     requestAnimationFrame(() => target.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'}));
     return true;
   }

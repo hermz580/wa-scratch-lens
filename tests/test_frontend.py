@@ -17,8 +17,9 @@ class FrontendTests(unittest.TestCase):
     def test_script_reads_static_data_and_supports_features(self):
         script = (DOCS / "app.js").read_text(encoding="utf-8")
         for marker in ["ST.data", "simulate", "check_minutes", "seen-ids", "results-log",
-                       "Notification", "serviceWorker", "navigator.share", "is_new"]:
+                       "Notification", "serviceWorker", "is_new"]:
             self.assertIn(marker, script)
+        self.assertIn("navigator.share", (DOCS / "extras.js").read_text(encoding="utf-8"))
 
     def test_every_referenced_element_id_exists(self):
         html = (DOCS / "index.html").read_text(encoding="utf-8")
