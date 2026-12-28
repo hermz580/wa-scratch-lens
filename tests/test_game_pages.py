@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from game_pages import build_pages
+from game_pages import STATE_PAGES, affiliation_notice, build_pages
 
 
 class GamePageTests(unittest.TestCase):
@@ -36,6 +36,22 @@ class GamePageTests(unittest.TestCase):
     self.assertIn("games/42/", sitemap)
     self.assertNotIn("games/99/", sitemap)
     self.assertIn("learn-probability/", sitemap)
+
+ def test_state_report_indexes_keep_their_own_affiliation_notice_on_rebuild(self):
+  with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    data = root / "data"
+    data.mkdir()
+    (data / "latest.json").write_text(json.dumps({"generated_at": "2026-12-27T00:00:00+00:00", "games": []}), encoding="utf-8")
+    for code in ("sc", "nm"):
+      (data / f"{code}.json").write_text(json.dumps({"generated_at": "2026-12-27T00:00:00+00:00", "games": []}), encoding="utf-8")
+
+    build_pages(root)
+
+    for code in ("sc", "nm"):
+      page = (root / "games" / code / "index.html").read_text(encoding="utf-8")
+      expected = f'<h1>{STATE_PAGES[code]["name"]} scratch games</h1>\n<p role="note">{affiliation_notice(code)}</p>'
+      self.assertIn(expected, page)
 
 
 class LaunchFactsTests(unittest.TestCase):
