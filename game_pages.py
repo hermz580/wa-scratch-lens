@@ -146,6 +146,15 @@ STATE_PAGES = {
 }
 
 
+def affiliation_notice(code: str) -> str:
+    """Use the same state-specific lottery wording as the app's state definitions."""
+    cfg = STATE_PAGES[code]
+    lottery = cfg["who"]
+    if lottery.startswith("the "):
+        lottery = "The " + lottery[4:]
+    return f"{lottery} is in no way affiliated with Scratchtastic, Harpstar Unlimited or its founder, Herman Harp."
+
+
 def _odds(x) -> str:
     if not x:
         return "—"
@@ -288,6 +297,7 @@ def build_state_pages(root: Path, code: str) -> tuple[list[Path], list[str]]:
 {head.replace("../../../", "../../")}</head>
 <body><header class="top"><div class="brand"><img src="../../icons/icon-32.png" width="32" height="32" alt=""><span class="brand-mini">Scratchtastic</span></div><a href="../../?state={code}">Main app ↗</a></header>
 <main><section class="card probability-lab"><p class="eyebrow">DATED SOURCE REPORTS</p><h1>{cfg["name"]} scratch games</h1>
+<p role="note">{escape(affiliation_notice(code))}</p>
 <p>These {len(games)} pages reflect the source snapshot labeled {escape(str(stamp))}. They are not live ticket inventory or buying recommendations. Confirm any game with <a href="{cfg["src"][1]}">{cfg["src"][0]}</a>.</p>
 <p>Read <a href="../../learn-probability/">how prize odds and session profit differ</a>.</p><ul class="game-index">{links}</ul>
 {help_line}</section></main></body></html>''', encoding="utf-8")
