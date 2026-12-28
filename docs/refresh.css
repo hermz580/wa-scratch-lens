@@ -60,11 +60,9 @@ button,a,input,select,textarea,summary { -webkit-tap-highlight-color:#f0cf7533; 
 :focus-visible { outline:3px solid #9edfc8; outline-offset:4px; }
 footer { max-width:1080px; padding:30px 24px 100px; }
 .burst { opacity:.28; }
-.slots-fab { background:linear-gradient(120deg,#f6df99,#c9a350); }
 @media (hover:hover) { .explore-nav a:hover { transform:translateY(-3px); border-color:var(--gold); } .new-card:hover,.alt:hover { border-color:var(--gold); } }
 @media(min-width:1180px) {
   body { padding-right:0; }
-  .slots-fab { display:block; }
   .slots { top:auto; bottom:16px; max-height:85vh; transform:translateY(calc(100% + 32px)); }
   .slots.open { transform:translateY(0); }
   #slots-close { display:block; }

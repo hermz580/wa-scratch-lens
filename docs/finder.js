@@ -96,8 +96,8 @@
   }
 
   // ---------- the box on the page ----------
-  /** ST: the state (state.js). open(game): shows that game. note(game): one more line for a game, or ''. */
-  function mount(box, {ST, open, note = () => ''}) {
+  /** ST: the state (state.js). open(game): shows that game. */
+  function mount(box, {ST, open}) {
     let games = [], price = null, all = false;
     const only = !!ST.numbersOnly, help = ST.numberHelp || {digits: 4, text: ''};
     box.innerHTML = `
@@ -106,7 +106,8 @@
       <div class="fnd-box"><input id="finder-q" type="search" ${only ? 'inputmode="numeric"' : ''} enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="${only ? 'Type your game number' : 'Game number or name'}" aria-describedby="finder-say"><button type="button" class="fnd-clear" aria-label="Clear the search" hidden>✕</button></div>
       <div class="fnd-prices" role="group" aria-labelledby="finder-price" hidden><p id="finder-price">Or tap the ticket price</p><div></div></div>
       <p class="fnd-say" id="finder-say" role="status"></p>
-      <div class="fnd-results" id="finder-results"></div>`;
+      <div class="fnd-results" id="finder-results"></div>
+      <a class="fnd-best" href="#best-odds">See the best odds right now</a>`;
     const $ = s => box.querySelector(s);
     const input = $('#finder-q'), say = $('.fnd-say'), out = $('.fnd-results'), chips = $('.fnd-prices'), clear = $('.fnd-clear'), where = $('.fnd-where');
 
@@ -114,8 +115,7 @@
       const id = String(g.id), at = typed && typed !== id ? id.indexOf(typed) : -1;
       const num = at < 0 ? safe(id) : `${safe(id.slice(0, at))}<mark>${safe(typed)}</mark>${safe(id.slice(at + typed.length))}`;
       const facts = [g.cost > 0 ? `${money(g.cost)} ticket` : '', g.top_label ? `top prize ${safe(g.top_label)}` : ''].filter(Boolean).join(' · ');
-      const extra = note(g);
-      const gone = g.top_rem === 0 ? `<span class="fnd-gone">No top prizes left${extra ? `. ${safe(extra)}` : ''}</span>` : '';
+      const gone = g.top_rem === 0 ? `<span class="fnd-gone">No top prizes left. It's on the “Don't get these” list.</span>` : '';
       return `<button type="button" class="fnd-row" data-find="${safe(id)}"><span class="fnd-num"><small>Game</small> #${num}</span><span class="fnd-main">${only ? '' : `<b>${safe(g.name)}</b>`}<small>${facts}</small>${gone}</span>${g.img ? `<img src="${safe(g.img)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="fnd-go" aria-hidden="true">›</span>'}</button>`;
     }
 

@@ -28,7 +28,7 @@
       if (!r.ok) throw new Error(r.status);
       data = await r.json();
       fillPrices();
-      render(); finder.update(data.games);
+      render(); finder.update(data.games); best.update(data.games, data.source_updated); sideAlerts.update(best.gone());
     } catch {
       $('#source-line').textContent = "Vermont's prize data couldn't be loaded right now. Try refresh in a minute.";
     } finally { document.body.classList.remove('loading'); }
@@ -121,10 +121,15 @@
   }
 
   // The search at the top opens a game's card on its own, whatever the list below is filtered to.
-  const finder = window.ScratchFinder.mount($('#finder'), {ST, open: g => {
-    $('#detail-body').innerHTML = card(g, 0).replace('<details class="ny-game"', '<details open class="ny-game"');
-    $('#detail').showModal();
-  }});
+  function openGame(g) {
+    $('#detail-body').innerHTML = (g.top_rem === 0 ? '<p class="panel-gone"><b>No top prizes left.</b> The biggest prize is gone. Smaller prizes may be left.</p>' : '') + window.ScratchBest.three(g) + window.ScratchBest.noPeople(ST) + card(g, 0).replace('<details class="ny-game"', '<details open class="ny-game"');
+    $('#detail').showModal(); $('#detail-body').scrollTop = 0;
+  }
+  const finder = window.ScratchFinder.mount($('#finder'), {ST, open: openGame});
+  const best = window.ScratchBest.mount($('#best-odds'), $('#dont-get'), {ST, open: openGame});
+  window.ScratchExtras.keep($('#keep'), {ST});
+  const sideAlerts = window.ScratchExtras.alerts($('#side-alerts'), {ST, open: openGame});
+
   $('#detail-close').addEventListener('click', () => $('#detail').close());
   $('#detail').addEventListener('click', e => { if (e.target.id === 'detail') $('#detail').close(); });
   $('#sort').addEventListener('change', e => { sortBy = e.target.value; limit = PAGE; if (data) render(); });

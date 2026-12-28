@@ -113,7 +113,7 @@ select, .log-form input { min-width: 0; width: 100%; font: inherit; font-size: m
 
 .log-form { display: grid; grid-template-columns: 1fr 80px 80px auto; gap: 6px; }
 @media (max-width: 480px) { .log-form { grid-template-columns: 1fr 1fr; } .log-form select { grid-column: 1 / -1; } }
-.log-form button, #share-btn { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; }
+.log-form button { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; }
 .log-row { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: .85rem; }
 .ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
 .ghost.small { padding: 3px 10px; font-size: .8rem; }
@@ -199,8 +199,6 @@ footer b { color: var(--ink); }
 .k-back { background: rgba(201,206,214,.18); color: #dfe3e8; } .k-less { background: rgba(255,122,107,.15); color: var(--neg); }
 
 /* ---------- Harpstar free slots: side panel on wide screens, bottom sheet on phones ---------- */
-.slots-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; border: 0; border-radius: 999px;
-  padding: 12px 18px; font-weight: 800; color: #1a1200; background: var(--gold-metal); box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 18px rgba(242,193,78,.35); }
 .slots { --sym-h: 64px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; max-height: 88vh; overflow-y: auto;
   background: linear-gradient(180deg, #1d160b, #0d0a06); border-top: 2px solid var(--gold); border-radius: 22px 22px 0 0;
   padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .3s ease; box-shadow: 0 -10px 40px rgba(0,0,0,.6); }
@@ -260,7 +258,6 @@ footer b { color: var(--ink); }
 .slots.jackpot .reels { animation: jackpotbounce .4s ease 1; }
 @media (min-width: 1180px) {
   body { padding-right: 372px; }
-  .slots-fab { display: none; }
   .slots { left: auto; right: 16px; top: 16px; bottom: auto; width: 340px; max-height: calc(100vh - 32px); transform: none;
     border: 2px solid var(--gold); border-radius: 22px; }
   #slots-close { display: none; }

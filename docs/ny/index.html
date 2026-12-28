@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#0d0912">
   <link rel="icon" href="../icons/favicon.ico" sizes="any">
   <link rel="icon" href="../icons/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +21,8 @@
   <link rel="stylesheet" href="../state.css">
   <link rel="stylesheet" href="../finder.css">
   <link rel="stylesheet" href="ny.css">
+  <link rel="stylesheet" href="../best.css">
+  <link rel="stylesheet" href="../extras.css">
   <script>window.SCRATCH_FORCE = 'ny'; window.SCRATCH_BASE = '../';</script>
   <script src="../state.js"></script>
 </head>
@@ -49,6 +52,10 @@
   <h1 class="title-gold"><span data-text="Scratchtastic">Scratchtastic</span></h1>
   <p class="by-silver"><span data-text="by Harpstar">by Harpstar</span></p>
   <div class="fnd" id="finder" role="search" aria-label="Find your game"></div>
+  <aside class="alerts" id="side-alerts" aria-label="Games with no top prizes left" hidden></aside>
+  <section class="keep" id="keep" aria-label="Share or add to your home screen"></section>
+  <section class="best" id="best-odds" aria-label="Best odds right now"></section>
+  <section class="dont" id="dont-get" aria-label="Don't get these"></section>
   <p class="tagline">A little sparkle. A clearer picture.</p>
   <figure class="wealth-scene">
     <img src="../assets/gold-ticket-scene.png" width="1536" height="1024" fetchpriority="high" alt="Decorative gold coins, money bags, emerald banknotes, and illustrated scratch tickets on velvet.">
@@ -115,6 +122,8 @@
   <p class="muted small" id="st-credit">Not affiliated with the New York Lottery or the New York State Gaming Commission. Data: <a href="https://data.ny.gov/Government-Finance/Scratch-Off-Game-Daily-Prize-Status-Report/nzqa-7unk">New York State open data</a>, used under the OPEN-NY terms. Must be 18+.</p>
 </footer>
 <script src="../finder.js"></script>
+<script src="../best.js"></script>
+<script src="../extras.js"></script>
 <script src="ny.js"></script>
 <script>window.ScratchState && window.ScratchState.fill();</script>
 </body>

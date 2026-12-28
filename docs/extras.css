@@ -1,0 +1,62 @@
+/* Share and Add to Home Screen, side alerts, and Why use Scratchtastic (extras.js); the Free Slots button. */
+.keep { position:relative; z-index:2; max-width:560px; margin:0 auto 20px; padding:12px 14px; text-align:left; border:1px solid var(--line); border-radius:18px; background:var(--card); }
+.keep:empty { display:none; }
+.keep-title { margin:0 0 8px; color:var(--gold); font-weight:700; font-size:1rem; }
+.keep-row { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:10px; }
+.keep-row button { min-height:48px; padding:8px 10px; border:1px solid var(--gold); border-radius:12px; background:var(--chip); color:var(--ink); font-size:1rem; font-weight:700; }
+.keep-say { margin:10px 2px 0; font-size:.95rem; overflow-wrap:anywhere; } .keep-say:empty { display:none; }
+.keep-steps { margin-top:10px; } .keep-steps[hidden] { display:none; }
+.keep-steps details { border-top:1px solid var(--line); }
+.keep-steps summary { min-height:46px; display:flex; align-items:center; gap:10px; font-weight:700; cursor:pointer; list-style:none; }
+.keep-steps summary::-webkit-details-marker { display:none; }
+.keep-steps summary::after { content:"+"; margin-left:auto; color:var(--gold); font-size:1.4rem; } .keep-steps [open] > summary::after { content:"−"; }
+.keep-steps ol { margin:0 0 12px; padding-left:22px; line-height:1.5; } .keep-steps li { margin:4px 0; }
+.keep, .keep *, .alerts, .alerts * { text-shadow:none !important; }
+
+/* Side alerts. Base = the strip in the page: phones, tablets and laptops with no empty margin. Its height never changes. */
+.alerts { position:relative; z-index:2; box-sizing:border-box; max-width:560px; height:122px; margin:0 auto 20px; padding:6px 8px 6px 14px; display:grid; grid-template-rows:34px 1fr; text-align:left; border:1px solid color-mix(in srgb,var(--neg) 60%,transparent); border-radius:16px; background:var(--card); overflow:hidden; }
+.alerts[hidden], .alerts:empty { display:none; }
+.al-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.al-head b { color:var(--neg); font-size:1rem; }
+.al-x { width:44px; height:44px; margin:-4px -6px 0 0; border:0; border-radius:50%; background:none; color:var(--muted); font-size:1rem; }
+.al-game { display:flex; align-items:center; gap:12px; width:calc(100% - 72px); min-width:0; padding:0; border:0; background:none; color:var(--ink); text-align:left; }
+.al-name { flex:1; min-width:0; font-size:1rem; font-weight:700; line-height:1.2; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.al-card { flex:none; width:50px; } .al-card img { display:block; width:100%; max-height:70px; object-fit:contain; border-radius:5px; }
+.al-num { flex:none; font:800 1.2rem/1.1 system-ui,sans-serif; color:var(--gold); }
+.al-num small { display:block; color:var(--muted); font-size:.8rem; font-weight:600; } .al-num em { display:block; margin-top:4px; color:var(--ink); font-size:1rem; font-style:normal; font-weight:600; }
+.al-foot { position:absolute; right:8px; bottom:8px; display:grid; justify-items:center; gap:2px; }
+.al-at { color:var(--muted); font-size:.8rem; }
+.al-next { min-width:60px; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--chip); color:var(--ink); font-size:.95rem; font-weight:700; }
+.al-game.pop { animation:al-pop .4s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes al-pop { from { opacity:0; transform:translateX(-18px); } }
+@media (min-width:1360px) {
+  .alerts { position:fixed; z-index:5; left:16px; bottom:16px; width:196px; height:auto; margin:0; padding:10px 12px 12px; grid-template-rows:auto; border-width:2px; box-shadow:0 12px 30px #000a; animation:al-in .5s ease 1.5s backwards; }
+  .al-game { flex-direction:column; align-items:center; gap:8px; width:100%; padding:4px 0 8px; text-align:center; }
+  .al-name { flex:none; width:100%; min-height:2.4em; -webkit-line-clamp:2; }
+  .al-card { width:96px; } .al-card img { max-height:140px; }
+  .al-num { font-size:1.5rem; } .al-num small { display:inline; font-size:.95rem; }
+  .al-foot { position:static; display:flex; align-items:center; justify-content:space-between; }
+}
+/* Below 1560px the page's lower half reaches into that margin, so the card leaves before it gets there. */
+@media (min-width:1360px) and (max-width:1559px) { .alerts.past { visibility:hidden; } }
+@keyframes al-in { from { opacity:0; transform:translateX(-40px); } }
+
+/* What the lottery shows, what we add */
+.why h2 { font:700 1.5rem/1.2 Cinzel,Georgia,serif; color:var(--gold); }
+.why[hidden] { display:none; }
+.why-head, .why-row { display:grid; grid-template-columns:minmax(110px,.7fr) 1.3fr 1.5fr; gap:18px; padding:12px 0; border-top:1px solid var(--line); }
+.why-head { border:0; padding:0 0 8px; font-weight:700; } .why-head span:last-child { color:var(--gold); }
+.why-row h3 { margin:0; font-size:1.02rem; } .why-row p { margin:0; font-size:1rem; line-height:1.45; color:var(--muted); } .why-row .ours { color:var(--ink); font-weight:600; }
+.why-row small { display:none; }
+
+/* Free Slots: a normal button at the end of the Games tab. It used to float over the page. */
+.slots-spot { text-align:center; }
+.slots-spot p { margin:0 0 12px; color:var(--muted); }
+.slots-btn { min-height:52px; padding:12px 26px; border:0; border-radius:999px; font-size:1.05rem; font-weight:800; color:#1a1200; background:linear-gradient(120deg,#f6df99,#c9a350); }
+
+@media (max-width:700px) {
+  .why-head { display:none; }
+  .why-row { grid-template-columns:1fr; gap:8px; }
+  .why-row small { display:block; color:var(--muted); font-size:.9rem; font-weight:600; } .why-row .ours small { color:var(--gold); }
+}
+@media (prefers-reduced-motion: reduce) { .alerts, .al-game.pop { animation:none; } }
