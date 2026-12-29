@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-29T02:33:35+00:00",
+ "generated_at": "2026-12-29T08:42:37+00:00",
  "state": "NM",
  "source_url": "https://www.nmlottery.com/games/scratchers/",
- "source_updated": "12/28/2026 7:33 PM",
+ "source_updated": "12/29/2026 1:42 AM",
  "check_minutes": [
   30
  ],
@@ -16,112 +16,112 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2024/12/608.jpg",
    "odds": 3.15,
    "printed": 439070,
-   "sold_pct": 0.665961,
-   "est_remaining": 146666,
-   "est_remaining_low": 146666,
-   "est_remaining_high": 148750,
+   "sold_pct": 0.667439,
+   "est_remaining": 146018,
+   "est_remaining_low": 146018,
+   "est_remaining_high": 148166,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    48889,
-    146666
+    48673,
+    146018
    ],
-   "rtp": 0.795184,
+   "rtp": 0.795799,
    "launch_rtp": 0.729862,
-   "drift": 0.0653223,
+   "drift": 0.0659372,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.23269,
+   "richness": 1.23816,
    "top_label": "$200,000",
    "top_value": 200000,
    "top_rem": 2,
    "top_total": 3,
-   "p_any": 0.317463,
-   "p_profit": 0.182149,
-   "p_top": 0.0000136364,
-   "top_one_in": 73333,
+   "p_any": 0.317461,
+   "p_profit": 0.18208,
+   "p_top": 0.0000136969,
+   "top_one_in": 73009,
    "tiers": [
     {
      "label": "$200,000",
      "value": 200000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000136364
+     "p": 0.0000136969
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 4,
      "rem": 2,
-     "p": 0.0000136364
+     "p": 0.0000136969
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 10,
      "rem": 3,
-     "p": 0.0000204546
+     "p": 0.0000205454
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 30,
      "rem": 11,
-     "p": 0.0000750003
+     "p": 0.0000753332
     },
     {
      "label": "$500",
      "value": 500,
      "total": 416,
      "rem": 137,
-     "p": 0.000934095
+     "p": 0.00093824
     },
     {
      "label": "$100",
      "value": 100,
      "total": 14618,
-     "rem": 4779,
-     "p": 0.0325842
+     "rem": 4756,
+     "p": 0.0325713
     },
     {
      "label": "$50",
      "value": 50,
      "total": 21873,
-     "rem": 7197,
-     "p": 0.0490707
+     "rem": 7152,
+     "p": 0.0489803
     },
     {
      "label": "$40",
      "value": 40,
      "total": 43854,
-     "rem": 14584,
-     "p": 0.0994368
+     "rem": 14524,
+     "p": 0.0994672
     },
     {
      "label": "$20",
      "value": 20,
      "total": 58580,
-     "rem": 19846,
-     "p": 0.135314
+     "rem": 19768,
+     "p": 0.135381
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 87,
    "verdict": "best",
    "reasons": [
     "Modeled cash return: about 80¢ per $1 (long-run average)",
-    "Remaining pool is richer than at launch (+6.5 pts)",
-    "Big prizes over-represented: 1.23× their fair share"
+    "Remaining pool is richer than at launch (+6.6 pts)",
+    "Big prizes over-represented: 1.24× their fair share"
    ],
    "parts": {
-    "value": 0.817,
+    "value": 0.819,
     "drift": 1,
-    "richness": 0.791
+    "richness": 0.798
    },
    "tickets_per_day": 862,
-   "days_left": 170,
+   "days_left": 169,
    "first_seen": "2026-08-10T06:00:00+00:00",
    "is_new": false,
    "rank": 1,
@@ -154,113 +154,113 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/03/628-1.jpg",
    "odds": 3,
    "printed": 375720,
-   "sold_pct": 0.762799,
-   "est_remaining": 89121,
-   "est_remaining_low": 89121,
-   "est_remaining_high": 101095,
+   "sold_pct": 0.763901,
+   "est_remaining": 88707,
+   "est_remaining_low": 88707,
+   "est_remaining_high": 100675,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    44561,
-    178242
+    44354,
+    177414
    ],
-   "rtp": 0.705288,
+   "rtp": 0.705457,
    "launch_rtp": 0.72409,
-   "drift": -0.0188014,
+   "drift": -0.0186325,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.17107,
+   "richness": 1.17653,
    "top_label": "$100,000",
    "top_value": 100000,
    "top_rem": 1,
    "top_total": 3,
    "p_any": 0.333333,
-   "p_profit": 0.182224,
-   "p_top": 0.0000112207,
-   "top_one_in": 89121,
+   "p_profit": 0.18215,
+   "p_top": 0.0000112731,
+   "top_one_in": 88707,
    "tiers": [
     {
      "label": "$100,000",
      "value": 100000,
      "total": 3,
      "rem": 1,
-     "p": 0.0000112207
+     "p": 0.0000112731
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 5,
      "rem": 2,
-     "p": 0.0000224414
+     "p": 0.0000225461
     },
     {
      "label": "$2,000",
      "value": 2000,
      "total": 10,
      "rem": 2,
-     "p": 0.0000224414
+     "p": 0.0000225461
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 10,
      "rem": 2,
-     "p": 0.0000224414
+     "p": 0.0000225461
     },
     {
      "label": "$500",
      "value": 500,
      "total": 115,
      "rem": 23,
-     "p": 0.000258076
+     "p": 0.000259281
     },
     {
      "label": "$100",
      "value": 100,
      "total": 12509,
-     "rem": 2416,
-     "p": 0.0271092
+     "rem": 2401,
+     "p": 0.0270666
     },
     {
      "label": "$50",
      "value": 50,
      "total": 25018,
-     "rem": 5692,
-     "p": 0.0638682
+     "rem": 5668,
+     "p": 0.0638957
     },
     {
      "label": "$40",
      "value": 40,
      "total": 37520,
-     "rem": 8102,
-     "p": 0.0909101
+     "rem": 8059,
+     "p": 0.0908497
     },
     {
      "label": "$20",
      "value": 20,
      "total": 50050,
-     "rem": 13467,
-     "p": 0.151109
+     "rem": 13411,
+     "p": 0.151183
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 49,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 71¢ per $1 (long-run average)",
     "Remaining pool is weaker than at launch (-1.9 pts)",
-    "Big prizes over-represented: 1.17× their fair share",
+    "Big prizes over-represented: 1.18× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
     "value": 0.518,
-    "drift": 0.265,
-    "richness": 0.714
+    "drift": 0.267,
+    "richness": 0.721
    },
    "tickets_per_day": 725,
-   "days_left": 123,
+   "days_left": 122,
    "first_seen": "2026-05-12T06:00:00+00:00",
    "is_new": false,
    "rank": 2,
@@ -377,7 +377,7 @@
      "p": 0.133907
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 45,
    "verdict": "fair",
    "reasons": [
@@ -421,103 +421,103 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/12/619.jpg",
    "odds": 3.5,
    "printed": 529330,
-   "sold_pct": 0.0719996,
-   "est_remaining": 491218,
-   "est_remaining_low": 491218,
-   "est_remaining_high": 492681,
+   "sold_pct": 0.0742609,
+   "est_remaining": 490021,
+   "est_remaining_low": 490021,
+   "est_remaining_high": 491571,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    122805,
-    245609
+    122505,
+    245011
    ],
-   "rtp": 0.655171,
+   "rtp": 0.655009,
    "launch_rtp": 0.654274,
-   "drift": 0.00089716,
+   "drift": 0.000734392,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.994695,
+   "richness": 0.997124,
    "top_label": "$25,000",
    "top_value": 25000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.285714,
-   "p_profit": 0.152079,
-   "p_top": 0.00000610727,
-   "top_one_in": 163739,
+   "p_profit": 0.152055,
+   "p_top": 0.00000612219,
+   "top_one_in": 163340,
    "tiers": [
     {
      "label": "$25,000",
      "value": 25000,
      "total": 3,
      "rem": 3,
-     "p": 0.00000610727
+     "p": 0.00000612219
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 11,
      "rem": 11,
-     "p": 0.0000223933
+     "p": 0.000022448
     },
     {
      "label": "$500",
      "value": 500,
      "total": 25,
      "rem": 22,
-     "p": 0.0000447866
+     "p": 0.000044896
     },
     {
      "label": "$100",
      "value": 100,
      "total": 1333,
-     "rem": 1234,
-     "p": 0.00251212
+     "rem": 1229,
+     "p": 0.00250806
     },
     {
      "label": "$50",
      "value": 50,
      "total": 4439,
-     "rem": 4081,
-     "p": 0.00830792
+     "rem": 4061,
+     "p": 0.0082874
     },
     {
      "label": "$20",
      "value": 20,
      "total": 17626,
-     "rem": 16296,
-     "p": 0.0331747
+     "rem": 16257,
+     "p": 0.0331761
     },
     {
      "label": "$10",
      "value": 10,
      "total": 57273,
-     "rem": 53057,
-     "p": 0.108011
+     "rem": 52927,
+     "p": 0.10801
     },
     {
      "label": "$5",
      "value": 5,
      "total": 70527,
-     "rem": 65644,
-     "p": 0.133635
+     "rem": 65496,
+     "p": 0.13366
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 43,
    "verdict": "fair",
    "reasons": [
     "Modeled cash return: about 66¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.351,
-    "drift": 0.511,
-    "richness": 0.493
+    "value": 0.35,
+    "drift": 0.509,
+    "richness": 0.496
    },
    "tickets_per_day": 617,
-   "days_left": 796,
+   "days_left": 794,
    "first_seen": "2026-12-01T07:00:00+00:00",
    "is_new": true,
    "rank": 4,
@@ -549,133 +549,133 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/06/645-1.jpg",
    "odds": 3.81,
    "printed": 1002670,
-   "sold_pct": 0.359474,
-   "est_remaining": 642236,
-   "est_remaining_low": 642236,
-   "est_remaining_high": 651986,
+   "sold_pct": 0.360409,
+   "est_remaining": 641299,
+   "est_remaining_low": 641299,
+   "est_remaining_high": 651027,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    214079,
-    642236
+    213766,
+    641299
    ],
-   "rtp": 0.632495,
+   "rtp": 0.632493,
    "launch_rtp": 0.636532,
-   "drift": -0.00403755,
+   "drift": -0.00403966,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.13543,
+   "richness": 1.13709,
    "top_label": "$50,000",
    "top_value": 50000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.262467,
-   "p_profit": 0.143911,
-   "p_top": 0.00000311412,
-   "top_one_in": 321118,
+   "p_profit": 0.143913,
+   "p_top": 0.00000311867,
+   "top_one_in": 320650,
    "tiers": [
     {
      "label": "$50,000",
      "value": 50000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000311412
+     "p": 0.00000311867
     },
     {
      "label": "$10,000",
      "value": 10000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000311412
+     "p": 0.00000311867
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 5,
      "rem": 4,
-     "p": 0.00000622824
+     "p": 0.00000623734
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 10,
      "rem": 6,
-     "p": 0.00000934236
+     "p": 0.00000935601
     },
     {
      "label": "$500",
      "value": 500,
      "total": 100,
-     "rem": 68,
-     "p": 0.00010588
+     "rem": 67,
+     "p": 0.000104475
     },
     {
      "label": "$200",
      "value": 200,
      "total": 411,
      "rem": 252,
-     "p": 0.000392379
+     "p": 0.000392952
     },
     {
      "label": "$100",
      "value": 100,
      "total": 997,
      "rem": 617,
-     "p": 0.000960706
+     "p": 0.00096211
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2349,
      "rem": 1433,
-     "p": 0.00223127
+     "p": 0.00223453
     },
     {
      "label": "$40",
      "value": 40,
      "total": 3359,
-     "rem": 2055,
-     "p": 0.00319976
+     "rem": 2051,
+     "p": 0.0031982
     },
     {
      "label": "$30",
      "value": 30,
      "total": 5027,
-     "rem": 3106,
-     "p": 0.00483623
+     "rem": 3102,
+     "p": 0.00483706
     },
     {
      "label": "$20",
      "value": 20,
      "total": 16725,
-     "rem": 10485,
-     "p": 0.0163258
+     "rem": 10465,
+     "p": 0.0163184
     },
     {
      "label": "$15",
      "value": 15,
      "total": 50165,
-     "rem": 31514,
-     "p": 0.0490692
+     "rem": 31478,
+     "p": 0.0490847
     },
     {
      "label": "$10",
      "value": 10,
      "total": 66919,
-     "rem": 42881,
-     "p": 0.0667683
+     "rem": 42812,
+     "p": 0.0667583
     },
     {
      "label": "$5",
      "value": 5,
      "total": 117095,
-     "rem": 76141,
-     "p": 0.118556
+     "rem": 76029,
+     "p": 0.118555
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 43,
    "verdict": "fair",
    "reasons": [
@@ -685,10 +685,10 @@
    "parts": {
     "value": 0.275,
     "drift": 0.45,
-    "richness": 0.669
+    "richness": 0.671
    },
    "tickets_per_day": 1428,
-   "days_left": 450,
+   "days_left": 449,
    "first_seen": "2026-06-02T06:00:00+00:00",
    "is_new": false,
    "rank": 5,
@@ -726,53 +726,53 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2024/11/624.jpg",
    "odds": 7.4,
    "printed": 614320,
-   "sold_pct": 0.801111,
-   "est_remaining": 122182,
-   "est_remaining_low": 122182,
-   "est_remaining_high": 122182,
+   "sold_pct": 0.801749,
+   "est_remaining": 121790,
+   "est_remaining_low": 121790,
+   "est_remaining_high": 121790,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.671232,
+   "rtp": 0.67134,
    "launch_rtp": 0.684562,
-   "drift": -0.0133295,
+   "drift": -0.0132218,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
    "richness": 1,
    "top_label": "$100",
    "top_value": 100,
-   "top_rem": 4100,
+   "top_rem": 4090,
    "top_total": 21590,
    "p_any": 0.135134,
    "p_profit": 0.135134,
-   "p_top": 0.0335565,
-   "top_one_in": 29.8005,
+   "p_top": 0.0335824,
+   "top_one_in": 29.7775,
    "tiers": [
     {
      "label": "$100",
      "value": 100,
      "total": 21590,
-     "rem": 4100,
-     "p": 0.0335565
+     "rem": 4090,
+     "p": 0.0335824
     },
     {
      "label": "$50",
      "value": 50,
      "total": 20430,
-     "rem": 3994,
-     "p": 0.0326889
+     "rem": 3977,
+     "p": 0.0326546
     },
     {
      "label": "$25",
      "value": 25,
      "total": 40996,
-     "rem": 8417,
-     "p": 0.068889
+     "rem": 8391,
+     "p": 0.0688973
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 41,
    "verdict": "fair",
    "reasons": [
@@ -780,11 +780,11 @@
    ],
    "parts": {
     "value": 0.404,
-    "drift": 0.333,
+    "drift": 0.335,
     "richness": 0.5
    },
    "tickets_per_day": 637,
-   "days_left": 192,
+   "days_left": 191,
    "first_seen": "2024-11-04T07:00:00+00:00",
    "is_new": false,
    "rank": 6,
@@ -802,142 +802,6 @@
     ],
     "source_updated_is_read_time": true,
     "image_url": "https://www.nmlottery.com/wp-content/uploads/2024/11/624.jpg"
-   }
-  },
-  {
-   "id": 575,
-   "name": "Cash Games",
-   "cost": 5,
-   "img": "https://www.nmlottery.com/wp-content/uploads/2026/08/575-1.jpg",
-   "odds": 3.61,
-   "printed": 364040,
-   "sold_pct": 0.441765,
-   "est_remaining": 203220,
-   "est_remaining_low": 203220,
-   "est_remaining_high": 207449,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    67740,
-    203220
-   ],
-   "rtp": 0.63978,
-   "launch_rtp": 0.645564,
-   "drift": -0.00578413,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.924573,
-   "top_label": "$15,000",
-   "top_value": 15000,
-   "top_rem": 2,
-   "top_total": 3,
-   "p_any": 0.277005,
-   "p_profit": 0.15808,
-   "p_top": 0.00000984155,
-   "top_one_in": 101610,
-   "tiers": [
-    {
-     "label": "$15,000",
-     "value": 15000,
-     "total": 3,
-     "rem": 2,
-     "p": 0.00000984155
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 8,
-     "rem": 3,
-     "p": 0.0000147623
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 20,
-     "rem": 11,
-     "p": 0.0000541285
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 797,
-     "rem": 417,
-     "p": 0.00205196
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 3076,
-     "rem": 1647,
-     "p": 0.00810452
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 6078,
-     "rem": 3322,
-     "p": 0.0163468
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 12092,
-     "rem": 6604,
-     "p": 0.0324968
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 36356,
-     "rem": 20119,
-     "p": 0.0990011
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 42411,
-     "rem": 24168,
-     "p": 0.118925
-    }
-   ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 36,
-   "verdict": "skip",
-   "reasons": [
-    "Modeled cash return: about 64¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.299,
-    "drift": 0.428,
-    "richness": 0.406
-   },
-   "tickets_per_day": 947,
-   "days_left": 215,
-   "first_seen": "2026-08-10T06:00:00+00:00",
-   "is_new": false,
-   "rank": 7,
-   "extra": {
-    "state": "NM",
-    "start_date": "2026-08-10",
-    "start_date_iso": "2026-08-10T06:00:00+00:00",
-    "upcoming": false,
-    "top_prize_text": "$15,000",
-    "marked_new": false,
-    "tier_odds": [
-     121200,
-     45450,
-     18180,
-     456.21,
-     118.21,
-     59.82,
-     30.07,
-     10,
-     8.57
-    ],
-    "source_updated_is_read_time": true,
-    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/08/575-1.jpg"
    }
   },
   {
@@ -1031,7 +895,7 @@
      "p": 0.118017
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 36,
    "verdict": "skip",
    "reasons": [
@@ -1047,7 +911,7 @@
    "days_left": null,
    "first_seen": "2024-07-02T06:00:00+00:00",
    "is_new": false,
-   "rank": 8,
+   "rank": 7,
    "extra": {
     "state": "NM",
     "start_date": "2024-07-02",
@@ -1070,97 +934,233 @@
    }
   },
   {
+   "id": 575,
+   "name": "Cash Games",
+   "cost": 5,
+   "img": "https://www.nmlottery.com/wp-content/uploads/2026/08/575-1.jpg",
+   "odds": 3.61,
+   "printed": 364040,
+   "sold_pct": 0.443451,
+   "est_remaining": 202606,
+   "est_remaining_low": 202606,
+   "est_remaining_high": 206934,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    67535,
+    202606
+   ],
+   "rtp": 0.639098,
+   "launch_rtp": 0.645564,
+   "drift": -0.00646612,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 0.869412,
+   "top_label": "$15,000",
+   "top_value": 15000,
+   "top_rem": 2,
+   "top_total": 3,
+   "p_any": 0.277006,
+   "p_profit": 0.158016,
+   "p_top": 0.00000987138,
+   "top_one_in": 101303,
+   "tiers": [
+    {
+     "label": "$15,000",
+     "value": 15000,
+     "total": 3,
+     "rem": 2,
+     "p": 0.00000987138
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 8,
+     "rem": 3,
+     "p": 0.0000148071
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 20,
+     "rem": 10,
+     "p": 0.0000493569
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 797,
+     "rem": 413,
+     "p": 0.00203844
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 3076,
+     "rem": 1643,
+     "p": 0.00810934
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 6078,
+     "rem": 3306,
+     "p": 0.0163174
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 12092,
+     "rem": 6587,
+     "p": 0.0325114
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 36356,
+     "rem": 20051,
+     "p": 0.0989655
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 42411,
+     "rem": 24108,
+     "p": 0.11899
+    }
+   ],
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 34,
+   "verdict": "skip",
+   "reasons": [
+    "Modeled cash return: about 64¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.297,
+    "drift": 0.419,
+    "richness": 0.337
+   },
+   "tickets_per_day": 947,
+   "days_left": 214,
+   "first_seen": "2026-08-10T06:00:00+00:00",
+   "is_new": false,
+   "rank": 8,
+   "extra": {
+    "state": "NM",
+    "start_date": "2026-08-10",
+    "start_date_iso": "2026-08-10T06:00:00+00:00",
+    "upcoming": false,
+    "top_prize_text": "$15,000",
+    "marked_new": false,
+    "tier_odds": [
+     121200,
+     45450,
+     18180,
+     456.21,
+     118.21,
+     59.82,
+     30.07,
+     10,
+     8.57
+    ],
+    "source_updated_is_read_time": true,
+    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/08/575-1.jpg"
+   }
+  },
+  {
    "id": 680,
    "name": "Gold Rush",
    "cost": 10,
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/06/680.jpg",
    "odds": 3.44,
    "printed": 361660,
-   "sold_pct": 0.421713,
-   "est_remaining": 209143,
-   "est_remaining_low": 209143,
-   "est_remaining_high": 210707,
+   "sold_pct": 0.422883,
+   "est_remaining": 208720,
+   "est_remaining_low": 208720,
+   "est_remaining_high": 210321,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    69714,
-    209143
+    69573,
+    208720
    ],
-   "rtp": 0.600207,
+   "rtp": 0.600034,
    "launch_rtp": 0.604159,
-   "drift": -0.00395204,
+   "drift": -0.00412506,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.97864,
+   "richness": 0.971103,
    "top_label": "$10,000",
    "top_value": 10000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.290696,
-   "p_profit": 0.173145,
-   "p_top": 0.00000956283,
-   "top_one_in": 104572,
+   "p_profit": 0.173122,
+   "p_top": 0.00000958222,
+   "top_one_in": 104360,
    "tiers": [
     {
      "label": "$10,000",
      "value": 10000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000956283
+     "p": 0.00000958222
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 25,
      "rem": 14,
-     "p": 0.0000669398
+     "p": 0.0000670755
     },
     {
      "label": "$500",
      "value": 500,
      "total": 154,
-     "rem": 87,
-     "p": 0.000415983
+     "rem": 86,
+     "p": 0.000412035
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2434,
-     "rem": 1368,
-     "p": 0.00654098
+     "rem": 1366,
+     "p": 0.00654465
     },
     {
      "label": "$50",
      "value": 50,
      "total": 12064,
-     "rem": 6828,
-     "p": 0.0326475
+     "rem": 6812,
+     "p": 0.032637
     },
     {
      "label": "$20",
      "value": 20,
      "total": 12119,
-     "rem": 7009,
-     "p": 0.033513
+     "rem": 6996,
+     "p": 0.0335186
     },
     {
      "label": "$15",
      "value": 15,
      "total": 36136,
-     "rem": 20904,
-     "p": 0.0999508
+     "rem": 20858,
+     "p": 0.0999329
     },
     {
      "label": "$10",
      "value": 10,
      "total": 42198,
-     "rem": 24585,
-     "p": 0.117551
+     "rem": 24540,
+     "p": 0.117574
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 33,
    "verdict": "skip",
    "reasons": [
@@ -1168,11 +1168,11 @@
    ],
    "parts": {
     "value": 0.167,
-    "drift": 0.451,
-    "richness": 0.473
+    "drift": 0.448,
+    "richness": 0.464
    },
    "tickets_per_day": 579,
-   "days_left": 361,
+   "days_left": 360,
    "first_seen": "2026-06-02T06:00:00+00:00",
    "is_new": false,
    "rank": 9,
@@ -1198,45 +1198,446 @@
    }
   },
   {
+   "id": 640,
+   "name": "Spicy Hot Riches",
+   "cost": 5,
+   "img": "https://www.nmlottery.com/wp-content/uploads/2026/08/640.jpg",
+   "odds": 3.66,
+   "printed": 496390,
+   "sold_pct": 0.345991,
+   "est_remaining": 324644,
+   "est_remaining_low": 324644,
+   "est_remaining_high": 326966,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    108215,
+    324644
+   ],
+   "rtp": 0.602759,
+   "launch_rtp": 0.60664,
+   "drift": -0.00388123,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 0.932336,
+   "top_label": "$20,000",
+   "top_value": 20000,
+   "top_rem": 2,
+   "top_total": 3,
+   "p_any": 0.273222,
+   "p_profit": 0.155823,
+   "p_top": 0.00000616059,
+   "top_one_in": 162322,
+   "tiers": [
+    {
+     "label": "$20,000",
+     "value": 20000,
+     "total": 3,
+     "rem": 2,
+     "p": 0.00000616059
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 8,
+     "rem": 5,
+     "p": 0.0000154015
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 30,
+     "rem": 18,
+     "p": 0.0000554453
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 333,
+     "rem": 219,
+     "p": 0.000674585
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 2986,
+     "rem": 1880,
+     "p": 0.00579096
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 8274,
+     "rem": 5344,
+     "p": 0.0164611
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 24794,
+     "rem": 15975,
+     "p": 0.0492077
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 41335,
+     "rem": 27144,
+     "p": 0.0836116
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 57862,
+     "rem": 38113,
+     "p": 0.117399
+    }
+   ],
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 32,
+   "verdict": "skip",
+   "reasons": [
+    "Modeled cash return: about 60¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.176,
+    "drift": 0.451,
+    "richness": 0.415
+   },
+   "tickets_per_day": 926,
+   "days_left": 351,
+   "first_seen": "2026-08-04T06:00:00+00:00",
+   "is_new": false,
+   "rank": 10,
+   "extra": {
+    "state": "NM",
+    "start_date": "2026-08-04",
+    "start_date_iso": "2026-08-04T06:00:00+00:00",
+    "upcoming": false,
+    "top_prize_text": "$20,000",
+    "marked_new": false,
+    "tier_odds": [
+     165360,
+     62010,
+     16536,
+     1489.73,
+     166.14,
+     59.96,
+     20.01,
+     12,
+     8.57
+    ],
+    "source_updated_is_read_time": true,
+    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/08/640.jpg"
+   }
+  },
+  {
+   "id": 690,
+   "name": "$25,000 Grande",
+   "cost": 5,
+   "img": "https://www.nmlottery.com/wp-content/uploads/2026/07/690.jpg",
+   "odds": 3.79,
+   "printed": 500940,
+   "sold_pct": 0.432347,
+   "est_remaining": 284360,
+   "est_remaining_low": 284360,
+   "est_remaining_high": 289541,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    94787,
+    284360
+   ],
+   "rtp": 0.586324,
+   "launch_rtp": 0.588825,
+   "drift": -0.00250133,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 0.988236,
+   "top_label": "$25,000",
+   "top_value": 25000,
+   "top_rem": 2,
+   "top_total": 3,
+   "p_any": 0.263852,
+   "p_profit": 0.128024,
+   "p_top": 0.00000703334,
+   "top_one_in": 142180,
+   "tiers": [
+    {
+     "label": "$25,000",
+     "value": 25000,
+     "total": 3,
+     "rem": 2,
+     "p": 0.00000703334
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 10,
+     "rem": 6,
+     "p": 0.0000211
+    },
+    {
+     "label": "$200",
+     "value": 200,
+     "total": 28,
+     "rem": 15,
+     "p": 0.00005275
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 130,
+     "rem": 70,
+     "p": 0.000246167
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 1702,
+     "rem": 929,
+     "p": 0.00326699
+    },
+    {
+     "label": "$40",
+     "value": 40,
+     "total": 5006,
+     "rem": 2713,
+     "p": 0.00954072
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 8353,
+     "rem": 4626,
+     "p": 0.0162681
+    },
+    {
+     "label": "$15",
+     "value": 15,
+     "total": 16706,
+     "rem": 9317,
+     "p": 0.0327648
+    },
+    {
+     "label": "$10",
+     "value": 10,
+     "total": 33412,
+     "rem": 18727,
+     "p": 0.0658567
+    },
+    {
+     "label": "$5",
+     "value": 5,
+     "total": 66824,
+     "rem": 38624,
+     "p": 0.135828
+    }
+   ],
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 32,
+   "verdict": "skip",
+   "reasons": [
+    "Modeled cash return: about 59¢ per $1 (long-run average)"
+   ],
+   "parts": {
+    "value": 0.121,
+    "drift": 0.469,
+    "richness": 0.485
+   },
+   "tickets_per_day": 845,
+   "days_left": 337,
+   "first_seen": "2026-07-07T06:00:00+00:00",
+   "is_new": false,
+   "rank": 11,
+   "extra": {
+    "state": "NM",
+    "start_date": "2026-07-07",
+    "start_date_iso": "2026-07-07T06:00:00+00:00",
+    "upcoming": false,
+    "top_prize_text": "$25,000",
+    "marked_new": false,
+    "tier_odds": [
+     167060,
+     50118,
+     17899.29,
+     3855.23,
+     294.47,
+     100.12,
+     60,
+     30,
+     15,
+     7.5
+    ],
+    "source_updated_is_read_time": true,
+    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/07/690.jpg"
+   }
+  },
+  {
+   "id": 643,
+   "name": "Cash Bonanza",
+   "cost": 20,
+   "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/643.jpg",
+   "odds": 3.68,
+   "printed": 364780,
+   "sold_pct": 0.535541,
+   "est_remaining": 169425,
+   "est_remaining_low": 169425,
+   "est_remaining_high": 171400,
+   "p_any_is_published": true,
+   "rtp_with_free": null,
+   "free_ticket_assumed_value": null,
+   "top_one_in_range": [
+    84713,
+    338850
+   ],
+   "rtp": 0.605539,
+   "launch_rtp": 0.612982,
+   "drift": -0.00744247,
+   "rtp_is_floor": false,
+   "rtp_is_approx": false,
+   "unknown_prizes": [],
+   "richness": 0.970386,
+   "top_label": "$20,000",
+   "top_value": 20000,
+   "top_rem": 1,
+   "top_total": 3,
+   "p_any": 0.271737,
+   "p_profit": 0.136922,
+   "p_top": 0.00000590232,
+   "top_one_in": 169425,
+   "tiers": [
+    {
+     "label": "$20,000",
+     "value": 20000,
+     "total": 3,
+     "rem": 1,
+     "p": 0.00000590232
+    },
+    {
+     "label": "$1,000",
+     "value": 1000,
+     "total": 8,
+     "rem": 4,
+     "p": 0.0000236093
+    },
+    {
+     "label": "$500",
+     "value": 500,
+     "total": 60,
+     "rem": 27,
+     "p": 0.000159363
+    },
+    {
+     "label": "$200",
+     "value": 200,
+     "total": 1813,
+     "rem": 814,
+     "p": 0.00480449
+    },
+    {
+     "label": "$100",
+     "value": 100,
+     "total": 12156,
+     "rem": 5543,
+     "p": 0.0327165
+    },
+    {
+     "label": "$50",
+     "value": 50,
+     "total": 36473,
+     "rem": 16809,
+     "p": 0.099212
+    },
+    {
+     "label": "$20",
+     "value": 20,
+     "total": 48611,
+     "rem": 22841,
+     "p": 0.134815
+    }
+   ],
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 32,
+   "verdict": "skip",
+   "reasons": [
+    "Modeled cash return: about 61¢ per $1 (long-run average)",
+    "Report shows 1 unclaimed top prize; it may already be sold"
+   ],
+   "parts": {
+    "value": 0.185,
+    "drift": 0.407,
+    "richness": 0.463
+   },
+   "tickets_per_day": 662,
+   "days_left": 256,
+   "first_seen": "2026-04-21T06:00:00+00:00",
+   "is_new": false,
+   "rank": 12,
+   "extra": {
+    "state": "NM",
+    "start_date": "2026-04-21",
+    "start_date_iso": "2026-04-21T06:00:00+00:00",
+    "upcoming": false,
+    "top_prize_text": "$20,000",
+    "marked_new": false,
+    "tier_odds": [
+     121570,
+     45588.75,
+     6078.5,
+     201.16,
+     30,
+     10,
+     7.5
+    ],
+    "source_updated_is_read_time": true,
+    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/04/643.jpg"
+   }
+  },
+  {
    "id": 663,
    "name": "Legends of Lucha Libre®",
    "cost": 5,
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/663-1.jpg",
    "odds": 3.56,
    "printed": 497860,
-   "sold_pct": 0.780732,
-   "est_remaining": 109165,
-   "est_remaining_low": 109165,
-   "est_remaining_high": 116352,
+   "sold_pct": 0.781683,
+   "est_remaining": 108691,
+   "est_remaining_low": 108691,
+   "est_remaining_high": 115923,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    54583,
-    218330
+    54346,
+    217382
    ],
-   "rtp": 0.641772,
+   "rtp": 0.640909,
    "launch_rtp": 0.665765,
-   "drift": -0.0239938,
+   "drift": -0.0248568,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.01347,
+   "richness": 1.01789,
    "top_label": "$25,000",
    "top_value": 25000,
    "top_rem": 1,
    "top_total": 3,
-   "p_any": 0.280896,
-   "p_profit": 0.156653,
-   "p_top": 0.00000916045,
-   "top_one_in": 109165,
+   "p_any": 0.280897,
+   "p_profit": 0.156572,
+   "p_top": 0.00000920039,
+   "top_one_in": 108691,
    "tiers": [
     {
      "label": "$25,000",
      "value": 25000,
      "total": 3,
      "rem": 1,
-     "p": 0.00000916045
+     "p": 0.00000920039
     },
     {
      "label": "$5,000",
@@ -1250,83 +1651,83 @@
      "value": 1000,
      "total": 3,
      "rem": 1,
-     "p": 0.00000916045
+     "p": 0.00000920039
     },
     {
      "label": "$500",
      "value": 500,
      "total": 40,
-     "rem": 5,
-     "p": 0.0000458022
+     "rem": 4,
+     "p": 0.0000368016
     },
     {
      "label": "$100",
      "value": 100,
      "total": 596,
      "rem": 108,
-     "p": 0.000989328
+     "p": 0.000993643
     },
     {
      "label": "$50",
      "value": 50,
      "total": 1678,
-     "rem": 318,
-     "p": 0.00291302
+     "rem": 317,
+     "p": 0.00291652
     },
     {
      "label": "$40",
      "value": 40,
      "total": 4983,
-     "rem": 920,
-     "p": 0.00842761
+     "rem": 915,
+     "p": 0.00841836
     },
     {
      "label": "$20",
      "value": 20,
      "total": 8315,
-     "rem": 1650,
-     "p": 0.0151147
+     "rem": 1637,
+     "p": 0.015061
     },
     {
      "label": "$15",
      "value": 15,
      "total": 16617,
-     "rem": 3300,
-     "p": 0.0302295
+     "rem": 3280,
+     "p": 0.0301773
     },
     {
      "label": "$10",
      "value": 10,
      "total": 49574,
-     "rem": 10798,
-     "p": 0.0989145
+     "rem": 10755,
+     "p": 0.0989502
     },
     {
      "label": "$5",
      "value": 5,
      "total": 58035,
-     "rem": 13563,
-     "p": 0.124243
+     "rem": 13513,
+     "p": 0.124325
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 33,
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 32,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 64¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-2.4 pts)",
+    "Remaining pool is weaker than at launch (-2.5 pts)",
     "Report shows 1 unclaimed top prize; it may already be sold"
    ],
    "parts": {
-    "value": 0.306,
-    "drift": 0.2,
-    "richness": 0.517
+    "value": 0.303,
+    "drift": 0.189,
+    "richness": 0.522
    },
    "tickets_per_day": 667,
-   "days_left": 164,
+   "days_left": 163,
    "first_seen": "2026-04-07T06:00:00+00:00",
    "is_new": false,
-   "rank": 10,
+   "rank": 13,
    "extra": {
     "state": "NM",
     "start_date": "2026-04-07",
@@ -1358,106 +1759,106 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/11/697-1.jpg",
    "odds": 3.45,
    "printed": 366410,
-   "sold_pct": 0.210188,
-   "est_remaining": 289395,
-   "est_remaining_low": 289395,
-   "est_remaining_high": 291243,
+   "sold_pct": 0.212476,
+   "est_remaining": 288557,
+   "est_remaining_low": 288557,
+   "est_remaining_high": 290548,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    96465,
-    289395
+    96186,
+    288557
    ],
-   "rtp": 0.597788,
+   "rtp": 0.597669,
    "launch_rtp": 0.604036,
-   "drift": -0.00624797,
+   "drift": -0.00636772,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.984763,
+   "richness": 0.971947,
    "top_label": "$25,000",
    "top_value": 25000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.289853,
-   "p_profit": 0.172595,
-   "p_top": 0.00000691097,
-   "top_one_in": 144698,
+   "p_profit": 0.172534,
+   "p_top": 0.00000693104,
+   "top_one_in": 144279,
    "tiers": [
     {
      "label": "$25,000",
      "value": 25000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000691097
+     "p": 0.00000693104
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 6,
      "rem": 6,
-     "p": 0.0000207329
+     "p": 0.0000207931
     },
     {
      "label": "$500",
      "value": 500,
      "total": 72,
-     "rem": 55,
-     "p": 0.000190052
+     "rem": 54,
+     "p": 0.000187138
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2421,
-     "rem": 1846,
-     "p": 0.00637882
+     "rem": 1845,
+     "p": 0.00639388
     },
     {
      "label": "$50",
      "value": 50,
      "total": 12201,
-     "rem": 9436,
-     "p": 0.032606
+     "rem": 9397,
+     "p": 0.0325655
     },
     {
      "label": "$20",
      "value": 20,
      "total": 12206,
-     "rem": 9537,
-     "p": 0.032955
+     "rem": 9501,
+     "p": 0.0329259
     },
     {
      "label": "$15",
      "value": 15,
      "total": 36604,
-     "rem": 29066,
-     "p": 0.100437
+     "rem": 28981,
+     "p": 0.100434
     },
     {
      "label": "$10",
      "value": 10,
      "total": 42692,
-     "rem": 33934,
-     "p": 0.117258
+     "rem": 33853,
+     "p": 0.117318
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 32,
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 31,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 60¢ per $1 (long-run average)"
    ],
    "parts": {
     "value": 0.159,
-    "drift": 0.422,
-    "richness": 0.481
+    "drift": 0.42,
+    "richness": 0.465
    },
    "tickets_per_day": 1676,
-   "days_left": 173,
+   "days_left": 172,
    "first_seen": "2026-11-03T07:00:00+00:00",
    "is_new": false,
-   "rank": 11,
+   "rank": 14,
    "extra": {
     "state": "NM",
     "start_date": "2026-11-03",
@@ -1480,514 +1881,113 @@
    }
   },
   {
-   "id": 640,
-   "name": "Spicy Hot Riches",
-   "cost": 5,
-   "img": "https://www.nmlottery.com/wp-content/uploads/2026/08/640.jpg",
-   "odds": 3.66,
-   "printed": 496390,
-   "sold_pct": 0.344759,
-   "est_remaining": 325255,
-   "est_remaining_low": 325255,
-   "est_remaining_high": 327558,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    108418,
-    325255
-   ],
-   "rtp": 0.602869,
-   "launch_rtp": 0.60664,
-   "drift": -0.00377142,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.930584,
-   "top_label": "$20,000",
-   "top_value": 20000,
-   "top_rem": 2,
-   "top_total": 3,
-   "p_any": 0.273223,
-   "p_profit": 0.155832,
-   "p_top": 0.00000614902,
-   "top_one_in": 162628,
-   "tiers": [
-    {
-     "label": "$20,000",
-     "value": 20000,
-     "total": 3,
-     "rem": 2,
-     "p": 0.00000614902
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 8,
-     "rem": 5,
-     "p": 0.0000153726
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 30,
-     "rem": 18,
-     "p": 0.0000553412
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 333,
-     "rem": 221,
-     "p": 0.000679467
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 2986,
-     "rem": 1886,
-     "p": 0.00579853
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 8274,
-     "rem": 5358,
-     "p": 0.0164732
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 24794,
-     "rem": 16002,
-     "p": 0.0491983
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 41335,
-     "rem": 27193,
-     "p": 0.0836052
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 57862,
-     "rem": 38182,
-     "p": 0.117391
-    }
-   ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 32,
-   "verdict": "skip",
-   "reasons": [
-    "Modeled cash return: about 60¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.176,
-    "drift": 0.453,
-    "richness": 0.413
-   },
-   "tickets_per_day": 926,
-   "days_left": 351,
-   "first_seen": "2026-08-04T06:00:00+00:00",
-   "is_new": false,
-   "rank": 12,
-   "extra": {
-    "state": "NM",
-    "start_date": "2026-08-04",
-    "start_date_iso": "2026-08-04T06:00:00+00:00",
-    "upcoming": false,
-    "top_prize_text": "$20,000",
-    "marked_new": false,
-    "tier_odds": [
-     165360,
-     62010,
-     16536,
-     1489.73,
-     166.14,
-     59.96,
-     20.01,
-     12,
-     8.57
-    ],
-    "source_updated_is_read_time": true,
-    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/08/640.jpg"
-   }
-  },
-  {
-   "id": 690,
-   "name": "$25,000 Grande",
-   "cost": 5,
-   "img": "https://www.nmlottery.com/wp-content/uploads/2026/07/690.jpg",
-   "odds": 3.79,
-   "printed": 500940,
-   "sold_pct": 0.430902,
-   "est_remaining": 285084,
-   "est_remaining_low": 285084,
-   "est_remaining_high": 290186,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    95028,
-    285084
-   ],
-   "rtp": 0.586441,
-   "launch_rtp": 0.588825,
-   "drift": -0.00238382,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.985727,
-   "top_label": "$25,000",
-   "top_value": 25000,
-   "top_rem": 2,
-   "top_total": 3,
-   "p_any": 0.263852,
-   "p_profit": 0.128068,
-   "p_top": 0.00000701548,
-   "top_one_in": 142542,
-   "tiers": [
-    {
-     "label": "$25,000",
-     "value": 25000,
-     "total": 3,
-     "rem": 2,
-     "p": 0.00000701548
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 10,
-     "rem": 6,
-     "p": 0.0000210464
-    },
-    {
-     "label": "$200",
-     "value": 200,
-     "total": 28,
-     "rem": 15,
-     "p": 0.0000526161
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 130,
-     "rem": 71,
-     "p": 0.000249049
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 1702,
-     "rem": 931,
-     "p": 0.0032657
-    },
-    {
-     "label": "$40",
-     "value": 40,
-     "total": 5006,
-     "rem": 2723,
-     "p": 0.00955157
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 8353,
-     "rem": 4649,
-     "p": 0.0163075
-    },
-    {
-     "label": "$15",
-     "value": 15,
-     "total": 16706,
-     "rem": 9339,
-     "p": 0.0327588
-    },
-    {
-     "label": "$10",
-     "value": 10,
-     "total": 33412,
-     "rem": 18774,
-     "p": 0.0658543
-    },
-    {
-     "label": "$5",
-     "value": 5,
-     "total": 66824,
-     "rem": 38710,
-     "p": 0.135785
-    }
-   ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 32,
-   "verdict": "skip",
-   "reasons": [
-    "Modeled cash return: about 59¢ per $1 (long-run average)"
-   ],
-   "parts": {
-    "value": 0.121,
-    "drift": 0.47,
-    "richness": 0.482
-   },
-   "tickets_per_day": 845,
-   "days_left": 337,
-   "first_seen": "2026-07-07T06:00:00+00:00",
-   "is_new": false,
-   "rank": 13,
-   "extra": {
-    "state": "NM",
-    "start_date": "2026-07-07",
-    "start_date_iso": "2026-07-07T06:00:00+00:00",
-    "upcoming": false,
-    "top_prize_text": "$25,000",
-    "marked_new": false,
-    "tier_odds": [
-     167060,
-     50118,
-     17899.29,
-     3855.23,
-     294.47,
-     100.12,
-     60,
-     30,
-     15,
-     7.5
-    ],
-    "source_updated_is_read_time": true,
-    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/07/690.jpg"
-   }
-  },
-  {
-   "id": 643,
-   "name": "Cash Bonanza",
-   "cost": 20,
-   "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/643.jpg",
-   "odds": 3.68,
-   "printed": 364780,
-   "sold_pct": 0.534492,
-   "est_remaining": 169808,
-   "est_remaining_low": 169808,
-   "est_remaining_high": 171791,
-   "p_any_is_published": true,
-   "rtp_with_free": null,
-   "free_ticket_assumed_value": null,
-   "top_one_in_range": [
-    84904,
-    339616
-   ],
-   "rtp": 0.605481,
-   "launch_rtp": 0.612982,
-   "drift": -0.0075009,
-   "rtp_is_floor": false,
-   "rtp_is_approx": false,
-   "unknown_prizes": [],
-   "richness": 0.968199,
-   "top_label": "$20,000",
-   "top_value": 20000,
-   "top_rem": 1,
-   "top_total": 3,
-   "p_any": 0.271736,
-   "p_profit": 0.136919,
-   "p_top": 0.000005889,
-   "top_one_in": 169808,
-   "tiers": [
-    {
-     "label": "$20,000",
-     "value": 20000,
-     "total": 3,
-     "rem": 1,
-     "p": 0.000005889
-    },
-    {
-     "label": "$1,000",
-     "value": 1000,
-     "total": 8,
-     "rem": 4,
-     "p": 0.000023556
-    },
-    {
-     "label": "$500",
-     "value": 500,
-     "total": 60,
-     "rem": 27,
-     "p": 0.000159003
-    },
-    {
-     "label": "$200",
-     "value": 200,
-     "total": 1813,
-     "rem": 815,
-     "p": 0.00479954
-    },
-    {
-     "label": "$100",
-     "value": 100,
-     "total": 12156,
-     "rem": 5556,
-     "p": 0.0327193
-    },
-    {
-     "label": "$50",
-     "value": 50,
-     "total": 36473,
-     "rem": 16847,
-     "p": 0.0992121
-    },
-    {
-     "label": "$20",
-     "value": 20,
-     "total": 48611,
-     "rem": 22893,
-     "p": 0.134817
-    }
-   ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 32,
-   "verdict": "skip",
-   "reasons": [
-    "Modeled cash return: about 61¢ per $1 (long-run average)",
-    "Report shows 1 unclaimed top prize; it may already be sold"
-   ],
-   "parts": {
-    "value": 0.185,
-    "drift": 0.406,
-    "richness": 0.46
-   },
-   "tickets_per_day": 662,
-   "days_left": 257,
-   "first_seen": "2026-04-21T06:00:00+00:00",
-   "is_new": false,
-   "rank": 14,
-   "extra": {
-    "state": "NM",
-    "start_date": "2026-04-21",
-    "start_date_iso": "2026-04-21T06:00:00+00:00",
-    "upcoming": false,
-    "top_prize_text": "$20,000",
-    "marked_new": false,
-    "tier_odds": [
-     121570,
-     45588.75,
-     6078.5,
-     201.16,
-     30,
-     10,
-     7.5
-    ],
-    "source_updated_is_read_time": true,
-    "image_url": "https://www.nmlottery.com/wp-content/uploads/2026/04/643.jpg"
-   }
-  },
-  {
    "id": 703,
    "name": "Cosmic Crossword",
    "cost": 3,
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/12/703.jpg",
    "odds": 3.88,
    "printed": 1614500,
-   "sold_pct": 0.0359955,
-   "est_remaining": 1556385,
-   "est_remaining_low": 1556385,
-   "est_remaining_high": 1556385,
+   "sold_pct": 0.0369977,
+   "est_remaining": 1554767,
+   "est_remaining_low": 1554767,
+   "est_remaining_high": 1554767,
    "p_any_is_published": true,
-   "rtp_with_free": 0.62146,
+   "rtp_with_free": 0.621436,
    "free_ticket_assumed_value": 3,
    "top_one_in_range": [
-    389096,
-    778193
+    388692,
+    777384
    ],
-   "rtp": 0.501202,
+   "rtp": 0.501165,
    "launch_rtp": 0.502692,
-   "drift": -0.00149023,
+   "drift": -0.00152714,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$3 FREE TICKET"
    ],
-   "richness": 0.993872,
+   "richness": 0.993731,
    "top_label": "$10,000",
    "top_value": 10000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.257731,
-   "p_profit": 0.137474,
-   "p_top": 0.00000192754,
-   "top_one_in": 518795,
+   "p_profit": 0.13746,
+   "p_top": 0.00000192955,
+   "top_one_in": 518256,
    "tiers": [
     {
      "label": "$10,000",
      "value": 10000,
      "total": 3,
      "rem": 3,
-     "p": 0.00000192754
+     "p": 0.00000192955
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 8,
      "rem": 8,
-     "p": 0.00000514012
+     "p": 0.00000514547
     },
     {
      "label": "$100",
      "value": 100,
      "total": 872,
-     "rem": 835,
-     "p": 0.0005365
+     "rem": 834,
+     "p": 0.000536415
     },
     {
      "label": "$50",
      "value": 50,
      "total": 3260,
-     "rem": 3121,
-     "p": 0.00200529
+     "rem": 3116,
+     "p": 0.00200416
     },
     {
      "label": "$30",
      "value": 30,
      "total": 8614,
-     "rem": 8252,
-     "p": 0.00530203
+     "rem": 8246,
+     "p": 0.00530369
     },
     {
      "label": "$20",
      "value": 20,
      "total": 16169,
-     "rem": 15469,
-     "p": 0.00993906
+     "rem": 15451,
+     "p": 0.00993782
     },
     {
      "label": "$15",
      "value": 15,
      "total": 32245,
-     "rem": 30948,
-     "p": 0.0198845
+     "rem": 30912,
+     "p": 0.0198821
     },
     {
      "label": "$10",
      "value": 10,
      "total": 48443,
-     "rem": 46570,
-     "p": 0.0299219
+     "rem": 46512,
+     "p": 0.0299157
     },
     {
      "label": "$5",
      "value": 5,
      "total": 112937,
-     "rem": 108756,
-     "p": 0.0698773
+     "rem": 108637,
+     "p": 0.0698735
     },
     {
      "label": "$3 FREE TICKET",
      "value": null,
      "total": 193556,
-     "rem": 187167,
-     "p": 0.120258
+     "rem": 186993,
+     "p": 0.120271
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 27,
    "verdict": "skip",
    "reasons": [
@@ -2000,7 +2000,7 @@
     "richness": 0.492
    },
    "tickets_per_day": 763,
-   "days_left": 2040,
+   "days_left": 2038,
    "first_seen": "2026-12-01T07:00:00+00:00",
    "is_new": true,
    "rank": 15,
@@ -2034,100 +2034,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/11/704.jpg",
    "odds": 3.89,
    "printed": 614180,
-   "sold_pct": 0.0953904,
-   "est_remaining": 555593,
-   "est_remaining_low": 555593,
-   "est_remaining_high": 556964,
+   "sold_pct": 0.0973475,
+   "est_remaining": 554391,
+   "est_remaining_low": 554391,
+   "est_remaining_high": 555704,
    "p_any_is_published": true,
-   "rtp_with_free": 0.606426,
+   "rtp_with_free": 0.60639,
    "free_ticket_assumed_value": 5,
    "top_one_in_range": [
-    138898,
-    277797
+    138598,
+    277196
    ],
-   "rtp": 0.539272,
+   "rtp": 0.539239,
    "launch_rtp": 0.539392,
-   "drift": -0.000119908,
+   "drift": -0.000153809,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$5 FREE TICKET"
    ],
-   "richness": 0.984084,
+   "richness": 0.984752,
    "top_label": "$30,000",
    "top_value": 30000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.257071,
-   "p_profit": 0.139791,
-   "p_top": 0.00000539964,
-   "top_one_in": 185198,
+   "p_profit": 0.139798,
+   "p_top": 0.00000541134,
+   "top_one_in": 184797,
    "tiers": [
     {
      "label": "$30,000",
      "value": 30000,
      "total": 3,
      "rem": 3,
-     "p": 0.00000539964
+     "p": 0.00000541134
     },
     {
      "label": "$500",
      "value": 500,
      "total": 40,
-     "rem": 35,
-     "p": 0.0000629958
+     "rem": 34,
+     "p": 0.0000613286
     },
     {
      "label": "$100",
      "value": 100,
      "total": 713,
      "rem": 635,
-     "p": 0.00114292
+     "p": 0.0011454
     },
     {
      "label": "$40",
      "value": 40,
      "total": 8743,
-     "rem": 7805,
-     "p": 0.0140481
+     "rem": 7787,
+     "p": 0.014046
     },
     {
      "label": "$20",
      "value": 20,
      "total": 10221,
-     "rem": 9164,
-     "p": 0.0164941
+     "rem": 9148,
+     "p": 0.016501
     },
     {
      "label": "$15",
      "value": 15,
      "total": 20475,
-     "rem": 18420,
-     "p": 0.0331538
+     "rem": 18382,
+     "p": 0.0331571
     },
     {
      "label": "$10",
      "value": 10,
      "total": 46030,
-     "rem": 41605,
-     "p": 0.074884
+     "rem": 41514,
+     "p": 0.0748822
     },
     {
      "label": "$5",
      "value": 5,
      "total": 30711,
-     "rem": 27850,
-     "p": 0.0501266
+     "rem": 27787,
+     "p": 0.0501217
     },
     {
      "label": "$5 FREE TICKET",
      "value": null,
      "total": 40952,
-     "rem": 37310,
-     "p": 0.0671535
+     "rem": 37228,
+     "p": 0.0671512
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 27,
    "verdict": "skip",
    "reasons": [
@@ -2136,11 +2136,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.499,
-    "richness": 0.48
+    "drift": 0.498,
+    "richness": 0.481
    },
    "tickets_per_day": 1787,
-   "days_left": 311,
+   "days_left": 310,
    "first_seen": "2026-11-23T07:00:00+00:00",
    "is_new": false,
    "rank": 16,
@@ -2173,91 +2173,91 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/679.jpg",
    "odds": 3.45,
    "printed": 377010,
-   "sold_pct": 0.639748,
-   "est_remaining": 135819,
-   "est_remaining_low": 135819,
-   "est_remaining_high": 142206,
+   "sold_pct": 0.640992,
+   "est_remaining": 135349,
+   "est_remaining_low": 135349,
+   "est_remaining_high": 141785,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    45273,
-    135819
+    45116,
+    135349
    ],
-   "rtp": 0.582555,
+   "rtp": 0.582631,
    "launch_rtp": 0.600422,
-   "drift": -0.017867,
+   "drift": -0.0177909,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.01781,
+   "richness": 1.02133,
    "top_label": "$20,000",
    "top_value": 20000,
    "top_rem": 2,
    "top_total": 3,
-   "p_any": 0.289856,
-   "p_profit": 0.167885,
-   "p_top": 0.0000147255,
-   "top_one_in": 67909.5,
+   "p_any": 0.289858,
+   "p_profit": 0.167825,
+   "p_top": 0.0000147766,
+   "top_one_in": 67674.5,
    "tiers": [
     {
      "label": "$20,000",
      "value": 20000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000147255
+     "p": 0.0000147766
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 6,
      "rem": 2,
-     "p": 0.0000147255
+     "p": 0.0000147766
     },
     {
      "label": "$500",
      "value": 500,
      "total": 81,
      "rem": 29,
-     "p": 0.000213519
+     "p": 0.000214261
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2502,
-     "rem": 773,
-     "p": 0.0056914
+     "rem": 769,
+     "p": 0.00568161
     },
     {
      "label": "$50",
      "value": 50,
      "total": 12553,
-     "rem": 3776,
-     "p": 0.0278017
+     "rem": 3765,
+     "p": 0.027817
     },
     {
      "label": "$20",
      "value": 20,
      "total": 12577,
-     "rem": 4332,
-     "p": 0.0318954
+     "rem": 4309,
+     "p": 0.0318362
     },
     {
      "label": "$15",
      "value": 15,
      "total": 37638,
-     "rem": 13888,
-     "p": 0.102254
+     "rem": 13839,
+     "p": 0.102247
     },
     {
      "label": "$10",
      "value": 10,
      "total": 43919,
-     "rem": 16566,
-     "p": 0.121971
+     "rem": 16517,
+     "p": 0.122033
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 26,
    "verdict": "skip",
    "reasons": [
@@ -2266,11 +2266,11 @@
    ],
    "parts": {
     "value": 0.109,
-    "drift": 0.277,
-    "richness": 0.522
+    "drift": 0.278,
+    "richness": 0.527
    },
    "tickets_per_day": 673,
-   "days_left": 202,
+   "days_left": 201,
    "first_seen": "2026-04-07T06:00:00+00:00",
    "is_new": false,
    "rank": 17,
@@ -2302,107 +2302,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/11/698-1.jpg",
    "odds": 4.8,
    "printed": 613210,
-   "sold_pct": 0.16935,
-   "est_remaining": 509363,
-   "est_remaining_low": 509363,
-   "est_remaining_high": 511937,
+   "sold_pct": 0.172207,
+   "est_remaining": 507611,
+   "est_remaining_low": 507611,
+   "est_remaining_high": 510352,
    "p_any_is_published": true,
-   "rtp_with_free": 0.567081,
+   "rtp_with_free": 0.56666,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    127341,
-    254682
+    126903,
+    253806
    ],
-   "rtp": 0.503285,
+   "rtp": 0.502842,
    "launch_rtp": 0.509352,
-   "drift": -0.00606695,
+   "drift": -0.00651068,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.975021,
+   "richness": 0.968818,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.208335,
-   "p_profit": 0.0842994,
-   "p_top": 0.00000588971,
-   "top_one_in": 169788,
+   "p_profit": 0.0842555,
+   "p_top": 0.00000591004,
+   "top_one_in": 169204,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 3,
-     "p": 0.00000588971
+     "p": 0.00000591004
     },
     {
      "label": "$100",
      "value": 100,
      "total": 86,
      "rem": 69,
-     "p": 0.000135463
+     "p": 0.000135931
     },
     {
      "label": "$50",
      "value": 50,
      "total": 416,
-     "rem": 337,
-     "p": 0.000661611
+     "rem": 333,
+     "p": 0.000656014
     },
     {
      "label": "$40",
      "value": 40,
      "total": 618,
-     "rem": 518,
-     "p": 0.00101696
+     "rem": 514,
+     "p": 0.00101259
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2042,
-     "rem": 1636,
-     "p": 0.00321185
+     "rem": 1633,
+     "p": 0.00321703
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6126,
-     "rem": 4967,
-     "p": 0.0097514
+     "rem": 4944,
+     "p": 0.00973974
     },
     {
      "label": "$5",
      "value": 5,
      "total": 10202,
-     "rem": 8331,
-     "p": 0.0163557
+     "rem": 8301,
+     "p": 0.0163531
     },
     {
      "label": "$2",
      "value": 2,
      "total": 32678,
-     "rem": 27078,
-     "p": 0.0531605
+     "rem": 26972,
+     "p": 0.0531352
     },
     {
      "label": "$1",
      "value": 1,
      "total": 36754,
-     "rem": 30684,
-     "p": 0.0602399
+     "rem": 30589,
+     "p": 0.0602607
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 38828,
-     "rem": 32495,
-     "p": 0.0637954
+     "rem": 32395,
+     "p": 0.0638186
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 24,
    "verdict": "skip",
    "reasons": [
@@ -2411,11 +2411,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.424,
-    "richness": 0.469
+    "drift": 0.419,
+    "richness": 0.461
    },
    "tickets_per_day": 1961,
-   "days_left": 260,
+   "days_left": 259,
    "first_seen": "2026-11-03T07:00:00+00:00",
    "is_new": false,
    "rank": 18,
@@ -2449,114 +2449,114 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/08/691.jpg",
    "odds": 2.98,
    "printed": 313110,
-   "sold_pct": 0.30908,
-   "est_remaining": 216334,
-   "est_remaining_low": 216334,
-   "est_remaining_high": 221300,
+   "sold_pct": 0.31026,
+   "est_remaining": 215965,
+   "est_remaining_low": 215965,
+   "est_remaining_high": 220940,
    "p_any_is_published": true,
-   "rtp_with_free": 0.623077,
+   "rtp_with_free": 0.623112,
    "free_ticket_assumed_value": 15,
    "top_one_in_range": [
-    72111,
-    216334
+    71988,
+    215965
    ],
-   "rtp": 0.571661,
+   "rtp": 0.571668,
    "launch_rtp": 0.58492,
-   "drift": -0.0132593,
+   "drift": -0.0132519,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$15 FREE TICKET"
    ],
-   "richness": 0.940774,
+   "richness": 0.942384,
    "top_label": "$25,000",
    "top_value": 25000,
    "top_rem": 2,
    "top_total": 4,
-   "p_any": 0.335569,
-   "p_profit": 0.233033,
-   "p_top": 0.00000924496,
-   "top_one_in": 108167,
+   "p_any": 0.335568,
+   "p_profit": 0.233001,
+   "p_top": 0.00000926076,
+   "top_one_in": 107983,
    "tiers": [
     {
      "label": "$25,000",
      "value": 25000,
      "total": 4,
      "rem": 2,
-     "p": 0.00000924496
+     "p": 0.00000926076
     },
     {
      "label": "$5,000",
      "value": 5000,
      "total": 6,
      "rem": 3,
-     "p": 0.0000138674
+     "p": 0.0000138911
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 10,
      "rem": 8,
-     "p": 0.0000369799
+     "p": 0.000037043
     },
     {
      "label": "$500",
      "value": 500,
      "total": 54,
      "rem": 36,
-     "p": 0.000166409
+     "p": 0.000166694
     },
     {
      "label": "$200",
      "value": 200,
      "total": 537,
      "rem": 362,
-     "p": 0.00167334
+     "p": 0.0016762
     },
     {
      "label": "$100",
      "value": 100,
      "total": 2830,
-     "rem": 1900,
-     "p": 0.00878272
+     "rem": 1896,
+     "p": 0.0087792
     },
     {
      "label": "$50",
      "value": 50,
      "total": 7820,
-     "rem": 5315,
-     "p": 0.0245685
+     "rem": 5306,
+     "p": 0.0245688
     },
     {
      "label": "$30",
      "value": 30,
      "total": 31336,
-     "rem": 21427,
-     "p": 0.0990459
+     "rem": 21385,
+     "p": 0.0990207
     },
     {
      "label": "$20",
      "value": 20,
      "total": 31199,
-     "rem": 21360,
-     "p": 0.0987362
+     "rem": 21322,
+     "p": 0.098729
     },
     {
      "label": "$15",
      "value": 15,
      "total": 15647,
-     "rem": 11059,
-     "p": 0.05112
+     "rem": 11041,
+     "p": 0.051124
     },
     {
      "label": "$15 FREE TICKET",
      "value": null,
      "total": 15627,
-     "rem": 11123,
-     "p": 0.0514159
+     "rem": 11110,
+     "p": 0.0514435
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 24,
    "verdict": "skip",
    "reasons": [
@@ -2566,7 +2566,7 @@
    "parts": {
     "value": 0.072,
     "drift": 0.334,
-    "richness": 0.426
+    "richness": 0.428
    },
    "tickets_per_day": 621,
    "days_left": 348,
@@ -2604,103 +2604,103 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/10/696.jpg",
    "odds": 3.62,
    "printed": 249190,
-   "sold_pct": 0.451755,
-   "est_remaining": 136617,
-   "est_remaining_low": 136617,
-   "est_remaining_high": 141603,
+   "sold_pct": 0.455982,
+   "est_remaining": 135564,
+   "est_remaining_low": 135564,
+   "est_remaining_high": 140599,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    45539,
-    136617
+    45188,
+    135564
    ],
-   "rtp": 0.582702,
+   "rtp": 0.58202,
    "launch_rtp": 0.595891,
-   "drift": -0.0131887,
+   "drift": -0.0138704,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.861334,
+   "richness": 0.868027,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.276239,
-   "p_profit": 0.137962,
-   "p_top": 0.0000146395,
-   "top_one_in": 68308.5,
+   "p_profit": 0.137876,
+   "p_top": 0.0000147532,
+   "top_one_in": 67782,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000146395
+     "p": 0.0000147532
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 5,
      "rem": 3,
-     "p": 0.0000219592
+     "p": 0.0000221298
     },
     {
      "label": "$500",
      "value": 500,
      "total": 28,
      "rem": 12,
-     "p": 0.0000878368
+     "p": 0.0000885191
     },
     {
      "label": "$100",
      "value": 100,
      "total": 217,
-     "rem": 119,
-     "p": 0.000871048
+     "rem": 116,
+     "p": 0.000855684
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2101,
-     "rem": 1056,
-     "p": 0.00772964
+     "rem": 1040,
+     "p": 0.00767165
     },
     {
      "label": "$20",
      "value": 20,
      "total": 8310,
-     "rem": 4332,
-     "p": 0.0317091
+     "rem": 4294,
+     "p": 0.0316751
     },
     {
      "label": "$10",
      "value": 10,
      "total": 24928,
-     "rem": 13324,
-     "p": 0.0975281
+     "rem": 13224,
+     "p": 0.097548
     },
     {
      "label": "$5",
      "value": 5,
      "total": 33244,
-     "rem": 18891,
-     "p": 0.138277
+     "rem": 18757,
+     "p": 0.138363
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 23,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 58¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.109,
-    "drift": 0.335,
-    "richness": 0.327
+    "value": 0.107,
+    "drift": 0.327,
+    "richness": 0.335
    },
    "tickets_per_day": 1316,
-   "days_left": 104,
+   "days_left": 103,
    "first_seen": "2026-10-06T06:00:00+00:00",
    "is_new": false,
    "rank": 20,
@@ -2732,138 +2732,138 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/09/692.jpg",
    "odds": 3.89,
    "printed": 497850,
-   "sold_pct": 0.535786,
-   "est_remaining": 231109,
-   "est_remaining_low": 231109,
-   "est_remaining_high": 235746,
+   "sold_pct": 0.537927,
+   "est_remaining": 230043,
+   "est_remaining_low": 230043,
+   "est_remaining_high": 234663,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    77036,
-    231109
+    76681,
+    230043
    ],
-   "rtp": 0.561142,
+   "rtp": 0.56085,
    "launch_rtp": 0.568404,
-   "drift": -0.00726199,
+   "drift": -0.00755392,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.891385,
+   "richness": 0.895515,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.257069,
-   "p_profit": 0.134625,
-   "p_top": 0.00000865393,
-   "top_one_in": 115555,
+   "p_profit": 0.134623,
+   "p_top": 0.00000869403,
+   "top_one_in": 115022,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000865393
+     "p": 0.00000869403
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 6,
      "rem": 2,
-     "p": 0.00000865393
+     "p": 0.00000869403
     },
     {
      "label": "$500",
      "value": 500,
      "total": 20,
      "rem": 8,
-     "p": 0.0000346157
+     "p": 0.0000347761
     },
     {
      "label": "$250",
      "value": 250,
      "total": 68,
      "rem": 32,
-     "p": 0.000138463
+     "p": 0.000139104
     },
     {
      "label": "$100",
      "value": 100,
      "total": 195,
-     "rem": 84,
-     "p": 0.000363465
+     "rem": 82,
+     "p": 0.000356455
     },
     {
      "label": "$50",
      "value": 50,
      "total": 672,
-     "rem": 298,
-     "p": 0.00128943
+     "rem": 293,
+     "p": 0.00127367
     },
     {
      "label": "$30",
      "value": 30,
      "total": 2518,
-     "rem": 1089,
-     "p": 0.00471206
+     "rem": 1085,
+     "p": 0.00471651
     },
     {
      "label": "$20",
      "value": 20,
      "total": 4980,
-     "rem": 2327,
-     "p": 0.0100688
+     "rem": 2312,
+     "p": 0.0100503
     },
     {
      "label": "$15",
      "value": 15,
      "total": 4980,
-     "rem": 2175,
-     "p": 0.00941114
+     "rem": 2167,
+     "p": 0.00941998
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9960,
-     "rem": 4416,
-     "p": 0.0191079
+     "rem": 4398,
+     "p": 0.0191182
     },
     {
      "label": "$6",
      "value": 6,
      "total": 19920,
-     "rem": 9073,
-     "p": 0.0392585
+     "rem": 9039,
+     "p": 0.0392927
     },
     {
      "label": "$4",
      "value": 4,
      "total": 24900,
-     "rem": 11607,
-     "p": 0.0502231
+     "rem": 11549,
+     "p": 0.0502037
     },
     {
      "label": "$3",
      "value": 3,
      "total": 59760,
-     "rem": 28298,
-     "p": 0.122444
+     "rem": 28168,
+     "p": 0.122447
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 23,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 56¢ per $1 (long-run average)"
    ],
    "parts": {
-    "value": 0.037,
-    "drift": 0.409,
-    "richness": 0.364
+    "value": 0.036,
+    "drift": 0.406,
+    "richness": 0.369
    },
    "tickets_per_day": 1400,
-   "days_left": 165,
+   "days_left": 164,
    "first_seen": "2026-09-01T06:00:00+00:00",
    "is_new": false,
    "rank": 21,
@@ -2900,107 +2900,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/07/688.jpg",
    "odds": 3.99,
    "printed": 493490,
-   "sold_pct": 0.466385,
-   "est_remaining": 263334,
-   "est_remaining_low": 263334,
-   "est_remaining_high": 267951,
+   "sold_pct": 0.467873,
+   "est_remaining": 262599,
+   "est_remaining_low": 262599,
+   "est_remaining_high": 267388,
    "p_any_is_published": true,
-   "rtp_with_free": 0.582226,
+   "rtp_with_free": 0.581939,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": [
-    65834,
-    131667
+    65650,
+    131300
    ],
-   "rtp": 0.53442,
+   "rtp": 0.534136,
    "launch_rtp": 0.541069,
-   "drift": -0.00664855,
+   "drift": -0.00693302,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.927514,
+   "richness": 0.924667,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.250625,
-   "p_profit": 0.121488,
-   "p_top": 0.0000113924,
-   "top_one_in": 87778,
+   "p_profit": 0.121436,
+   "p_top": 0.0000114243,
+   "top_one_in": 87533,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 3,
      "rem": 3,
-     "p": 0.0000113924
+     "p": 0.0000114243
     },
     {
      "label": "$100",
      "value": 100,
      "total": 196,
-     "rem": 92,
-     "p": 0.000349366
+     "rem": 91,
+     "p": 0.000346536
     },
     {
      "label": "$50",
      "value": 50,
      "total": 492,
-     "rem": 247,
-     "p": 0.000937972
+     "rem": 246,
+     "p": 0.00093679
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1350,
-     "rem": 655,
-     "p": 0.00248734
+     "rem": 652,
+     "p": 0.00248287
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3288,
-     "rem": 1630,
-     "p": 0.00618986
+     "rem": 1625,
+     "p": 0.00618814
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9872,
-     "rem": 4961,
-     "p": 0.0188392
+     "rem": 4943,
+     "p": 0.0188234
     },
     {
      "label": "$5",
      "value": 5,
      "total": 19728,
-     "rem": 10228,
-     "p": 0.0388404
+     "rem": 10193,
+     "p": 0.0388158
     },
     {
      "label": "$3",
      "value": 3,
      "total": 26272,
-     "rem": 14176,
-     "p": 0.0538328
+     "rem": 14136,
+     "p": 0.0538311
     },
     {
      "label": "$2",
      "value": 2,
      "total": 39444,
-     "rem": 21417,
-     "p": 0.0813302
+     "rem": 21372,
+     "p": 0.0813864
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 23036,
-     "rem": 12589,
-     "p": 0.0478062
+     "rem": 12553,
+     "p": 0.0478029
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 23,
    "verdict": "skip",
    "reasons": [
@@ -3009,11 +3009,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.417,
-    "richness": 0.409
+    "drift": 0.413,
+    "richness": 0.406
    },
    "tickets_per_day": 890,
-   "days_left": 296,
+   "days_left": 295,
    "first_seen": "2026-07-07T06:00:00+00:00",
    "is_new": false,
    "rank": 22,
@@ -3047,39 +3047,39 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/02/618.jpg",
    "odds": 3.85,
    "printed": 986450,
-   "sold_pct": 0.928074,
-   "est_remaining": 70952,
-   "est_remaining_low": 70952,
-   "est_remaining_high": 106076,
+   "sold_pct": 0.928086,
+   "est_remaining": 70940,
+   "est_remaining_low": 70940,
+   "est_remaining_high": 106059,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    35476,
-    141904
+    35470,
+    141880
    ],
-   "rtp": 0.564396,
+   "rtp": 0.564322,
    "launch_rtp": 0.66452,
-   "drift": -0.100125,
+   "drift": -0.100198,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 1.1586,
+   "richness": 1.15878,
    "top_label": "$50,000",
    "top_value": 50000,
    "top_rem": 1,
    "top_total": 3,
-   "p_any": 0.259739,
-   "p_profit": 0.0852971,
-   "p_top": 0.000014094,
-   "top_one_in": 70952,
+   "p_any": 0.259741,
+   "p_profit": 0.0852974,
+   "p_top": 0.0000140964,
+   "top_one_in": 70940,
    "tiers": [
     {
      "label": "$50,000",
      "value": 50000,
      "total": 3,
      "rem": 1,
-     "p": 0.000014094
+     "p": 0.0000140964
     },
     {
      "label": "$5,000",
@@ -3107,45 +3107,45 @@
      "value": 100,
      "total": 1382,
      "rem": 29,
-     "p": 0.000408727
+     "p": 0.000408796
     },
     {
      "label": "$50",
      "value": 50,
      "total": 16441,
-     "rem": 321,
-     "p": 0.00452419
+     "rem": 320,
+     "p": 0.00451085
     },
     {
      "label": "$20",
      "value": 20,
      "total": 16475,
      "rem": 626,
-     "p": 0.00882287
+     "p": 0.00882436
     },
     {
      "label": "$15",
      "value": 15,
      "total": 32863,
      "rem": 1224,
-     "p": 0.0172511
+     "p": 0.017254
     },
     {
      "label": "$10",
      "value": 10,
      "total": 73939,
      "rem": 3851,
-     "p": 0.0542761
+     "p": 0.0542853
     },
     {
      "label": "$5",
      "value": 5,
      "total": 115099,
-     "rem": 12377,
-     "p": 0.174442
+     "rem": 12375,
+     "p": 0.174443
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 20,
    "verdict": "skip",
    "reasons": [
@@ -3195,104 +3195,104 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/10/694.jpg",
    "odds": 3.98,
    "printed": 490880,
-   "sold_pct": 0.249927,
-   "est_remaining": 368196,
-   "est_remaining_low": 368196,
-   "est_remaining_high": 372083,
+   "sold_pct": 0.253405,
+   "est_remaining": 366488,
+   "est_remaining_low": 366488,
+   "est_remaining_high": 370521,
    "p_any_is_published": true,
-   "rtp_with_free": 0.573275,
+   "rtp_with_free": 0.573154,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": null,
-   "rtp": 0.526142,
+   "rtp": 0.525987,
    "launch_rtp": 0.542397,
-   "drift": -0.016255,
+   "drift": -0.0164101,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.91425,
+   "richness": 0.916639,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 10,
    "top_total": 20,
    "p_any": 0.251255,
-   "p_profit": 0.123233,
-   "p_top": 0.0000271594,
-   "top_one_in": 36819.6,
+   "p_profit": 0.123164,
+   "p_top": 0.000027286,
+   "top_one_in": 36648.8,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 20,
      "rem": 10,
-     "p": 0.0000271594
+     "p": 0.000027286
     },
     {
      "label": "$100",
      "value": 100,
      "total": 190,
      "rem": 132,
-     "p": 0.000358505
+     "p": 0.000360176
     },
     {
      "label": "$50",
      "value": 50,
      "total": 506,
-     "rem": 349,
-     "p": 0.000947865
+     "rem": 348,
+     "p": 0.000949554
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1478,
-     "rem": 1041,
-     "p": 0.0028273
+     "rem": 1036,
+     "p": 0.00282683
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3274,
-     "rem": 2365,
-     "p": 0.00642321
+     "rem": 2345,
+     "p": 0.00639857
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9820,
-     "rem": 7104,
-     "p": 0.0192941
+     "rem": 7069,
+     "p": 0.0192885
     },
     {
      "label": "$5",
      "value": 5,
      "total": 19644,
-     "rem": 14566,
-     "p": 0.0395605
+     "rem": 14498,
+     "p": 0.0395593
     },
     {
      "label": "$3",
      "value": 3,
      "total": 26200,
-     "rem": 19807,
-     "p": 0.0537947
+     "rem": 19700,
+     "p": 0.0537535
     },
     {
      "label": "$2",
      "value": 2,
      "total": 39292,
-     "rem": 29783,
-     "p": 0.080889
+     "rem": 29658,
+     "p": 0.0809249
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 22912,
-     "rem": 17354,
-     "p": 0.0471325
+     "rem": 17286,
+     "p": 0.0471666
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 19,
    "verdict": "skip",
    "reasons": [
@@ -3302,11 +3302,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.297,
-    "richness": 0.393
+    "drift": 0.295,
+    "richness": 0.396
    },
    "tickets_per_day": 1575,
-   "days_left": 234,
+   "days_left": 233,
    "first_seen": "2026-10-06T06:00:00+00:00",
    "is_new": false,
    "rank": 24,
@@ -3340,83 +3340,83 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/10/693-1.jpg",
    "odds": 4.76,
    "printed": 629710,
-   "sold_pct": 0.247296,
-   "est_remaining": 473985,
-   "est_remaining_low": 473985,
-   "est_remaining_high": 473985,
+   "sold_pct": 0.251892,
+   "est_remaining": 471091,
+   "est_remaining_low": 471091,
+   "est_remaining_high": 471091,
    "p_any_is_published": true,
-   "rtp_with_free": 0.583694,
+   "rtp_with_free": 0.582779,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": null,
-   "rtp": 0.462481,
+   "rtp": 0.461505,
    "launch_rtp": 0.483461,
-   "drift": -0.0209798,
+   "drift": -0.0219553,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.959987,
+   "richness": 0.958607,
    "top_label": "$25",
    "top_value": 25,
-   "top_rem": 2890,
+   "top_rem": 2858,
    "top_total": 4213,
    "p_any": 0.210083,
-   "p_profit": 0.0888699,
-   "p_top": 0.00609724,
-   "top_one_in": 164.009,
+   "p_profit": 0.0888087,
+   "p_top": 0.00606677,
+   "top_one_in": 164.832,
    "tiers": [
     {
      "label": "$25",
      "value": 25,
      "total": 4213,
-     "rem": 2890,
-     "p": 0.00609724
+     "rem": 2858,
+     "p": 0.00606677
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6287,
-     "rem": 4524,
-     "p": 0.00954461
+     "rem": 4489,
+     "p": 0.00952894
     },
     {
      "label": "$5",
      "value": 5,
      "total": 14661,
-     "rem": 10767,
-     "p": 0.0227159
+     "rem": 10697,
+     "p": 0.0227069
     },
     {
      "label": "$2",
      "value": 2,
      "total": 31470,
-     "rem": 23942,
-     "p": 0.0505121
+     "rem": 23793,
+     "p": 0.0505062
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 75660,
-     "rem": 57453,
-     "p": 0.121213
+     "rem": 57131,
+     "p": 0.121274
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 18,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 46¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-2.1 pts)",
+    "Remaining pool is weaker than at launch (-2.2 pts)",
     "Includes non-cash prizes not counted in the return"
    ],
    "parts": {
     "value": 0,
-    "drift": 0.238,
-    "richness": 0.45
+    "drift": 0.226,
+    "richness": 0.448
    },
    "tickets_per_day": 1901,
-   "days_left": 249,
+   "days_left": 248,
    "first_seen": "2026-10-06T06:00:00+00:00",
    "is_new": false,
    "rank": 25,
@@ -3445,100 +3445,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/09/685.jpg",
    "odds": 4.86,
    "printed": 620160,
-   "sold_pct": 0.305458,
-   "est_remaining": 430727,
-   "est_remaining_low": 430727,
-   "est_remaining_high": 436145,
+   "sold_pct": 0.307794,
+   "est_remaining": 429279,
+   "est_remaining_low": 429279,
+   "est_remaining_high": 434777,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    107682,
-    215364
+    107320,
+    214640
    ],
-   "rtp": 0.499595,
+   "rtp": 0.499246,
    "launch_rtp": 0.519692,
-   "drift": -0.0200968,
+   "drift": -0.0204453,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "TICKET"
    ],
-   "richness": 0.908939,
+   "richness": 0.908125,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 3,
    "top_total": 3,
    "p_any": 0.205761,
-   "p_profit": 0.0738333,
-   "p_top": 0.00000696497,
-   "top_one_in": 143576,
+   "p_profit": 0.0738121,
+   "p_top": 0.00000698846,
+   "top_one_in": 143093,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 3,
-     "p": 0.00000696497
+     "p": 0.00000698846
     },
     {
      "label": "$80",
      "value": 80,
      "total": 347,
-     "rem": 215,
-     "p": 0.000499156
+     "rem": 213,
+     "p": 0.000496181
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1139,
-     "rem": 722,
-     "p": 0.00167624
+     "rem": 720,
+     "p": 0.00167723
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2079,
-     "rem": 1372,
-     "p": 0.00318531
+     "rem": 1368,
+     "p": 0.00318674
     },
     {
      "label": "$10",
      "value": 10,
      "total": 4110,
-     "rem": 2697,
-     "p": 0.00626151
+     "rem": 2682,
+     "p": 0.00624769
     },
     {
      "label": "$5",
      "value": 5,
      "total": 18599,
-     "rem": 12571,
-     "p": 0.0291855
+     "rem": 12520,
+     "p": 0.0291652
     },
     {
      "label": "$2",
      "value": 2,
      "total": 20645,
-     "rem": 14222,
-     "p": 0.0330186
+     "rem": 14180,
+     "p": 0.0330321
     },
     {
      "label": "$1",
      "value": 1,
      "total": 29007,
-     "rem": 20400,
-     "p": 0.0473618
+     "rem": 20336,
+     "p": 0.0473725
     },
     {
      "label": "TICKET",
      "value": null,
      "total": 51676,
-     "rem": 36425,
-     "p": 0.0845663
+     "rem": 36307,
+     "p": 0.0845767
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 17,
    "verdict": "skip",
    "reasons": [
@@ -3548,11 +3548,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.249,
-    "richness": 0.386
+    "drift": 0.244,
+    "richness": 0.385
    },
    "tickets_per_day": 1421,
-   "days_left": 303,
+   "days_left": 302,
    "first_seen": "2026-09-01T06:00:00+00:00",
    "is_new": false,
    "rank": 26,
@@ -3585,113 +3585,114 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/10/695.jpg",
    "odds": 3.93,
    "printed": 243990,
-   "sold_pct": 0.392442,
-   "est_remaining": 148238,
-   "est_remaining_low": 148238,
-   "est_remaining_high": 149665,
+   "sold_pct": 0.397854,
+   "est_remaining": 146917,
+   "est_remaining_low": 146917,
+   "est_remaining_high": 148230,
    "p_any_is_published": true,
-   "rtp_with_free": 0.596003,
+   "rtp_with_free": 0.595304,
    "free_ticket_assumed_value": 3,
    "top_one_in_range": [
-    49413,
-    148238
+    48972,
+    146917
    ],
-   "rtp": 0.53612,
+   "rtp": 0.535332,
    "launch_rtp": 0.550908,
-   "drift": -0.014788,
+   "drift": -0.0155761,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$3 FREE TICKET"
    ],
-   "richness": 0.811694,
+   "richness": 0.811406,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 2,
    "top_total": 3,
-   "p_any": 0.254449,
-   "p_profit": 0.134068,
-   "p_top": 0.0000134918,
-   "top_one_in": 74119,
+   "p_any": 0.25445,
+   "p_profit": 0.134021,
+   "p_top": 0.0000136131,
+   "top_one_in": 73458.5,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000134918
+     "p": 0.0000136131
     },
     {
      "label": "$500",
      "value": 500,
      "total": 12,
      "rem": 8,
-     "p": 0.0000539673
+     "p": 0.0000544525
     },
     {
      "label": "$100",
      "value": 100,
      "total": 204,
-     "rem": 98,
-     "p": 0.000661099
+     "rem": 97,
+     "p": 0.000660237
     },
     {
      "label": "$50",
      "value": 50,
      "total": 839,
-     "rem": 454,
-     "p": 0.00306264
+     "rem": 446,
+     "p": 0.00303573
     },
     {
      "label": "$20",
      "value": 20,
      "total": 4882,
-     "rem": 2836,
-     "p": 0.0191314
+     "rem": 2804,
+     "p": 0.0190856
     },
     {
      "label": "$10",
      "value": 10,
      "total": 7323,
-     "rem": 4360,
-     "p": 0.0294122
+     "rem": 4306,
+     "p": 0.0293091
     },
     {
      "label": "$6",
      "value": 6,
      "total": 19528,
-     "rem": 12116,
-     "p": 0.0817334
+     "rem": 12027,
+     "p": 0.0818625
     },
     {
      "label": "$3",
      "value": 3,
      "total": 14620,
-     "rem": 8968,
-     "p": 0.0604973
+     "rem": 8882,
+     "p": 0.0604559
     },
     {
      "label": "$3 FREE TICKET",
      "value": null,
      "total": 14672,
-     "rem": 8877,
-     "p": 0.0598834
+     "rem": 8811,
+     "p": 0.0599726
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 16,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 54¢ per $1 (long-run average)",
+    "Remaining pool is weaker than at launch (-1.6 pts)",
     "Includes non-cash prizes not counted in the return"
    ],
    "parts": {
     "value": 0,
-    "drift": 0.315,
-    "richness": 0.265
+    "drift": 0.305,
+    "richness": 0.264
    },
    "tickets_per_day": 1245,
-   "days_left": 119,
+   "days_left": 118,
    "first_seen": "2026-10-06T06:00:00+00:00",
    "is_new": false,
    "rank": 27,
@@ -3724,128 +3725,128 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/06/674.jpg",
    "odds": 4.95,
    "printed": 676900,
-   "sold_pct": 0.568875,
-   "est_remaining": 291828,
-   "est_remaining_low": 291828,
-   "est_remaining_high": 302527,
+   "sold_pct": 0.570477,
+   "est_remaining": 290744,
+   "est_remaining_low": 290744,
+   "est_remaining_high": 301527,
    "p_any_is_published": true,
-   "rtp_with_free": 0.548604,
+   "rtp_with_free": 0.548427,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    72957,
-    145914
+    72686,
+    145372
    ],
-   "rtp": 0.456193,
+   "rtp": 0.456016,
    "launch_rtp": 0.495949,
-   "drift": -0.0397558,
+   "drift": -0.0399329,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 1.08727,
+   "richness": 1.09133,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 3,
    "top_total": 6,
    "p_any": 0.20202,
-   "p_profit": 0.068112,
-   "p_top": 0.00001028,
-   "top_one_in": 97276,
+   "p_profit": 0.0680943,
+   "p_top": 0.0000103184,
+   "top_one_in": 96914.7,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 6,
      "rem": 3,
-     "p": 0.00001028
+     "p": 0.0000103184
     },
     {
      "label": "$500",
      "value": 500,
      "total": 8,
      "rem": 4,
-     "p": 0.0000137067
+     "p": 0.0000137578
     },
     {
      "label": "$250",
      "value": 250,
      "total": 18,
      "rem": 8,
-     "p": 0.0000274134
+     "p": 0.0000275156
     },
     {
      "label": "$100",
      "value": 100,
      "total": 89,
      "rem": 28,
-     "p": 0.0000959469
+     "p": 0.0000963047
     },
     {
      "label": "$50",
      "value": 50,
      "total": 454,
-     "rem": 165,
-     "p": 0.000565402
+     "rem": 164,
+     "p": 0.00056407
     },
     {
      "label": "$40",
      "value": 40,
      "total": 692,
-     "rem": 252,
-     "p": 0.000863522
+     "rem": 251,
+     "p": 0.000863302
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2258,
-     "rem": 819,
-     "p": 0.00280645
+     "rem": 814,
+     "p": 0.00279971
     },
     {
      "label": "$10",
      "value": 10,
      "total": 4516,
-     "rem": 1727,
-     "p": 0.00591787
+     "rem": 1718,
+     "p": 0.00590898
     },
     {
      "label": "$8",
      "value": 8,
      "total": 4516,
-     "rem": 1771,
-     "p": 0.00606864
+     "rem": 1765,
+     "p": 0.00607063
     },
     {
      "label": "$4",
      "value": 4,
      "total": 18064,
-     "rem": 7436,
-     "p": 0.0254808
+     "rem": 7404,
+     "p": 0.0254657
     },
     {
      "label": "$2",
      "value": 2,
      "total": 18064,
-     "rem": 7664,
-     "p": 0.026262
+     "rem": 7639,
+     "p": 0.026274
     },
     {
      "label": "$1",
      "value": 1,
      "total": 27096,
-     "rem": 12110,
-     "p": 0.041497
+     "rem": 12070,
+     "p": 0.0415142
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 60966,
-     "rem": 26968,
-     "p": 0.0924106
+     "rem": 26868,
+     "p": 0.0924112
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 15,
    "verdict": "skip",
    "reasons": [
@@ -3855,11 +3856,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.003,
-    "richness": 0.609
+    "drift": 0.001,
+    "richness": 0.614
    },
    "tickets_per_day": 1282,
-   "days_left": 228,
+   "days_left": 227,
    "first_seen": "2026-06-02T06:00:00+00:00",
    "is_new": false,
    "rank": 28,
@@ -3896,107 +3897,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/05/686.jpg",
    "odds": 3.99,
    "printed": 492110,
-   "sold_pct": 0.576077,
-   "est_remaining": 208617,
-   "est_remaining_low": 208617,
-   "est_remaining_high": 214581,
+   "sold_pct": 0.577431,
+   "est_remaining": 207951,
+   "est_remaining_low": 207951,
+   "est_remaining_high": 213857,
    "p_any_is_published": true,
-   "rtp_with_free": 0.560956,
+   "rtp_with_free": 0.560752,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": [
-    69539,
-    208617
+    69317,
+    207951
    ],
-   "rtp": 0.512427,
+   "rtp": 0.512207,
    "launch_rtp": 0.533192,
-   "drift": -0.0207647,
+   "drift": -0.0209846,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.838599,
+   "richness": 0.841287,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 2,
    "top_total": 3,
-   "p_any": 0.250627,
-   "p_profit": 0.119679,
-   "p_top": 0.00000958695,
-   "top_one_in": 104309,
+   "p_any": 0.250626,
+   "p_profit": 0.119677,
+   "p_top": 0.00000961765,
+   "top_one_in": 103976,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000958695
+     "p": 0.00000961765
     },
     {
      "label": "$100",
      "value": 100,
      "total": 169,
      "rem": 58,
-     "p": 0.000278021
+     "p": 0.000278912
     },
     {
      "label": "$50",
      "value": 50,
      "total": 655,
      "rem": 234,
-     "p": 0.00112167
+     "p": 0.00112527
     },
     {
      "label": "$40",
      "value": 40,
      "total": 993,
-     "rem": 379,
-     "p": 0.00181673
+     "rem": 373,
+     "p": 0.00179369
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3284,
-     "rem": 1242,
-     "p": 0.00595349
+     "rem": 1238,
+     "p": 0.00595333
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9848,
-     "rem": 3826,
-     "p": 0.0183398
+     "rem": 3814,
+     "p": 0.0183409
     },
     {
      "label": "$5",
      "value": 5,
      "total": 19704,
-     "rem": 7988,
-     "p": 0.0382903
+     "rem": 7966,
+     "p": 0.0383071
     },
     {
      "label": "$3",
      "value": 3,
      "total": 26288,
-     "rem": 11238,
-     "p": 0.0538691
+     "rem": 11202,
+     "p": 0.0538685
     },
     {
      "label": "$2",
      "value": 2,
      "total": 39432,
-     "rem": 17194,
-     "p": 0.082419
+     "rem": 17136,
+     "p": 0.082404
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 22960,
-     "rem": 10124,
-     "p": 0.0485291
+     "rem": 10095,
+     "p": 0.0485451
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 15,
    "verdict": "skip",
    "reasons": [
@@ -4006,11 +4007,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.24,
-    "richness": 0.298
+    "drift": 0.238,
+    "richness": 0.302
    },
    "tickets_per_day": 860,
-   "days_left": 243,
+   "days_left": 242,
    "first_seen": "2026-05-05T06:00:00+00:00",
    "is_new": false,
    "rank": 29,
@@ -4044,107 +4045,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/07/687.jpg",
    "odds": 4.85,
    "printed": 667590,
-   "sold_pct": 0.404455,
-   "est_remaining": 397580,
-   "est_remaining_low": 397580,
-   "est_remaining_high": 401056,
+   "sold_pct": 0.406511,
+   "est_remaining": 396207,
+   "est_remaining_low": 396207,
+   "est_remaining_high": 399536,
    "p_any_is_published": true,
-   "rtp_with_free": 0.563361,
+   "rtp_with_free": 0.563344,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    132527,
-    397580
+    132069,
+    396207
    ],
-   "rtp": 0.499351,
+   "rtp": 0.499322,
    "launch_rtp": 0.522809,
-   "drift": -0.0234578,
+   "drift": -0.0234866,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.857792,
+   "richness": 0.858325,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.206185,
-   "p_profit": 0.0850722,
-   "p_top": 0.00000503043,
-   "top_one_in": 198790,
+   "p_profit": 0.0850793,
+   "p_top": 0.00000504787,
+   "top_one_in": 198104,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000503043
+     "p": 0.00000504787
     },
     {
      "label": "$50",
      "value": 50,
      "total": 226,
-     "rem": 108,
-     "p": 0.000271643
+     "rem": 107,
+     "p": 0.000270061
     },
     {
      "label": "$40",
      "value": 40,
      "total": 462,
      "rem": 243,
-     "p": 0.000611198
+     "p": 0.000613316
     },
     {
      "label": "$30",
      "value": 30,
      "total": 1353,
-     "rem": 758,
-     "p": 0.00190653
+     "rem": 757,
+     "p": 0.00191062
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2223,
-     "rem": 1225,
-     "p": 0.00308114
+     "rem": 1216,
+     "p": 0.0030691
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6669,
-     "rem": 3708,
-     "p": 0.00932642
+     "rem": 3700,
+     "p": 0.00933855
     },
     {
      "label": "$5",
      "value": 5,
      "total": 11115,
-     "rem": 6277,
-     "p": 0.015788
+     "rem": 6250,
+     "p": 0.0157746
     },
     {
      "label": "$2",
      "value": 2,
      "total": 35568,
-     "rem": 21502,
-     "p": 0.0540822
+     "rem": 21434,
+     "p": 0.054098
     },
     {
      "label": "$1",
      "value": 1,
      "total": 37791,
-     "rem": 22703,
-     "p": 0.057103
+     "rem": 22617,
+     "p": 0.0570838
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 42237,
-     "rem": 25449,
-     "p": 0.0640098
+     "rem": 25366,
+     "p": 0.0640221
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 14,
    "verdict": "skip",
    "reasons": [
@@ -4154,11 +4155,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.207,
-    "richness": 0.322
+    "drift": 0.206,
+    "richness": 0.323
    },
    "tickets_per_day": 1091,
-   "days_left": 364,
+   "days_left": 363,
    "first_seen": "2026-07-07T06:00:00+00:00",
    "is_new": false,
    "rank": 30,
@@ -4192,107 +4193,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/05/682.jpg",
    "odds": 3.89,
    "printed": 1671250,
-   "sold_pct": 0.449333,
-   "est_remaining": 920302,
-   "est_remaining_low": 920302,
-   "est_remaining_high": 920302,
+   "sold_pct": 0.450182,
+   "est_remaining": 918883,
+   "est_remaining_low": 918883,
+   "est_remaining_high": 918883,
    "p_any_is_published": true,
-   "rtp_with_free": 0.596425,
+   "rtp_with_free": 0.59646,
    "free_ticket_assumed_value": 3,
    "top_one_in_range": [
-    306767,
-    920302
+    306294,
+    918883
    ],
-   "rtp": 0.46923,
+   "rtp": 0.469245,
    "launch_rtp": 0.496701,
-   "drift": -0.027471,
+   "drift": -0.0274556,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$3 FREE TICKET"
    ],
-   "richness": 0.902003,
+   "richness": 0.903397,
    "top_label": "$30,000",
    "top_value": 30000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.25707,
-   "p_profit": 0.129875,
-   "p_top": 0.0000021732,
-   "top_one_in": 460151,
+   "p_profit": 0.129855,
+   "p_top": 0.00000217656,
+   "top_one_in": 459442,
    "tiers": [
     {
      "label": "$30,000",
      "value": 30000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000021732
+     "p": 0.00000217656
     },
     {
      "label": "$3,000",
      "value": 3000,
      "total": 8,
      "rem": 3,
-     "p": 0.0000032598
+     "p": 0.00000326483
     },
     {
      "label": "$100",
      "value": 100,
      "total": 899,
      "rem": 447,
-     "p": 0.00048571
+     "p": 0.00048646
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2239,
-     "rem": 1127,
-     "p": 0.0012246
+     "rem": 1126,
+     "p": 0.0012254
     },
     {
      "label": "$30",
      "value": 30,
      "total": 8415,
-     "rem": 4289,
-     "p": 0.00466043
+     "rem": 4284,
+     "p": 0.00466218
     },
     {
      "label": "$20",
      "value": 20,
      "total": 16635,
-     "rem": 8467,
-     "p": 0.00920024
+     "rem": 8456,
+     "p": 0.00920248
     },
     {
      "label": "$15",
      "value": 15,
      "total": 33516,
-     "rem": 17238,
-     "p": 0.0187308
+     "rem": 17201,
+     "p": 0.0187195
     },
     {
      "label": "$10",
      "value": 10,
      "total": 50150,
-     "rem": 25823,
-     "p": 0.0280593
+     "rem": 25775,
+     "p": 0.0280504
     },
     {
      "label": "$5",
      "value": 5,
      "total": 117019,
-     "rem": 62128,
-     "p": 0.0675083
+     "rem": 62028,
+     "p": 0.0675037
     },
     {
      "label": "$3 FREE TICKET",
      "value": null,
      "total": 200744,
-     "rem": 117058,
-     "p": 0.127195
+     "rem": 116895,
+     "p": 0.127214
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 14,
    "verdict": "skip",
    "reasons": [
@@ -4303,10 +4304,10 @@
    "parts": {
     "value": 0,
     "drift": 0.157,
-    "richness": 0.378
+    "richness": 0.379
    },
    "tickets_per_day": 2765,
-   "days_left": 333,
+   "days_left": 332,
    "first_seen": "2026-05-05T06:00:00+00:00",
    "is_new": false,
    "rank": 31,
@@ -4340,91 +4341,91 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/02/666.jpg",
    "odds": 3.86,
    "printed": 498680,
-   "sold_pct": 0.764072,
-   "est_remaining": 117653,
-   "est_remaining_low": 117653,
-   "est_remaining_high": 130349,
+   "sold_pct": 0.764769,
+   "est_remaining": 117305,
+   "est_remaining_low": 117305,
+   "est_remaining_high": 130011,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    39218,
-    117653
+    39102,
+    117305
    ],
-   "rtp": 0.554529,
+   "rtp": 0.554495,
    "launch_rtp": 0.581194,
-   "drift": -0.0266654,
+   "drift": -0.0266997,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.865017,
+   "richness": 0.867579,
    "top_label": "$10,000",
    "top_value": 10000,
    "top_rem": 2,
    "top_total": 3,
-   "p_any": 0.259067,
-   "p_profit": 0.111378,
-   "p_top": 0.0000169991,
-   "top_one_in": 58826.5,
+   "p_any": 0.259068,
+   "p_profit": 0.111325,
+   "p_top": 0.0000170496,
+   "top_one_in": 58652.5,
    "tiers": [
     {
      "label": "$10,000",
      "value": 10000,
      "total": 3,
      "rem": 2,
-     "p": 0.0000169991
+     "p": 0.0000170496
     },
     {
      "label": "$1,000",
      "value": 1000,
      "total": 6,
      "rem": 1,
-     "p": 0.00000849957
+     "p": 0.00000852479
     },
     {
      "label": "$200",
      "value": 200,
      "total": 40,
      "rem": 7,
-     "p": 0.000059497
+     "p": 0.0000596735
     },
     {
      "label": "$100",
      "value": 100,
      "total": 340,
-     "rem": 67,
-     "p": 0.000569471
+     "rem": 66,
+     "p": 0.000562636
     },
     {
      "label": "$40",
      "value": 40,
      "total": 8310,
-     "rem": 1539,
-     "p": 0.0130808
+     "rem": 1537,
+     "p": 0.0131026
     },
     {
      "label": "$20",
      "value": 20,
      "total": 16620,
-     "rem": 3379,
-     "p": 0.02872
+     "rem": 3363,
+     "p": 0.0286689
     },
     {
      "label": "$10",
      "value": 10,
      "total": 37397,
-     "rem": 8109,
-     "p": 0.068923
+     "rem": 8083,
+     "p": 0.0689058
     },
     {
      "label": "$5",
      "value": 5,
      "total": 66476,
-     "rem": 17376,
-     "p": 0.147689
+     "rem": 17331,
+     "p": 0.147743
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 14,
    "verdict": "skip",
    "reasons": [
@@ -4433,8 +4434,8 @@
    ],
    "parts": {
     "value": 0.015,
-    "drift": 0.167,
-    "richness": 0.331
+    "drift": 0.166,
+    "richness": 0.334
    },
    "tickets_per_day": 450,
    "days_left": 261,
@@ -4469,121 +4470,121 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/683-1.jpg",
    "odds": 3.93,
    "printed": 997380,
-   "sold_pct": 0.556916,
-   "est_remaining": 441923,
-   "est_remaining_low": 441923,
-   "est_remaining_high": 460285,
+   "sold_pct": 0.558059,
+   "est_remaining": 440783,
+   "est_remaining_low": 440783,
+   "est_remaining_high": 459344,
    "p_any_is_published": true,
-   "rtp_with_free": 0.575789,
+   "rtp_with_free": 0.57571,
    "free_ticket_assumed_value": 3,
    "top_one_in_range": [
-    147308,
-    441923
+    146928,
+    440783
    ],
-   "rtp": 0.513115,
+   "rtp": 0.513042,
    "launch_rtp": 0.541592,
-   "drift": -0.0284766,
+   "drift": -0.0285493,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$3 FREE TICKET"
    ],
-   "richness": 0.867401,
+   "richness": 0.867971,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.254452,
-   "p_profit": 0.139735,
-   "p_top": 0.00000452568,
-   "top_one_in": 220962,
+   "p_profit": 0.139713,
+   "p_top": 0.00000453738,
+   "top_one_in": 220392,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000452568
+     "p": 0.00000453738
     },
     {
      "label": "$500",
      "value": 500,
      "total": 21,
      "rem": 7,
-     "p": 0.0000158399
+     "p": 0.0000158808
     },
     {
      "label": "$100",
      "value": 100,
      "total": 1329,
-     "rem": 511,
-     "p": 0.00115631
+     "rem": 510,
+     "p": 0.00115703
     },
     {
      "label": "$50",
      "value": 50,
      "total": 3335,
-     "rem": 1273,
-     "p": 0.00288059
+     "rem": 1268,
+     "p": 0.0028767
     },
     {
      "label": "$20",
      "value": 20,
      "total": 9964,
-     "rem": 4017,
-     "p": 0.00908982
+     "rem": 4006,
+     "p": 0.00908837
     },
     {
      "label": "$15",
      "value": 15,
      "total": 9967,
-     "rem": 4077,
-     "p": 0.00922559
+     "rem": 4064,
+     "p": 0.00921996
     },
     {
      "label": "$10",
      "value": 10,
      "total": 39853,
-     "rem": 16441,
-     "p": 0.0372033
+     "rem": 16391,
+     "p": 0.0371861
     },
     {
      "label": "$5",
      "value": 5,
      "total": 79709,
-     "rem": 35424,
-     "p": 0.0801588
+     "rem": 35335,
+     "p": 0.0801642
     },
     {
      "label": "$3",
      "value": 3,
      "total": 49836,
-     "rem": 22999,
-     "p": 0.052043
+     "rem": 22952,
+     "p": 0.052071
     },
     {
      "label": "$3 FREE TICKET",
      "value": null,
      "total": 59768,
-     "rem": 27697,
-     "p": 0.0626738
+     "rem": 27623,
+     "p": 0.062668
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 13,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 51¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-2.8 pts)",
+    "Remaining pool is weaker than at launch (-2.9 pts)",
     "Includes non-cash prizes not counted in the return"
    ],
    "parts": {
     "value": 0,
-    "drift": 0.144,
-    "richness": 0.334
+    "drift": 0.143,
+    "richness": 0.335
    },
    "tickets_per_day": 1818,
-   "days_left": 243,
+   "days_left": 242,
    "first_seen": "2026-04-28T06:00:00+00:00",
    "is_new": false,
    "rank": 33,
@@ -4617,97 +4618,97 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/655.jpg",
    "odds": 3.99,
    "printed": 495190,
-   "sold_pct": 0.610484,
-   "est_remaining": 192884,
-   "est_remaining_low": 192884,
-   "est_remaining_high": 198396,
+   "sold_pct": 0.611919,
+   "est_remaining": 192174,
+   "est_remaining_low": 192174,
+   "est_remaining_high": 197609,
    "p_any_is_published": true,
-   "rtp_with_free": 0.561039,
+   "rtp_with_free": 0.561418,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": null,
-   "rtp": 0.512585,
+   "rtp": 0.512988,
    "launch_rtp": 0.541746,
-   "drift": -0.0291603,
+   "drift": -0.0287574,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.883733,
+   "richness": 0.886999,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 7,
    "top_total": 20,
    "p_any": 0.250627,
-   "p_profit": 0.119844,
-   "p_top": 0.0000362912,
-   "top_one_in": 27554.9,
+   "p_profit": 0.119891,
+   "p_top": 0.0000364253,
+   "top_one_in": 27453.4,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 20,
      "rem": 7,
-     "p": 0.0000362912
+     "p": 0.0000364253
     },
     {
      "label": "$100",
      "value": 100,
      "total": 198,
      "rem": 74,
-     "p": 0.00038365
+     "p": 0.000385068
     },
     {
      "label": "$50",
      "value": 50,
      "total": 1679,
      "rem": 572,
-     "p": 0.00296551
+     "p": 0.00297647
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3303,
-     "rem": 1127,
-     "p": 0.00584289
+     "rem": 1124,
+     "p": 0.00584887
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9909,
-     "rem": 3595,
-     "p": 0.0186381
+     "rem": 3577,
+     "p": 0.0186133
     },
     {
      "label": "$5",
      "value": 5,
      "total": 19818,
-     "rem": 7383,
-     "p": 0.0382769
+     "rem": 7362,
+     "p": 0.038309
     },
     {
      "label": "$3",
      "value": 3,
      "total": 26424,
-     "rem": 10358,
-     "p": 0.0537007
+     "rem": 10324,
+     "p": 0.0537221
     },
     {
      "label": "$2",
      "value": 2,
      "total": 39636,
-     "rem": 15880,
-     "p": 0.0823293
+     "rem": 15817,
+     "p": 0.0823056
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 23121,
-     "rem": 9346,
-     "p": 0.048454
+     "rem": 9307,
+     "p": 0.0484301
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 13,
    "verdict": "skip",
    "reasons": [
@@ -4717,11 +4718,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.135,
-    "richness": 0.355
+    "drift": 0.141,
+    "richness": 0.359
    },
    "tickets_per_day": 733,
-   "days_left": 263,
+   "days_left": 262,
    "first_seen": "2026-04-21T06:00:00+00:00",
    "is_new": false,
    "rank": 34,
@@ -4754,100 +4755,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/11/670-4.jpg",
    "odds": 4.05,
    "printed": 1001890,
-   "sold_pct": 0.604847,
-   "est_remaining": 395900,
-   "est_remaining_low": 395900,
-   "est_remaining_high": 408482,
+   "sold_pct": 0.606601,
+   "est_remaining": 394142,
+   "est_remaining_low": 394142,
+   "est_remaining_high": 406605,
    "p_any_is_published": true,
-   "rtp_with_free": 0.566953,
+   "rtp_with_free": 0.566811,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": [
-    131967,
-    395900
+    131381,
+    394142
    ],
-   "rtp": 0.504833,
+   "rtp": 0.504656,
    "launch_rtp": 0.541648,
-   "drift": -0.036815,
+   "drift": -0.0369926,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.844963,
+   "richness": 0.844841,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 2,
    "top_total": 4,
-   "p_any": 0.246913,
-   "p_profit": 0.129826,
-   "p_top": 0.00000505178,
-   "top_one_in": 197950,
+   "p_any": 0.246914,
+   "p_profit": 0.129798,
+   "p_top": 0.00000507431,
+   "top_one_in": 197071,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 4,
      "rem": 2,
-     "p": 0.00000505178
+     "p": 0.00000507431
     },
     {
      "label": "$100",
      "value": 100,
      "total": 512,
-     "rem": 169,
-     "p": 0.000426875
+     "rem": 167,
+     "p": 0.000423705
     },
     {
      "label": "$40",
      "value": 40,
      "total": 6672,
-     "rem": 2229,
-     "p": 0.00563021
+     "rem": 2220,
+     "p": 0.00563249
     },
     {
      "label": "$20",
      "value": 20,
      "total": 6672,
-     "rem": 2323,
-     "p": 0.00586764
+     "rem": 2313,
+     "p": 0.00586844
     },
     {
      "label": "$10",
      "value": 10,
      "total": 13344,
-     "rem": 4792,
-     "p": 0.0121041
+     "rem": 4765,
+     "p": 0.0120896
     },
     {
      "label": "$5",
      "value": 5,
      "total": 26688,
-     "rem": 10057,
-     "p": 0.0254029
+     "rem": 10001,
+     "p": 0.0253741
     },
     {
      "label": "$3",
      "value": 3,
      "total": 80064,
-     "rem": 31826,
-     "p": 0.080389
+     "rem": 31691,
+     "p": 0.080405
     },
     {
      "label": "$2",
      "value": 2,
      "total": 53376,
-     "rem": 21762,
-     "p": 0.0549684
+     "rem": 21662,
+     "p": 0.0549599
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 60048,
-     "rem": 24593,
-     "p": 0.0621192
+     "rem": 24498,
+     "p": 0.0621553
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 9,
    "verdict": "skip",
    "reasons": [
@@ -4857,11 +4858,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.04,
+    "drift": 0.038,
     "richness": 0.306
    },
    "tickets_per_day": 1541,
-   "days_left": 257,
+   "days_left": 256,
    "first_seen": "2026-12-01T07:00:00+00:00",
    "is_new": true,
    "rank": 35,
@@ -4894,97 +4895,97 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/11/675-1.jpg",
    "odds": 2.92,
    "printed": 374110,
-   "sold_pct": 0.656452,
-   "est_remaining": 128525,
-   "est_remaining_low": 128525,
-   "est_remaining_high": 141747,
+   "sold_pct": 0.657295,
+   "est_remaining": 128209,
+   "est_remaining_low": 128209,
+   "est_remaining_high": 141355,
    "p_any_is_published": true,
-   "rtp_with_free": 0.575721,
+   "rtp_with_free": 0.575615,
    "free_ticket_assumed_value": 10,
    "top_one_in_range": null,
-   "rtp": 0.460537,
+   "rtp": 0.460397,
    "launch_rtp": 0.503868,
-   "drift": -0.043331,
+   "drift": -0.0434712,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$10 FREE TICKET"
    ],
-   "richness": 0.85626,
+   "richness": 0.855154,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 35,
    "top_total": 100,
-   "p_any": 0.342463,
-   "p_profit": 0.190718,
-   "p_top": 0.000272321,
-   "top_one_in": 3672.14,
+   "p_any": 0.342464,
+   "p_profit": 0.190696,
+   "p_top": 0.000272992,
+   "top_one_in": 3663.11,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 100,
      "rem": 35,
-     "p": 0.000272321
+     "p": 0.000272992
     },
     {
      "label": "$100",
      "value": 100,
      "total": 756,
-     "rem": 216,
-     "p": 0.00168061
+     "rem": 214,
+     "p": 0.00166915
     },
     {
      "label": "$50",
      "value": 50,
      "total": 2778,
-     "rem": 818,
-     "p": 0.00636452
+     "rem": 816,
+     "p": 0.00636461
     },
     {
      "label": "$40",
      "value": 40,
      "total": 6273,
-     "rem": 1861,
-     "p": 0.0144797
+     "rem": 1853,
+     "p": 0.014453
     },
     {
      "label": "$30",
      "value": 30,
      "total": 6244,
-     "rem": 1833,
-     "p": 0.0142618
+     "rem": 1828,
+     "p": 0.014258
     },
     {
      "label": "$20",
      "value": 20,
      "total": 24932,
-     "rem": 7850,
-     "p": 0.0610776
+     "rem": 7841,
+     "p": 0.061158
     },
     {
      "label": "$15",
      "value": 15,
      "total": 37308,
-     "rem": 11899,
-     "p": 0.0925812
+     "rem": 11862,
+     "p": 0.0925208
     },
     {
      "label": "$10",
      "value": 10,
      "total": 12402,
-     "rem": 4699,
-     "p": 0.036561
+     "rem": 4686,
+     "p": 0.0365497
     },
     {
      "label": "$10 FREE TICKET",
      "value": null,
      "total": 37326,
-     "rem": 14804,
-     "p": 0.115184
+     "rem": 14772,
+     "p": 0.115218
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 8,
    "verdict": "skip",
    "reasons": [
@@ -4995,7 +4996,7 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.32
+    "richness": 0.319
    },
    "tickets_per_day": 405,
    "days_left": 317,
@@ -5031,100 +5032,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/05/650.jpg",
    "odds": 4.88,
    "printed": 601830,
-   "sold_pct": 0.568319,
-   "est_remaining": 259798,
-   "est_remaining_low": 259798,
-   "est_remaining_high": 270261,
+   "sold_pct": 0.570055,
+   "est_remaining": 258754,
+   "est_remaining_low": 258754,
+   "est_remaining_high": 269449,
    "p_any_is_published": true,
-   "rtp_with_free": 0.538287,
+   "rtp_with_free": 0.537677,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    86599,
-    259798
+    86251,
+    258754
    ],
-   "rtp": 0.47301,
+   "rtp": 0.472414,
    "launch_rtp": 0.517661,
-   "drift": -0.0446513,
+   "drift": -0.0452472,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.806799,
+   "richness": 0.802779,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 2,
    "top_total": 3,
    "p_any": 0.204917,
-   "p_profit": 0.0806935,
-   "p_top": 0.00000769829,
-   "top_one_in": 129899,
+   "p_profit": 0.080648,
+   "p_top": 0.00000772935,
+   "top_one_in": 129377,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 2,
-     "p": 0.00000769829
+     "p": 0.00000772935
     },
     {
      "label": "$100",
      "value": 100,
      "total": 240,
-     "rem": 86,
-     "p": 0.000331026
+     "rem": 85,
+     "p": 0.000328497
     },
     {
      "label": "$50",
      "value": 50,
      "total": 716,
-     "rem": 246,
-     "p": 0.00094689
+     "rem": 244,
+     "p": 0.000942981
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2006,
-     "rem": 749,
-     "p": 0.00288301
+     "rem": 746,
+     "p": 0.00288305
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6018,
-     "rem": 2280,
-     "p": 0.00877605
+     "rem": 2268,
+     "p": 0.00876508
     },
     {
      "label": "$5",
      "value": 5,
      "total": 10030,
-     "rem": 3897,
-     "p": 0.0150001
+     "rem": 3875,
+     "p": 0.0149756
     },
     {
      "label": "$2",
      "value": 2,
      "total": 32096,
-     "rem": 13704,
-     "p": 0.0527487
+     "rem": 13648,
+     "p": 0.0527451
     },
     {
      "label": "$1",
      "value": 1,
      "total": 34102,
-     "rem": 15314,
-     "p": 0.0589458
+     "rem": 15268,
+     "p": 0.0590059
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 38114,
-     "rem": 16959,
-     "p": 0.0652776
+     "rem": 16887,
+     "p": 0.0652628
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 6,
    "verdict": "skip",
    "reasons": [
@@ -5135,10 +5136,10 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.258
+    "richness": 0.253
    },
    "tickets_per_day": 1234,
-   "days_left": 211,
+   "days_left": 210,
    "first_seen": "2026-05-05T06:00:00+00:00",
    "is_new": false,
    "rank": 37,
@@ -5171,100 +5172,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/649-1.jpg",
    "odds": 4.95,
    "printed": 680970,
-   "sold_pct": 0.677553,
-   "est_remaining": 219577,
-   "est_remaining_low": 219577,
-   "est_remaining_high": 232533,
+   "sold_pct": 0.678549,
+   "est_remaining": 218898,
+   "est_remaining_low": 218898,
+   "est_remaining_high": 231708,
    "p_any_is_published": true,
-   "rtp_with_free": 0.501897,
+   "rtp_with_free": 0.501855,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    54894,
-    109789
+    54725,
+    109449
    ],
-   "rtp": 0.435492,
+   "rtp": 0.435408,
    "launch_rtp": 0.506569,
-   "drift": -0.0710767,
+   "drift": -0.0711603,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.77646,
+   "richness": 0.776582,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 3,
    "top_total": 16,
-   "p_any": 0.20202,
-   "p_profit": 0.064984,
-   "p_top": 0.0000136626,
-   "top_one_in": 73192.3,
+   "p_any": 0.202021,
+   "p_profit": 0.0649755,
+   "p_top": 0.000013705,
+   "top_one_in": 72966,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 16,
      "rem": 3,
-     "p": 0.0000136626
+     "p": 0.000013705
     },
     {
      "label": "$100",
      "value": 100,
      "total": 183,
      "rem": 42,
-     "p": 0.000191277
+     "p": 0.00019187
     },
     {
      "label": "$30",
      "value": 30,
      "total": 1163,
-     "rem": 296,
-     "p": 0.00134805
+     "rem": 295,
+     "p": 0.00134766
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2262,
-     "rem": 549,
-     "p": 0.00250026
+     "rem": 547,
+     "p": 0.00249888
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6826,
-     "rem": 1801,
-     "p": 0.00820213
+     "rem": 1793,
+     "p": 0.00819103
     },
     {
      "label": "$5",
      "value": 5,
      "total": 15890,
-     "rem": 4463,
-     "p": 0.0203254
+     "rem": 4450,
+     "p": 0.0203291
     },
     {
      "label": "$2",
      "value": 2,
      "total": 22700,
-     "rem": 7115,
+     "rem": 7093,
      "p": 0.0324032
     },
     {
      "label": "$1",
      "value": 1,
      "total": 45418,
-     "rem": 15509,
-     "p": 0.0706313
+     "rem": 15454,
+     "p": 0.0705991
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 43112,
-     "rem": 14581,
-     "p": 0.066405
+     "rem": 14545,
+     "p": 0.0664465
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 6,
    "verdict": "skip",
    "reasons": [
@@ -5279,7 +5280,7 @@
     "richness": 0.221
    },
    "tickets_per_day": 984,
-   "days_left": 223,
+   "days_left": 222,
    "first_seen": "2026-04-21T06:00:00+00:00",
    "is_new": false,
    "rank": 38,
@@ -5374,7 +5375,7 @@
      "p": 0.144775
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 6,
    "verdict": "skip",
    "reasons": [
@@ -5418,105 +5419,105 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/673.jpg",
    "odds": 4.87,
    "printed": 680300,
-   "sold_pct": 0.644196,
-   "est_remaining": 242054,
-   "est_remaining_low": 242054,
-   "est_remaining_high": 243444,
+   "sold_pct": 0.645262,
+   "est_remaining": 241328,
+   "est_remaining_low": 241328,
+   "est_remaining_high": 242720,
    "p_any_is_published": true,
-   "rtp_with_free": 0.524614,
+   "rtp_with_free": 0.523603,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    121027,
-    484108
+    120664,
+    482656
    ],
-   "rtp": 0.468053,
+   "rtp": 0.466999,
    "launch_rtp": 0.52456,
-   "drift": -0.0565072,
+   "drift": -0.0575605,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.772609,
+   "richness": 0.769164,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 1,
    "top_total": 3,
-   "p_any": 0.205338,
-   "p_profit": 0.0918266,
-   "p_top": 0.00000413131,
-   "top_one_in": 242054,
+   "p_any": 0.205339,
+   "p_profit": 0.0917838,
+   "p_top": 0.00000414374,
+   "top_one_in": 241328,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 1,
-     "p": 0.00000413131
+     "p": 0.00000414374
     },
     {
      "label": "$100",
      "value": 100,
      "total": 277,
-     "rem": 67,
-     "p": 0.000276798
+     "rem": 65,
+     "p": 0.000269343
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1186,
-     "rem": 335,
-     "p": 0.00138399
+     "rem": 334,
+     "p": 0.00138401
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2266,
-     "rem": 637,
-     "p": 0.00263164
+     "rem": 632,
+     "p": 0.00261884
     },
     {
      "label": "$10",
      "value": 10,
      "total": 4532,
-     "rem": 1377,
-     "p": 0.00568881
+     "rem": 1374,
+     "p": 0.0056935
     },
     {
      "label": "$5",
      "value": 5,
      "total": 13596,
-     "rem": 4093,
-     "p": 0.0169094
+     "rem": 4076,
+     "p": 0.0168899
     },
     {
      "label": "$2",
      "value": 2,
      "total": 40788,
-     "rem": 15717,
-     "p": 0.0649318
+     "rem": 15668,
+     "p": 0.0649241
     },
     {
      "label": "$1",
      "value": 1,
      "total": 38522,
-     "rem": 13785,
-     "p": 0.0569501
+     "rem": 13744,
+     "p": 0.0569515
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 38522,
-     "rem": 13691,
-     "p": 0.0565618
+     "rem": 13660,
+     "p": 0.0566035
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 5,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 47¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-5.7 pts)",
+    "Remaining pool is weaker than at launch (-5.8 pts)",
     "Big prizes under-represented: 0.77× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold",
     "Includes non-cash prizes not counted in the return"
@@ -5524,10 +5525,10 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.216
+    "richness": 0.211
    },
    "tickets_per_day": 1014,
-   "days_left": 239,
+   "days_left": 238,
    "first_seen": "2026-04-07T06:00:00+00:00",
    "is_new": false,
    "rank": 40,
@@ -5650,7 +5651,7 @@
      "p": 0.050792
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 4,
    "verdict": "skip",
    "reasons": [
@@ -5698,105 +5699,105 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/02/671.jpg",
    "odds": 4.04,
    "printed": 499410,
-   "sold_pct": 0.802373,
-   "est_remaining": 98697,
-   "est_remaining_low": 98697,
-   "est_remaining_high": 106787,
+   "sold_pct": 0.802802,
+   "est_remaining": 98483,
+   "est_remaining_low": 98483,
+   "est_remaining_high": 106544,
    "p_any_is_published": true,
-   "rtp_with_free": 0.50617,
+   "rtp_with_free": 0.505752,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": [
-    49349,
-    197394
+    49242,
+    196966
    ],
-   "rtp": 0.438792,
+   "rtp": 0.43834,
    "launch_rtp": 0.528944,
-   "drift": -0.0901517,
+   "drift": -0.0906045,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.681832,
+   "richness": 0.680624,
    "top_label": "$2,100",
    "top_value": 2100,
    "top_rem": 1,
    "top_total": 3,
    "p_any": 0.247525,
-   "p_profit": 0.122425,
-   "p_top": 0.000010132,
-   "top_one_in": 98697,
+   "p_profit": 0.122397,
+   "p_top": 0.000010154,
+   "top_one_in": 98483,
    "tiers": [
     {
      "label": "$2,100",
      "value": 2100,
      "total": 3,
      "rem": 1,
-     "p": 0.000010132
+     "p": 0.000010154
     },
     {
      "label": "$100",
      "value": 100,
      "total": 425,
-     "rem": 44,
-     "p": 0.000445809
+     "rem": 43,
+     "p": 0.000436624
     },
     {
      "label": "$30",
      "value": 30,
      "total": 3342,
-     "rem": 463,
-     "p": 0.00469113
+     "rem": 462,
+     "p": 0.00469116
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3322,
      "rem": 428,
-     "p": 0.0043365
+     "p": 0.00434593
     },
     {
      "label": "$10",
      "value": 10,
      "total": 6648,
-     "rem": 1016,
-     "p": 0.0102941
+     "rem": 1012,
+     "p": 0.0102759
     },
     {
      "label": "$5",
      "value": 5,
      "total": 16631,
-     "rem": 2859,
-     "p": 0.0289674
+     "rem": 2853,
+     "p": 0.0289695
     },
     {
      "label": "$3",
      "value": 3,
      "total": 36633,
-     "rem": 7272,
-     "p": 0.0736801
+     "rem": 7255,
+     "p": 0.0736675
     },
     {
      "label": "$2",
      "value": 2,
      "total": 26643,
-     "rem": 5697,
-     "p": 0.0577221
+     "rem": 5684,
+     "p": 0.0577155
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 29970,
-     "rem": 6650,
-     "p": 0.0673779
+     "rem": 6639,
+     "p": 0.0674126
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 3,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 44¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-9.0 pts)",
+    "Remaining pool is weaker than at launch (-9.1 pts)",
     "Big prizes under-represented: 0.68× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold",
     "Includes non-cash prizes not counted in the return"
@@ -5804,10 +5805,10 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.102
+    "richness": 0.101
    },
    "tickets_per_day": 326,
-   "days_left": 303,
+   "days_left": 302,
    "first_seen": "2026-02-03T07:00:00+00:00",
    "is_new": false,
    "rank": 42,
@@ -5840,27 +5841,27 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/01/677.jpg",
    "odds": 3.83,
    "printed": 484520,
-   "sold_pct": 0.891824,
-   "est_remaining": 52413,
-   "est_remaining_low": 52413,
-   "est_remaining_high": 58403,
+   "sold_pct": 0.891848,
+   "est_remaining": 52402,
+   "est_remaining_low": 52402,
+   "est_remaining_high": 58388,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.515292,
+   "rtp": 0.515324,
    "launch_rtp": 0.582059,
-   "drift": -0.0667665,
+   "drift": -0.0667347,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.746169,
+   "richness": 0.746333,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 0,
    "top_total": 3,
-   "p_any": 0.261099,
-   "p_profit": 0.112415,
+   "p_any": 0.261097,
+   "p_profit": 0.112419,
    "p_top": 0,
    "top_one_in": null,
    "tiers": [
@@ -5876,52 +5877,52 @@
      "value": 500,
      "total": 40,
      "rem": 1,
-     "p": 0.0000190792
+     "p": 0.0000190832
     },
     {
      "label": "$100",
      "value": 100,
      "total": 403,
      "rem": 35,
-     "p": 0.000667773
+     "p": 0.000667913
     },
     {
      "label": "$50",
      "value": 50,
      "total": 4888,
      "rem": 383,
-     "p": 0.00730735
+     "p": 0.00730888
     },
     {
      "label": "$25",
      "value": 25,
      "total": 8077,
      "rem": 696,
-     "p": 0.0132791
+     "p": 0.0132819
     },
     {
      "label": "$15",
      "value": 15,
      "total": 16154,
      "rem": 1551,
-     "p": 0.0295919
+     "p": 0.0295981
     },
     {
      "label": "$10",
      "value": 10,
      "total": 32290,
-     "rem": 3226,
-     "p": 0.0615496
+     "rem": 3225,
+     "p": 0.0615435
     },
     {
      "label": "$5",
      "value": 5,
      "total": 64652,
-     "rem": 7793,
-     "p": 0.148684
+     "rem": 7791,
+     "p": 0.148678
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 3,
    "verdict": "skip",
    "reasons": [
@@ -5968,85 +5969,85 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/09/665-1.jpg",
    "odds": 3.83,
    "printed": 478390,
-   "sold_pct": 0.8608,
-   "est_remaining": 66592,
-   "est_remaining_low": 66592,
-   "est_remaining_high": 72915,
+   "sold_pct": 0.861369,
+   "est_remaining": 66320,
+   "est_remaining_low": 66320,
+   "est_remaining_high": 72649,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    16648,
-    33296
+    16580,
+    33160
    ],
-   "rtp": 0.506938,
+   "rtp": 0.507072,
    "launch_rtp": 0.545856,
-   "drift": -0.0389181,
+   "drift": -0.0387841,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.632186,
+   "richness": 0.634778,
    "top_label": "$700",
    "top_value": 700,
    "top_rem": 3,
    "top_total": 20,
-   "p_any": 0.261097,
-   "p_profit": 0.1335,
-   "p_top": 0.0000450505,
-   "top_one_in": 22197.3,
+   "p_any": 0.261098,
+   "p_profit": 0.133444,
+   "p_top": 0.0000452352,
+   "top_one_in": 22106.7,
    "tiers": [
     {
      "label": "$700",
      "value": 700,
      "total": 20,
      "rem": 3,
-     "p": 0.0000450505
+     "p": 0.0000452352
     },
     {
      "label": "$250",
      "value": 250,
      "total": 30,
      "rem": 2,
-     "p": 0.0000300336
+     "p": 0.0000301568
     },
     {
      "label": "$70",
      "value": 70,
      "total": 575,
      "rem": 50,
-     "p": 0.000750841
+     "p": 0.00075392
     },
     {
      "label": "$35",
      "value": 35,
      "total": 4822,
      "rem": 517,
-     "p": 0.0077637
+     "p": 0.00779554
     },
     {
      "label": "$20",
      "value": 20,
      "total": 15928,
-     "rem": 1893,
-     "p": 0.0284268
+     "rem": 1884,
+     "p": 0.0284077
     },
     {
      "label": "$10",
      "value": 10,
      "total": 47784,
-     "rem": 6425,
-     "p": 0.0964831
+     "rem": 6394,
+     "p": 0.0964113
     },
     {
      "label": "$5",
      "value": 5,
      "total": 55748,
-     "rem": 8497,
-     "p": 0.127598
+     "rem": 8466,
+     "p": 0.127654
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
-   "score": 1,
+   "source_updated": "12/29/2026 1:42 AM",
+   "score": 2,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 51¢ per $1 (long-run average)",
@@ -6055,11 +6056,11 @@
    ],
    "parts": {
     "value": 0,
-    "drift": 0.014,
-    "richness": 0.04
+    "drift": 0.015,
+    "richness": 0.043
    },
    "tickets_per_day": 330,
-   "days_left": 202,
+   "days_left": 201,
    "first_seen": "2025-09-02T06:00:00+00:00",
    "is_new": false,
    "rank": 44,
@@ -6159,7 +6160,7 @@
      "p": 0.0699734
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 1,
    "verdict": "skip",
    "reasons": [
@@ -6204,41 +6205,41 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/07/689.jpg",
    "odds": 3.9,
    "printed": 496840,
-   "sold_pct": 0.811828,
-   "est_remaining": 93491,
-   "est_remaining_low": 93491,
-   "est_remaining_high": 93491,
+   "sold_pct": 0.812888,
+   "est_remaining": 92965,
+   "est_remaining_low": 92965,
+   "est_remaining_high": 92965,
    "p_any_is_published": true,
-   "rtp_with_free": 0.50084,
+   "rtp_with_free": 0.500342,
    "free_ticket_assumed_value": 3,
    "top_one_in_range": [
-    46746,
-    186982
+    46483,
+    185930
    ],
-   "rtp": 0.343776,
+   "rtp": 0.343014,
    "launch_rtp": 0.502066,
-   "drift": -0.15829,
+   "drift": -0.159052,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$3 FREE TICKET"
    ],
-   "richness": 0.521401,
+   "richness": 0.524354,
    "top_label": "$10,000",
    "top_value": 10000,
    "top_rem": 1,
    "top_total": 3,
-   "p_any": 0.25641,
-   "p_profit": 0.0993465,
-   "p_top": 0.0000106962,
-   "top_one_in": 93491,
+   "p_any": 0.256408,
+   "p_profit": 0.0990803,
+   "p_top": 0.0000107567,
+   "top_one_in": 92965,
    "tiers": [
     {
      "label": "$10,000",
      "value": 10000,
      "total": 3,
      "rem": 1,
-     "p": 0.0000106962
+     "p": 0.0000107567
     },
     {
      "label": "$1,000",
@@ -6252,64 +6253,64 @@
      "value": 100,
      "total": 252,
      "rem": 25,
-     "p": 0.000267405
+     "p": 0.000268918
     },
     {
      "label": "$50",
      "value": 50,
      "total": 1007,
-     "rem": 84,
-     "p": 0.000898482
+     "rem": 83,
+     "p": 0.000892809
     },
     {
      "label": "$30",
      "value": 30,
      "total": 2072,
-     "rem": 226,
-     "p": 0.00241734
+     "rem": 223,
+     "p": 0.00239875
     },
     {
      "label": "$20",
      "value": 20,
      "total": 4962,
-     "rem": 508,
-     "p": 0.00543368
+     "rem": 507,
+     "p": 0.00545367
     },
     {
      "label": "$15",
      "value": 15,
      "total": 9924,
-     "rem": 1094,
-     "p": 0.0117017
+     "rem": 1080,
+     "p": 0.0116173
     },
     {
      "label": "$10",
      "value": 10,
      "total": 14886,
-     "rem": 1924,
-     "p": 0.0205795
+     "rem": 1905,
+     "p": 0.0204916
     },
     {
      "label": "$5",
      "value": 5,
      "total": 34734,
-     "rem": 5426,
-     "p": 0.0580377
+     "rem": 5387,
+     "p": 0.0579465
     },
     {
      "label": "$3 FREE TICKET",
      "value": null,
      "total": 59544,
-     "rem": 14684,
-     "p": 0.157063
+     "rem": 14626,
+     "p": 0.157328
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: at least 34¢ per $1 (long-run average)",
-    "Remaining pool is weaker than at launch (-15.8 pts)",
+    "Remaining pool is weaker than at launch (-15.9 pts)",
     "Big prizes under-represented: 0.52× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold",
     "Includes non-cash prizes not counted in the return"
@@ -6354,29 +6355,29 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/04/654.jpg",
    "odds": 3.99,
    "printed": 479400,
-   "sold_pct": 0.798435,
-   "est_remaining": 96630,
-   "est_remaining_low": 96630,
-   "est_remaining_high": 104388,
+   "sold_pct": 0.798718,
+   "est_remaining": 96494,
+   "est_remaining_low": 96494,
+   "est_remaining_high": 104238,
    "p_any_is_published": true,
-   "rtp_with_free": 0.500569,
+   "rtp_with_free": 0.500668,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": null,
-   "rtp": 0.449519,
+   "rtp": 0.449639,
    "launch_rtp": 0.541356,
-   "drift": -0.0918371,
+   "drift": -0.0917165,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.600057,
+   "richness": 0.600901,
    "top_label": "$7,000",
    "top_value": 7000,
    "top_rem": 0,
    "top_total": 3,
-   "p_any": 0.250626,
-   "p_profit": 0.113081,
+   "p_any": 0.250627,
+   "p_profit": 0.113105,
    "p_top": 0,
    "top_one_in": null,
    "tiers": [
@@ -6392,59 +6393,59 @@
      "value": 100,
      "total": 246,
      "rem": 29,
-     "p": 0.000300114
+     "p": 0.000300537
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1603,
      "rem": 195,
-     "p": 0.00201801
+     "p": 0.00202085
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3198,
-     "rem": 507,
-     "p": 0.00524682
+     "rem": 506,
+     "p": 0.00524385
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9608,
-     "rem": 1740,
-     "p": 0.0180068
+     "rem": 1739,
+     "p": 0.0180218
     },
     {
      "label": "$5",
      "value": 5,
      "total": 19188,
-     "rem": 3275,
-     "p": 0.0338922
+     "rem": 3269,
+     "p": 0.0338778
     },
     {
      "label": "$3",
      "value": 3,
      "total": 25528,
-     "rem": 5181,
-     "p": 0.0536169
+     "rem": 5176,
+     "p": 0.0536406
     },
     {
      "label": "$2",
      "value": 2,
      "total": 38384,
-     "rem": 8358,
-     "p": 0.0864949
+     "rem": 8346,
+     "p": 0.0864924
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 22392,
-     "rem": 4933,
-     "p": 0.0510504
+     "rem": 4924,
+     "p": 0.0510291
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -6457,7 +6458,7 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0
+    "richness": 0.001
    },
    "tickets_per_day": 495,
    "days_left": 195,
@@ -6493,100 +6494,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/02/676.jpg",
    "odds": 3.85,
    "printed": 608360,
-   "sold_pct": 0.870025,
-   "est_remaining": 79072,
-   "est_remaining_low": 79072,
-   "est_remaining_high": 115820,
+   "sold_pct": 0.870101,
+   "est_remaining": 79025,
+   "est_remaining_low": 79025,
+   "est_remaining_high": 115740,
    "p_any_is_published": true,
-   "rtp_with_free": 0.428748,
+   "rtp_with_free": 0.428599,
    "free_ticket_assumed_value": 5,
    "top_one_in_range": [
-    39536,
-    158144
+    39513,
+    158050
    ],
-   "rtp": 0.326753,
+   "rtp": 0.326555,
    "launch_rtp": 0.536743,
-   "drift": -0.20999,
+   "drift": -0.210188,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$5 FREE TICKET"
    ],
-   "richness": 0.197575,
+   "richness": 0.19769,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 1,
    "top_total": 4,
-   "p_any": 0.259738,
-   "p_profit": 0.0844041,
-   "p_top": 0.0000126467,
-   "top_one_in": 79072,
+   "p_any": 0.259741,
+   "p_profit": 0.0843657,
+   "p_top": 0.0000126542,
+   "top_one_in": 79025,
    "tiers": [
     {
      "label": "$5,000",
      "value": 5000,
      "total": 4,
      "rem": 1,
-     "p": 0.0000126467
+     "p": 0.0000126542
     },
     {
      "label": "$500",
      "value": 500,
      "total": 62,
      "rem": 3,
-     "p": 0.0000379401
+     "p": 0.0000379627
     },
     {
      "label": "$100",
      "value": 100,
      "total": 596,
      "rem": 13,
-     "p": 0.000164407
+     "p": 0.000164505
     },
     {
      "label": "$40",
      "value": 40,
      "total": 10148,
-     "rem": 456,
-     "p": 0.0057669
+     "rem": 455,
+     "p": 0.00575767
     },
     {
      "label": "$20",
      "value": 20,
      "total": 10112,
-     "rem": 601,
-     "p": 0.00760067
+     "rem": 599,
+     "p": 0.00757988
     },
     {
      "label": "$15",
      "value": 15,
      "total": 20293,
-     "rem": 1226,
-     "p": 0.0155049
+     "rem": 1223,
+     "p": 0.0154761
     },
     {
      "label": "$10",
      "value": 10,
      "total": 45721,
-     "rem": 4374,
-     "p": 0.0553167
+     "rem": 4373,
+     "p": 0.0553369
     },
     {
      "label": "$5",
      "value": 5,
      "total": 30460,
-     "rem": 5799,
-     "p": 0.0733382
+     "rem": 5795,
+     "p": 0.0733312
     },
     {
      "label": "$5 FREE TICKET",
      "value": null,
      "total": 40619,
-     "rem": 8065,
-     "p": 0.101996
+     "rem": 8064,
+     "p": 0.102044
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -6635,130 +6636,130 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2026/02/651.jpg",
    "odds": 4.74,
    "printed": 614730,
-   "sold_pct": 0.829069,
-   "est_remaining": 105076,
-   "est_remaining_low": 105076,
-   "est_remaining_high": 117760,
+   "sold_pct": 0.829331,
+   "est_remaining": 104915,
+   "est_remaining_low": 104915,
+   "est_remaining_high": 117610,
    "p_any_is_published": true,
-   "rtp_with_free": 0.479672,
+   "rtp_with_free": 0.47956,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    52538,
-    210152
+    52458,
+    209830
    ],
-   "rtp": 0.415033,
+   "rtp": 0.414898,
    "launch_rtp": 0.519165,
-   "drift": -0.104132,
+   "drift": -0.104267,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.614949,
+   "richness": 0.615894,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 1,
    "top_total": 7,
    "p_any": 0.210971,
-   "p_profit": 0.0790761,
-   "p_top": 0.00000951692,
-   "top_one_in": 105076,
+   "p_profit": 0.0790354,
+   "p_top": 0.00000953153,
+   "top_one_in": 104915,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 7,
      "rem": 1,
-     "p": 0.00000951692
+     "p": 0.00000953153
     },
     {
      "label": "$100",
      "value": 100,
      "total": 170,
      "rem": 15,
-     "p": 0.000142754
+     "p": 0.000142973
     },
     {
      "label": "$50",
      "value": 50,
      "total": 527,
      "rem": 58,
-     "p": 0.000551981
+     "p": 0.000552828
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2035,
      "rem": 222,
-     "p": 0.00211276
+     "p": 0.002116
     },
     {
      "label": "$15",
      "value": 15,
      "total": 2034,
-     "rem": 209,
-     "p": 0.00198904
+     "rem": 207,
+     "p": 0.00197303
     },
     {
      "label": "$10",
      "value": 10,
      "total": 2084,
      "rem": 279,
-     "p": 0.00265522
+     "p": 0.0026593
     },
     {
      "label": "$5",
      "value": 5,
      "total": 8201,
-     "rem": 1057,
-     "p": 0.0100594
+     "rem": 1056,
+     "p": 0.0100653
     },
     {
      "label": "$3",
      "value": 3,
      "total": 20470,
-     "rem": 3057,
-     "p": 0.0290932
+     "rem": 3048,
+     "p": 0.0290521
     },
     {
      "label": "$2",
      "value": 2,
      "total": 20470,
-     "rem": 3411,
-     "p": 0.0324622
+     "rem": 3406,
+     "p": 0.0324644
     },
     {
      "label": "$1",
      "value": 1,
      "total": 36891,
-     "rem": 7067,
-     "p": 0.0672561
+     "rem": 7058,
+     "p": 0.0672735
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 36801,
-     "rem": 6792,
-     "p": 0.0646389
+     "rem": 6784,
+     "p": 0.0646619
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
-    "Modeled cash return: at least 42¢ per $1 (long-run average)",
+    "Modeled cash return: at least 41¢ per $1 (long-run average)",
     "Remaining pool is weaker than at launch (-10.4 pts)",
-    "Big prizes under-represented: 0.61× their fair share",
+    "Big prizes under-represented: 0.62× their fair share",
     "Report shows 1 unclaimed top prize; it may already be sold",
     "Includes non-cash prizes not counted in the return"
    ],
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.019
+    "richness": 0.02
    },
    "tickets_per_day": 176,
-   "days_left": 597,
+   "days_left": 596,
    "first_seen": "2026-02-03T07:00:00+00:00",
    "is_new": false,
    "rank": 49,
@@ -6793,27 +6794,27 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/11/672-1.jpg",
    "odds": 3.3,
    "printed": 370930,
-   "sold_pct": 0.871098,
-   "est_remaining": 47814,
-   "est_remaining_low": 47814,
-   "est_remaining_high": 54925,
+   "sold_pct": 0.871267,
+   "est_remaining": 47751,
+   "est_remaining_low": 47751,
+   "est_remaining_high": 54873,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": null,
-   "rtp": 0.502593,
+   "rtp": 0.502387,
    "launch_rtp": 0.57943,
-   "drift": -0.0768367,
+   "drift": -0.0770427,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.619293,
+   "richness": 0.620107,
    "top_label": "$5,000",
    "top_value": 5000,
    "top_rem": 0,
    "top_total": 3,
-   "p_any": 0.303028,
-   "p_profit": 0.150061,
+   "p_any": 0.30303,
+   "p_profit": 0.150007,
    "p_top": 0,
    "top_one_in": null,
    "tiers": [
@@ -6829,45 +6830,45 @@
      "value": 500,
      "total": 100,
      "rem": 7,
-     "p": 0.000146401
+     "p": 0.000146594
     },
     {
      "label": "$100",
      "value": 100,
      "total": 1062,
      "rem": 86,
-     "p": 0.00179864
+     "p": 0.00180101
     },
     {
      "label": "$50",
      "value": 50,
      "total": 12363,
-     "rem": 1031,
-     "p": 0.0215627
+     "rem": 1027,
+     "p": 0.0215074
     },
     {
      "label": "$20",
      "value": 20,
      "total": 24755,
-     "rem": 2551,
-     "p": 0.0533526
+     "rem": 2546,
+     "p": 0.0533183
     },
     {
      "label": "$15",
      "value": 15,
      "total": 24726,
-     "rem": 3500,
-     "p": 0.0732003
+     "rem": 3497,
+     "p": 0.0732341
     },
     {
      "label": "$10",
      "value": 10,
      "total": 49394,
-     "rem": 7314,
-     "p": 0.152968
+     "rem": 7307,
+     "p": 0.153023
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -6879,7 +6880,7 @@
    "parts": {
     "value": 0,
     "drift": 0,
-    "richness": 0.024
+    "richness": 0.025
    },
    "tickets_per_day": 433,
    "days_left": 110,
@@ -6913,104 +6914,104 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/11/646.jpg",
    "odds": 3.97,
    "printed": 497810,
-   "sold_pct": 0.89867,
-   "est_remaining": 50443,
-   "est_remaining_low": 50443,
-   "est_remaining_high": 57178,
+   "sold_pct": 0.898726,
+   "est_remaining": 50415,
+   "est_remaining_low": 50415,
+   "est_remaining_high": 57145,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    16814,
-    50443
+    16805,
+    50415
    ],
-   "rtp": 0.463797,
+   "rtp": 0.463724,
    "launch_rtp": 0.575799,
-   "drift": -0.112002,
+   "drift": -0.112075,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.524932,
+   "richness": 0.525221,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 2,
    "top_total": 20,
-   "p_any": 0.251888,
-   "p_profit": 0.116012,
-   "p_top": 0.0000396487,
-   "top_one_in": 25221.5,
+   "p_any": 0.251889,
+   "p_profit": 0.116017,
+   "p_top": 0.0000396707,
+   "top_one_in": 25207.5,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 20,
      "rem": 2,
-     "p": 0.0000396487
+     "p": 0.0000396707
     },
     {
      "label": "$100",
      "value": 100,
      "total": 167,
      "rem": 7,
-     "p": 0.00013877
+     "p": 0.000138848
     },
     {
      "label": "$50",
      "value": 50,
      "total": 847,
      "rem": 46,
-     "p": 0.00091192
+     "p": 0.000912427
     },
     {
      "label": "$30",
      "value": 30,
      "total": 4974,
-     "rem": 262,
-     "p": 0.00519398
+     "rem": 261,
+     "p": 0.00517703
     },
     {
      "label": "$20",
      "value": 20,
      "total": 4966,
      "rem": 308,
-     "p": 0.0061059
+     "p": 0.00610929
     },
     {
      "label": "$15",
      "value": 15,
      "total": 4989,
      "rem": 350,
-     "p": 0.00693852
+     "p": 0.00694238
     },
     {
      "label": "$10",
      "value": 10,
      "total": 14908,
      "rem": 1141,
-     "p": 0.0226196
+     "p": 0.0226322
     },
     {
      "label": "$4",
      "value": 4,
      "total": 34848,
-     "rem": 3736,
-     "p": 0.0740638
+     "rem": 3734,
+     "p": 0.0740653
     },
     {
      "label": "$3",
      "value": 3,
      "total": 59673,
-     "rem": 6854,
-     "p": 0.135876
+     "rem": 6850,
+     "p": 0.135872
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
     "Modeled cash return: about 46¢ per $1 (long-run average)",
     "Remaining pool is weaker than at launch (-11.2 pts)",
-    "Big prizes under-represented: 0.52× their fair share"
+    "Big prizes under-represented: 0.53× their fair share"
    ],
    "parts": {
     "value": 0,
@@ -7018,7 +7019,7 @@
     "richness": 0
    },
    "tickets_per_day": 67,
-   "days_left": 753,
+   "days_left": 752,
    "first_seen": "2025-11-04T07:00:00+00:00",
    "is_new": false,
    "rank": 51,
@@ -7051,107 +7052,107 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/11/647.jpg",
    "odds": 4.93,
    "printed": 634740,
-   "sold_pct": 0.82091,
-   "est_remaining": 113676,
-   "est_remaining_low": 113676,
-   "est_remaining_high": 126266,
+   "sold_pct": 0.82098,
+   "est_remaining": 113631,
+   "est_remaining_low": 113631,
+   "est_remaining_high": 126231,
    "p_any_is_published": true,
-   "rtp_with_free": 0.450922,
+   "rtp_with_free": 0.45096,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    56838,
-    227352
+    56816,
+    227262
    ],
-   "rtp": 0.38856,
+   "rtp": 0.3886,
    "launch_rtp": 0.516971,
-   "drift": -0.12841,
+   "drift": -0.128371,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.502541,
+   "richness": 0.502737,
    "top_label": "$1,000",
    "top_value": 1000,
    "top_rem": 1,
    "top_total": 3,
-   "p_any": 0.20284,
-   "p_profit": 0.0775889,
-   "p_top": 0.00000879693,
-   "top_one_in": 113676,
+   "p_any": 0.202841,
+   "p_profit": 0.0775845,
+   "p_top": 0.00000880042,
+   "top_one_in": 113631,
    "tiers": [
     {
      "label": "$1,000",
      "value": 1000,
      "total": 3,
      "rem": 1,
-     "p": 0.00000879693
+     "p": 0.00000880042
     },
     {
      "label": "$200",
      "value": 200,
      "total": 25,
      "rem": 2,
-     "p": 0.0000175939
+     "p": 0.0000176008
     },
     {
      "label": "$100",
      "value": 100,
      "total": 172,
      "rem": 15,
-     "p": 0.000131954
+     "p": 0.000132006
     },
     {
      "label": "$50",
      "value": 50,
      "total": 647,
      "rem": 62,
-     "p": 0.00054541
+     "p": 0.000545626
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3164,
      "rem": 302,
-     "p": 0.00265667
+     "p": 0.00265773
     },
     {
      "label": "$10",
      "value": 10,
      "total": 4242,
      "rem": 463,
-     "p": 0.00407298
+     "p": 0.00407459
     },
     {
      "label": "$5",
      "value": 5,
      "total": 10570,
-     "rem": 1467,
-     "p": 0.0129051
+     "rem": 1466,
+     "p": 0.0129014
     },
     {
      "label": "$2",
      "value": 2,
      "total": 38052,
-     "rem": 6508,
-     "p": 0.0572504
+     "rem": 6505,
+     "p": 0.0572467
     },
     {
      "label": "$1",
      "value": 1,
      "total": 35938,
-     "rem": 7149,
-     "p": 0.0628893
+     "rem": 7147,
+     "p": 0.0628966
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 35938,
-     "rem": 7089,
-     "p": 0.0623614
+     "rem": 7086,
+     "p": 0.0623597
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7201,100 +7202,100 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/09/656.jpg",
    "odds": 3.81,
    "printed": 247780,
-   "sold_pct": 0.87425,
-   "est_remaining": 31158,
-   "est_remaining_low": 31158,
-   "est_remaining_high": 35179,
+   "sold_pct": 0.874297,
+   "est_remaining": 31147,
+   "est_remaining_low": 31147,
+   "est_remaining_high": 35152,
    "p_any_is_published": true,
-   "rtp_with_free": 0.49172,
+   "rtp_with_free": 0.491749,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": [
-    15579,
-    62316
+    15574,
+    62294
    ],
-   "rtp": 0.43809,
+   "rtp": 0.4381,
    "launch_rtp": 0.552837,
-   "drift": -0.114747,
+   "drift": -0.114737,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.555736,
+   "richness": 0.555939,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 1,
    "top_total": 20,
-   "p_any": 0.262469,
-   "p_profit": 0.126035,
-   "p_top": 0.0000320945,
-   "top_one_in": 31158,
+   "p_any": 0.262465,
+   "p_profit": 0.126047,
+   "p_top": 0.0000321058,
+   "top_one_in": 31147,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 20,
      "rem": 1,
-     "p": 0.0000320945
+     "p": 0.0000321058
     },
     {
      "label": "$100",
      "value": 100,
      "total": 172,
      "rem": 10,
-     "p": 0.000320945
+     "p": 0.000321058
     },
     {
      "label": "$50",
      "value": 50,
      "total": 409,
      "rem": 31,
-     "p": 0.000994929
+     "p": 0.00099528
     },
     {
      "label": "$20",
      "value": 20,
      "total": 1652,
      "rem": 107,
-     "p": 0.00343411
+     "p": 0.00343532
     },
     {
      "label": "$10",
      "value": 10,
      "total": 4956,
      "rem": 482,
-     "p": 0.0154695
+     "p": 0.015475
     },
     {
      "label": "$5",
      "value": 5,
      "total": 11559,
-     "rem": 1121,
-     "p": 0.0359779
+     "rem": 1120,
+     "p": 0.0359585
     },
     {
      "label": "$3",
      "value": 3,
      "total": 16525,
      "rem": 2175,
-     "p": 0.0698055
+     "p": 0.0698302
     },
     {
      "label": "$2",
      "value": 2,
      "total": 18172,
-     "rem": 2580,
-     "p": 0.0828038
+     "rem": 2578,
+     "p": 0.0827688
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 11569,
      "rem": 1671,
-     "p": 0.0536299
+     "p": 0.0536488
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7310,7 +7311,7 @@
     "richness": 0
    },
    "tickets_per_day": 15,
-   "days_left": 2077,
+   "days_left": 2076,
    "first_seen": "2025-09-02T06:00:00+00:00",
    "is_new": false,
    "rank": 53,
@@ -7440,7 +7441,7 @@
      "p": 0.0733692
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7490,29 +7491,29 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/08/652.jpg",
    "odds": 3.99,
    "printed": 486230,
-   "sold_pct": 0.871889,
-   "est_remaining": 62291,
-   "est_remaining_low": 62291,
+   "sold_pct": 0.871905,
+   "est_remaining": 62283,
+   "est_remaining_low": 62283,
    "est_remaining_high": 68939,
    "p_any_is_published": true,
-   "rtp_with_free": 0.472885,
+   "rtp_with_free": 0.472786,
    "free_ticket_assumed_value": 2,
    "top_one_in_range": null,
-   "rtp": 0.40477,
+   "rtp": 0.404661,
    "launch_rtp": 0.513317,
-   "drift": -0.108547,
+   "drift": -0.108656,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$2 FREE TICKET"
    ],
-   "richness": 0.508206,
+   "richness": 0.508271,
    "top_label": "$2,000",
    "top_value": 2000,
    "top_rem": 0,
    "top_total": 3,
    "p_any": 0.25063,
-   "p_profit": 0.123517,
+   "p_profit": 0.123501,
    "p_top": 0,
    "top_one_in": null,
    "tiers": [
@@ -7528,59 +7529,59 @@
      "value": 100,
      "total": 323,
      "rem": 28,
-     "p": 0.000449503
+     "p": 0.000449561
     },
     {
      "label": "$40",
      "value": 40,
      "total": 1640,
      "rem": 100,
-     "p": 0.00160537
+     "p": 0.00160557
     },
     {
      "label": "$20",
      "value": 20,
      "total": 3240,
      "rem": 284,
-     "p": 0.00455925
+     "p": 0.00455983
     },
     {
      "label": "$10",
      "value": 10,
      "total": 9703,
-     "rem": 881,
-     "p": 0.0141433
+     "rem": 879,
+     "p": 0.014113
     },
     {
      "label": "$5",
      "value": 5,
      "total": 12994,
      "rem": 1292,
-     "p": 0.0207414
+     "p": 0.020744
     },
     {
      "label": "$3",
      "value": 3,
      "total": 38880,
      "rem": 5109,
-     "p": 0.0820183
+     "p": 0.0820288
     },
     {
      "label": "$2",
      "value": 2,
      "total": 25920,
      "rem": 3675,
-     "p": 0.0589973
+     "p": 0.0590049
     },
     {
      "label": "$2 FREE TICKET",
      "value": null,
      "total": 29160,
      "rem": 4243,
-     "p": 0.0681158
+     "p": 0.0681245
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7706,7 +7707,7 @@
      "p": 0.159072
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7827,7 +7828,7 @@
      "p": 0.151941
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7949,7 +7950,7 @@
      "p": 0.0701867
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -7995,114 +7996,114 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2025/05/634.jpg",
    "odds": 4.73,
    "printed": 617190,
-   "sold_pct": 0.806537,
-   "est_remaining": 119403,
-   "est_remaining_low": 119403,
-   "est_remaining_high": 137040,
+   "sold_pct": 0.806575,
+   "est_remaining": 119380,
+   "est_remaining_low": 119380,
+   "est_remaining_high": 137007,
    "p_any_is_published": true,
-   "rtp_with_free": 0.447275,
+   "rtp_with_free": 0.447278,
    "free_ticket_assumed_value": 1,
    "top_one_in_range": [
-    59702,
-    238806
+    59690,
+    238760
    ],
-   "rtp": 0.380141,
+   "rtp": 0.380139,
    "launch_rtp": 0.533016,
-   "drift": -0.152875,
+   "drift": -0.152877,
    "rtp_is_floor": true,
    "rtp_is_approx": false,
    "unknown_prizes": [
     "$1 FREE TICKET"
    ],
-   "richness": 0.447313,
+   "richness": 0.447402,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 1,
    "top_total": 7,
-   "p_any": 0.211418,
-   "p_profit": 0.0753834,
-   "p_top": 0.000008375,
-   "top_one_in": 119403,
+   "p_any": 0.211417,
+   "p_profit": 0.0753811,
+   "p_top": 0.00000837661,
+   "top_one_in": 119380,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 7,
      "rem": 1,
-     "p": 0.000008375
+     "p": 0.00000837661
     },
     {
      "label": "$100",
      "value": 100,
      "total": 210,
      "rem": 18,
-     "p": 0.00015075
+     "p": 0.000150779
     },
     {
      "label": "$50",
      "value": 50,
      "total": 615,
      "rem": 53,
-     "p": 0.000443875
+     "p": 0.00044396
     },
     {
      "label": "$20",
      "value": 20,
      "total": 2043,
      "rem": 195,
-     "p": 0.00163312
+     "p": 0.00163344
     },
     {
      "label": "$15",
      "value": 15,
      "total": 2074,
      "rem": 185,
-     "p": 0.00154937
+     "p": 0.00154967
     },
     {
      "label": "$10",
      "value": 10,
      "total": 2072,
      "rem": 225,
-     "p": 0.00188437
+     "p": 0.00188474
     },
     {
      "label": "$5",
      "value": 5,
      "total": 8216,
-     "rem": 1106,
-     "p": 0.00926275
+     "rem": 1105,
+     "p": 0.00925616
     },
     {
      "label": "$3",
      "value": 3,
      "total": 20580,
      "rem": 3322,
-     "p": 0.0278217
+     "p": 0.0278271
     },
     {
      "label": "$2",
      "value": 2,
      "total": 20580,
-     "rem": 3896,
-     "p": 0.032629
+     "rem": 3895,
+     "p": 0.0326269
     },
     {
      "label": "$1",
      "value": 1,
      "total": 37052,
-     "rem": 8227,
-     "p": 0.0689011
+     "rem": 8225,
+     "p": 0.0688976
     },
     {
      "label": "$1 FREE TICKET",
      "value": null,
      "total": 37036,
-     "rem": 8016,
-     "p": 0.067134
+     "rem": 8015,
+     "p": 0.0671385
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -8118,7 +8119,7 @@
     "richness": 0
    },
    "tickets_per_day": 34,
-   "days_left": 3512,
+   "days_left": 3511,
    "first_seen": "2025-05-06T06:00:00+00:00",
    "is_new": false,
    "rank": 59,
@@ -8153,91 +8154,91 @@
    "img": "https://www.nmlottery.com/wp-content/uploads/2024/12/627-1.jpg",
    "odds": 3.83,
    "printed": 741220,
-   "sold_pct": 0.90464,
-   "est_remaining": 70683,
-   "est_remaining_low": 70683,
-   "est_remaining_high": 84511,
+   "sold_pct": 0.904645,
+   "est_remaining": 70679,
+   "est_remaining_low": 70679,
+   "est_remaining_high": 84502,
    "p_any_is_published": true,
    "rtp_with_free": null,
    "free_ticket_assumed_value": null,
    "top_one_in_range": [
-    35342,
-    141366
+    35340,
+    141358
    ],
-   "rtp": 0.418012,
+   "rtp": 0.418021,
    "launch_rtp": 0.630841,
-   "drift": -0.212829,
+   "drift": -0.21282,
    "rtp_is_floor": false,
    "rtp_is_approx": false,
    "unknown_prizes": [],
-   "richness": 0.334366,
+   "richness": 0.334384,
    "top_label": "$500",
    "top_value": 500,
    "top_rem": 1,
    "top_total": 100,
-   "p_any": 0.261095,
-   "p_profit": 0.117624,
-   "p_top": 0.0000141477,
-   "top_one_in": 70683,
+   "p_any": 0.261096,
+   "p_profit": 0.11763,
+   "p_top": 0.0000141485,
+   "top_one_in": 70679,
    "tiers": [
     {
      "label": "$500",
      "value": 500,
      "total": 100,
      "rem": 1,
-     "p": 0.0000141477
+     "p": 0.0000141485
     },
     {
      "label": "$100",
      "value": 100,
      "total": 705,
      "rem": 14,
-     "p": 0.000198067
+     "p": 0.000198079
     },
     {
      "label": "$40",
      "value": 40,
      "total": 7412,
      "rem": 247,
-     "p": 0.00349448
+     "p": 0.00349467
     },
     {
      "label": "$20",
      "value": 20,
      "total": 7399,
      "rem": 281,
-     "p": 0.0039755
+     "p": 0.00397572
     },
     {
      "label": "$15",
      "value": 15,
      "total": 7412,
      "rem": 228,
-     "p": 0.00322567
+     "p": 0.00322585
     },
     {
      "label": "$10",
      "value": 10,
      "total": 22262,
      "rem": 1204,
-     "p": 0.0170338
+     "p": 0.0170348
     },
     {
      "label": "$4",
      "value": 4,
      "total": 59296,
      "rem": 6339,
-     "p": 0.0896821
+     "p": 0.0896872
     },
     {
      "label": "$3",
      "value": 3,
      "total": 88944,
-     "rem": 10141,
-     "p": 0.143472
+     "rem": 10140,
+     "p": 0.143466
     }
    ],
-   "source_updated": "12/28/2026 7:33 PM",
+   "source_updated": "12/29/2026 1:42 AM",
    "score": 0,
    "verdict": "skip",
    "reasons": [
@@ -8253,7 +8254,7 @@
     "richness": 0
    },
    "tickets_per_day": 6,
-   "days_left": 11781,
+   "days_left": 11780,
    "first_seen": "2024-12-17T07:00:00+00:00",
    "is_new": false,
    "rank": 60,
@@ -8280,6 +8281,22 @@
   }
  ],
  "events": [
+  {
+   "t": "2026-12-29T08:42:37+00:00",
+   "kind": "top_claimed",
+   "id": 693,
+   "name": "Winter Cash",
+   "cost": 1,
+   "message": "32 top prizes ($25) claimed — 2858 of 4213 left"
+  },
+  {
+   "t": "2026-12-29T08:42:37+00:00",
+   "kind": "top_claimed",
+   "id": 624,
+   "name": "$25, $50 or $100!",
+   "cost": 10,
+   "message": "10 top prizes ($100) claimed — 4090 of 21590 left"
+  },
   {
    "t": "2026-12-28T23:28:48+00:00",
    "kind": "top_claimed",
@@ -8583,22 +8600,6 @@
    "name": "Winter Cash",
    "cost": 1,
    "message": "16 top prizes ($25) claimed — 3141 of 4213 left"
-  },
-  {
-   "t": "2026-12-22T07:48:02+00:00",
-   "kind": "top_claimed",
-   "id": 624,
-   "name": "$25, $50 or $100!",
-   "cost": 10,
-   "message": "16 top prizes ($100) claimed — 4267 of 21590 left"
-  },
-  {
-   "t": "2026-12-21T21:48:03+00:00",
-   "kind": "top_claimed",
-   "id": 693,
-   "name": "Winter Cash",
-   "cost": 1,
-   "message": "10 top prizes ($25) claimed — 3157 of 4213 left"
   }
  ]
 }
